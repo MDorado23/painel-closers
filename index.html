@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0a09">
+<title>Desempenho dos closers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--p1:#141311;--p2:#1c1a16;--ln:#2d2920;--tx:#f4efe3;--mu:#a89f8c;--au:#d8b25a;--au2:#f0d694;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.pg{max-width:1200px;margin:0 auto;padding:28px 20px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+h1{font-weight:500;font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-weight:500;font-size:20px;letter-spacing:-.01em;margin:0 0 14px}
+p{margin:0}.m{color:var(--mu);font-size:13px}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.filtros{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:14px}
+.campos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prod{position:relative;display:grid;gap:6px;font-size:13px;color:var(--mu);min-width:0;align-content:start}
+.prod summary{list-style:none;cursor:pointer;height:46px;border:1px solid var(--ln);border-radius:10px;background:var(--p2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d8b25a' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;padding:0 36px 0 12px;color:var(--tx);font-size:16px;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod summary::-webkit-details-marker{display:none}.prod details[open] summary{border-color:var(--au)}
+.lista{position:absolute;z-index:5;left:0;right:0;min-width:260px;margin-top:6px;background:#211e18;border:1px solid #4a412c;border-radius:12px;padding:8px;max-height:60vh;overflow:auto;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.campos .lista label{display:flex;align-items:center;gap:11px;padding:0 9px;min-height:42px;font-size:15px;color:var(--tx);border-radius:8px;cursor:pointer}
+.lista label:hover{background:#2c281f}.lista input{accent-color:var(--au);width:18px;height:18px;margin:0;flex:none}
+.lista button{font:inherit;font-size:14px;color:var(--au2);background:none;border:0;padding:0 9px;height:42px;cursor:pointer;width:100%;text-align:left;border-bottom:1px solid #3a3424;margin-bottom:4px}
+#le{grid-column:span 2}.campos label{display:grid;gap:6px;font-size:13px;color:var(--mu);min-width:0}
+select,input[type=date]{font:inherit;font-size:16px;color:var(--tx);background-color:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:0 12px;height:46px;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d8b25a' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input::-webkit-date-and-time-value{text-align:left}
+:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px}
+.atalhos button{font:inherit;font-size:14px;color:var(--tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:8px 15px;min-height:40px;cursor:pointer}
+.atalhos button:hover{border-color:var(--au)}
+.atalhos button[aria-pressed=true]{background:var(--au);border-color:var(--au);color:#191305;font-weight:500}
+.erro{color:#f0a08a;font-size:14px}
+.res{display:grid;grid-template-columns:1.25fr 2fr;gap:14px}
+.hero{border-radius:18px;padding:24px;background:linear-gradient(150deg,#f0d694,#cfa348 62%,#a97e2c);color:#1a1304;display:grid;align-content:space-between;gap:20px;min-height:230px}
+.hero b{font-weight:500;font-size:clamp(64px,11vw,104px);line-height:.88;letter-spacing:-.045em;display:block}
+.hero .m{color:#463407;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.k{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:16px;min-width:0;display:grid;align-content:start;gap:5px}
+.k b{font-weight:500;font-size:clamp(25px,3.4vw,32px);line-height:1.1;letter-spacing:-.025em;color:var(--au2);white-space:nowrap}
+.cx{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:18px;min-width:0}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu);margin-bottom:18px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.bl{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:12px}
+.bl:last-child{margin-bottom:0}
+.bt{display:flex;align-items:center;gap:8px;min-width:0}
+.bs{display:flex;gap:2px;height:26px;border-radius:7px;overflow:hidden}
+.bs span{display:grid;place-items:center;font-size:12px;font-weight:500;min-width:3px;overflow:hidden;cursor:default}
+.rol{overflow-x:auto;padding:4px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:400;font-size:13px;color:var(--mu);text-align:right;padding:11px 12px;white-space:nowrap;border-bottom:1px solid var(--ln)}
+td{text-align:right;padding:12px;white-space:nowrap;border-bottom:1px solid #211e18}
+tbody tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--p1);padding-left:18px;z-index:1}
+tr.t td{color:var(--au2);font-weight:500}
+.cols{display:flex;align-items:flex-end;gap:clamp(3px,1.2vw,10px);height:210px}
+.cols div{flex:1;min-width:0;display:grid;align-content:end;justify-items:center;height:100%;font-size:12px;gap:5px}
+.cols i{display:block;width:100%;background:linear-gradient(var(--au2),var(--au));border-radius:5px 5px 0 0;min-height:2px}
+.cols small{color:var(--mu);font-size:11px;white-space:nowrap;height:16px}
+.mo{display:grid;gap:13px}.mo div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:14px}
+.mo i{grid-column:1/-1;height:7px;border-radius:9px;background:var(--p2);overflow:hidden}.mo i u{display:block;height:100%;background:var(--au);border-radius:9px}
+.nota{margin-top:12px;max-width:80ch}
+#dica{position:fixed;z-index:9;pointer-events:none;background:#2a261d;border:1px solid #4a412c;border-radius:9px;padding:8px 11px;font-size:13px;max-width:240px}
+.k.ab{cursor:pointer;font:inherit;color:inherit;text-align:left;border-color:#5b4a25;width:100%}.k.ab:hover{border-color:var(--au)}.k.ab u{text-decoration:none;color:var(--au);font-size:13px}
+.lk{all:unset;cursor:pointer;color:var(--au2);text-decoration:underline;text-decoration-color:#6b5628;text-underline-offset:4px;padding:6px 0}.lk:focus-visible,.k.ab:focus-visible{outline:2px solid var(--au);outline-offset:2px;border-radius:4px}
+dialog{border:1px solid var(--ln);border-radius:18px;background:var(--bg);color:var(--tx);padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog[open]{display:flex;flex-direction:column}.dt0{padding:18px 18px 14px;border-bottom:1px solid var(--ln);display:grid;gap:12px}.dt0>div{display:flex;justify-content:space-between;gap:12px;align-items:start}.dt0 h2{margin:0 0 3px}
+.dt0,.sn,.dt0 label{grid-template-columns:minmax(0,1fr)}.sn,.sn div,.dt0>div>span{min-width:0}dialog{overflow:hidden}
+.fe{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:none;color:var(--tx);font-size:26px;line-height:1;cursor:pointer}.dt0 label{display:grid;gap:6px;font-size:13px;color:var(--mu)}
+.sn{display:grid;gap:8px;background:var(--p1);border:1px solid #5b4a25;border-radius:12px;padding:12px}.sn div{display:flex;gap:8px}.sn input{flex:1;min-width:0;height:46px;border:1px solid var(--ln);border-radius:10px;background:var(--p2);color:var(--tx);padding:0 12px;font:inherit;font-size:16px}.sn button{height:46px;border:0;border-radius:10px;padding:0 18px;background:var(--au);color:#1a1304;font:inherit;font-weight:500;cursor:pointer}.sn button:disabled{opacity:.6}
+.lv{overflow-y:auto;margin:0;padding:0 18px 12px;list-style:none;overscroll-behavior:contain}.lv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid #211e18}.lv li:last-child{border:0}.lv b{font-weight:500;font-size:16px;overflow-wrap:anywhere}.lv b+b{color:var(--au2);white-space:nowrap;font-variant-numeric:tabular-nums}.lv span{grid-column:1/-1;color:var(--mu);font-size:14px}
+.ent{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}.ent>div{width:min(420px,100%);background:var(--p1);border:1px solid var(--ln);border-radius:20px;padding:26px 22px;display:grid;gap:18px}
+.ent h1{font-size:28px}.ent form,.us form{display:grid;gap:14px}.ent label{display:grid;gap:6px;font-size:14px;color:var(--mu)}.ent input{height:50px;border:1px solid var(--ln);border-radius:11px;background:var(--p2);color:var(--tx);padding:0 13px;font:inherit;font-size:16px;width:100%}
+.bo{min-height:48px;border:0;border-radius:11px;padding:0 18px;background:var(--au);color:#1a1304;font:inherit;font-weight:500;font-size:16px;cursor:pointer}.bo:disabled{opacity:.55;cursor:default}.bo.s{background:none;border:1px solid var(--ln);color:var(--tx);font-weight:400}.bo.s:hover{border-color:var(--au)}
+.bo:focus-visible,.ent input:focus-visible{outline:2px solid var(--au);outline-offset:2px}.ln{display:flex;flex-wrap:wrap;gap:6px 18px}.ok{color:#8fcf9b;font-size:14px}
+.quem{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.quem .bo{min-height:42px;font-size:15px}
+.us{overflow-y:auto;padding:4px 18px 18px;display:grid;gap:12px;align-content:start}.us>div{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:15px;display:grid;gap:12px}.us>div.pe{border-color:var(--au)}.us h3{margin:0;font-weight:500;font-size:17px;overflow-wrap:anywhere}
+.us fieldset{border:0;margin:0;padding:0;display:grid;gap:2px}.us legend{padding:0 0 4px;font-size:13px;color:var(--mu)}.us .op{display:flex;align-items:center;gap:10px;min-height:42px;font-size:15px;cursor:pointer}.us .op input{width:20px;height:20px;accent-color:var(--au);flex:none}.us .cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding-left:30px}
+@media (max-width:480px){.us .cl{grid-template-columns:minmax(0,1fr)}}
+.or{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:32px;white-space:nowrap}.or:hover,[aria-sort] .or{color:var(--au2)}.or:focus-visible{outline:2px solid var(--au);outline-offset:3px;border-radius:4px}
+.or::after{content:"";width:8px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor);opacity:.45;clip-path:polygon(50% 0,100% 40%,0 40%,0 60%,100% 60%,50% 100%,0 60%,0 40%)}
+[aria-sort] .or::after{opacity:1}[aria-sort=ascending] .or::after{clip-path:polygon(50% 15%,100% 75%,0 75%)}[aria-sort=descending] .or::after{clip-path:polygon(0 25%,100% 25%,50% 85%)}
+@media (min-width:641px){#placar th,#placar td{padding-left:5px;padding-right:7px}#placar tr>:first-child{padding-left:18px}#placar tr>:last-child{padding-right:18px}#placar .or{gap:4px}}
+.dicao{margin:-4px 0 10px;font-size:14px}.so{display:none}
+[hidden]{display:none!important}
+.menu{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.menu a{display:grid;align-content:space-between;gap:14px;min-height:112px;padding:14px 13px;border-radius:14px;background:var(--p1);border:1px solid var(--ln);color:var(--tx);text-decoration:none;font-size:14px;line-height:1.2}
+.menu a:hover{border-color:var(--au)}.menu svg{width:24px;height:24px;stroke:var(--au);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.menu a[aria-current=page]{background:linear-gradient(150deg,#f0d694,#cfa348);border-color:#e2c077;color:#1a1304;font-weight:500}.menu a[aria-current=page] svg{stroke:#1a1304}
+.vista{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.qm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.qc{align-content:start;background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:14px;min-width:0}.qc.t{grid-column:1/-1;border-color:var(--au)}.qc h3{margin:0;font-weight:500;font-size:17px}.qc>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.qc p{margin:0;font-size:14px;color:var(--mu);display:grid;gap:3px;align-content:start}.qc p i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.qc b{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em;color:var(--tx)}
+.lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lado{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0}
+.lado h3{margin:0;font-weight:500;font-size:16px;display:flex;align-items:center;gap:9px}.lado h3 i{width:11px;height:11px;border-radius:3px}
+.lado .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lado label{display:grid;gap:6px;font-size:13px;color:var(--mu);min-width:0}
+.vs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,240px) minmax(0,1fr);align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #211e18}
+.vs>div:last-child{border:0}.vs b{font-weight:500;font-size:clamp(20px,3.4vw,30px);letter-spacing:-.02em;white-space:nowrap}.vs b:first-child{text-align:right;color:#b9b0a0}.vs b:last-child{color:var(--au2)}
+.vs span{text-align:center;font-size:14px;line-height:1.3}.vs small{display:block;font-size:13px;color:var(--mu);margin-top:3px}.vs .bom{color:#8fcf9b}.vs .ruim{color:#ef9a86}
+details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:10px 0;max-width:78ch;color:var(--mu)}
+@media (max-width:1100px){.menu{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:900px){.qm{grid-template-columns:repeat(2,minmax(0,1fr))}.res{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.dois{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:640px){.so{display:inline}.qm{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.menu a{min-height:92px;padding:11px;gap:10px;font-size:13px}.lados{gap:10px}.lado{padding:12px}.lado .par{grid-template-columns:minmax(0,1fr)}.vs>div{grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);gap:8px}.vs span{font-size:13px}.vs small{font-size:12px}.pg{padding:22px 16px 44px;gap:32px}.campos{grid-template-columns:repeat(2,minmax(0,1fr))}.campos label:first-child{grid-column:1/-1}.campos label:nth-child(2),.prod{grid-column:1/-1}.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.k{padding:14px}.bl{grid-template-columns:minmax(0,1fr);margin-bottom:16px}select,input[type=date]{padding-left:10px}}
+@media (max-width:640px){.campos label:not(.dt){grid-column:1/-1}.k.ab:last-child:nth-child(odd){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<section class="ent" id="ent" aria-live="polite"><div id="entc"><h1>Desempenho dos closers</h1><p class="m">Carregando.</p></div></section>
+<main class="pg" id="pg" hidden>
+<header class="topo"><div><h1>Desempenho dos closers</h1></div><div class="quem"><p class="m" id="lido"></p><button class="bo s" type="button" id="bac" hidden>Acessos</button><button class="bo s" type="button" id="bsa">Sair</button></div></header>
+<nav class="menu" id="menu" aria-label="Tipos de análise">
+<a href="#geral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Visão geral</a>
+<a href="#comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h5M4 12h5M4 16h5M15 8h5M15 12h5M15 16h5"/></svg>Comparar períodos</a>
+<a href="#carteira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.500 5 10.500a5 5 0 01-10 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1.500-2 1-5 1-9z"/></svg>Quentes e mornos</a>
+<a href="#placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h5v6M9.5 20V6h5v14M15 20v-9h5v9"/></svg>Placar dos closers</a>
+<a href="#destino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>Destino das reuniões</a>
+<a href="#produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Vendas por produto</a>
+<a href="#velocidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l3 2M10 2h4"/></svg>Velocidade</a>
+<a href="#evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Evolução</a>
+<a href="#perdas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9 9l6 6M15 9l-6 6"/></svg>Motivos de perda</a>
+</nav>
+<section class="filtros" aria-label="Filtros">
+<div class="campos">
+<label id="le">Evento<select id="evento"></select></label>
+<label id="lc">Closer<select id="closer"></select></label>
+<label>Funil<select id="funil"></select></label>
+<div class="prod"><span id="pl">Produto</span><details id="pd"><summary id="ps" aria-describedby="pl"></summary><div class="lista" id="lista" role="group" aria-label="Produtos"></div></details></div>
+<label class="dt">De<input type="date" id="de"></label>
+<label class="dt">Até<input type="date" id="ate"></label>
+</div>
+<div class="atalhos" id="atalhos" role="group" aria-label="Períodos prontos"></div>
+<p class="m nota" id="ne" hidden></p>
+<p class="erro" id="erro" role="alert" hidden></p>
+</section>
+<div class="vista" id="v-geral" hidden>
+<section class="res" aria-live="polite">
+<div class="hero"><p id="hq"></p><div><b id="hn"></b></div><p class="m" id="hs"></p></div>
+<div class="kp" id="kp"></div>
+</section>
+</div>
+<div class="vista" id="v-comparar" hidden>
+<section><h2>Escolha os dois períodos</h2><div class="lados"><div class="lado"><h3><i style="background:#8b8373"></i>Período 1</h3><div class="par"><label>De<input type="date" id="a1"></label><label>Até<input type="date" id="a2"></label></div></div><div class="lado"><h3><i style="background:#f0d694"></i>Período 2</h3><div class="par"><label>De<input type="date" id="b1"></label><label>Até<input type="date" id="b2"></label></div></div></div><div class="atalhos" id="atc" role="group" aria-label="Comparações prontas" style="margin-top:14px"></div><p class="erro" id="erc" role="alert" hidden style="margin-top:10px"></p></section>
+<section><h2 id="ct"></h2><div class="cx vs" id="vs" aria-live="polite"></div><p class="m nota" id="cn"></p></section>
+<section><h2>Por closer, período 1 e período 2</h2><p class="m dicao">Toque no título de uma coluna para ordenar. A ordem segue o período 2.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="cc"></table></div></section>
+</div>
+<div class="vista" id="v-placar" hidden>
+<section><h2>Placar por closer</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="placar"></table></div>
+<p class="m nota">Vendas e valor contam o negócio com status Ganho ou que está na coluna Venda Ganha, inclusive compras sem reunião, comuns no PIB. A conversão conta só quem passou por reunião. <span id="nt">A linha Time inclui também o que está com Marcel, Leonardo ou sem dono.</span></p><p class="m nota" id="np" hidden>Com o filtro de produto, entram só os negócios com esse produto marcado. Como nem toda reunião tem o campo preenchido, a conversão tende a parecer maior. Leads e no-shows não têm produto.</p></section>
+</div>
+<div class="vista" id="v-destino" hidden>
+<section><h2>O que aconteceu com as reuniões marcadas</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="oq"></table></div><p class="m nota">Reagendadas são as que voltaram para a agenda sem uma nova data preenchida. Com data nova, a reunião conta só no dia novo. Sem resultado são as que já passaram da data e continuam em Reunião Agendada.</p></section>
+<section><h2>Onde está hoje cada reunião realizada</h2><div class="cx"><div class="leg" id="leg"></div><div id="barras"></div></div></section>
+</div>
+<div class="vista" id="v-produtos" hidden>
+<section><h2>Vendas por produto</h2><div class="cx"><div class="mo" id="vp"></div></div><p class="m nota">Usa o campo Produto do negócio no Clint. Venda sem produto preenchido conta como PIB se for abaixo de R$ 500 e como Clube H&amp;R a partir de R$ 500. Uma venda com mais de um produto aparece em cada um deles, com o valor cheio.</p></section>
+</div>
+<div class="vista" id="v-velocidade" hidden>
+<section><h2>Velocidade do atendimento</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
+<p class="m nota">Médias em dias, com o número de casos entre parênteses. Com poucos casos, leia como indício. Resposta é a espera mediana do cliente em horário de atendimento, somando todos os funis.</p></section>
+</div>
+<div class="vista" id="v-evolucao" hidden>
+<section><h2 id="ht"></h2><div class="cx"><div class="cols" id="cols"></div></div></section>
+<section><h2 id="hv"></h2><div class="cx"><div class="cols" id="colv"></div></div><p class="m nota">Vendas com ou sem reunião, pela data em que entraram na coluna Venda Ganha ou receberam o status Ganho, o que veio primeiro.</p></section>
+</div>
+<div class="vista" id="v-perdas" hidden>
+<section><h2>Motivos de perda</h2><div class="cx"><div class="mo" id="mo"></div></div><p class="m nota">Todos os leads perdidos no período, com ou sem reunião. O filtro de produto não se aplica aqui.</p></section>
+</div>
+<div class="vista" id="v-carteira" hidden>
+<section><h2>Quentes e mornos por closer, agora</h2><div class="qm" id="qm"></div><p class="m nota">Mostra quem está em cada coluna na data da leitura, sem considerar o período. O tempo conta desde a última entrada do cartão na coluna.</p></section>
+</div>
+<details><summary>Como os números são calculados</summary>
+<p>Reunião realizada é a que tem o campo Data Reunião preenchido, já passou da data e não foi marcada como no-show (coluna Não Compareceu) nem reagendada. Cada negócio conta uma vez, na data da reunião.</p>
+<p>Não entram as que continuam em Reunião Agendada depois da data, as canceladas antes da hora e os negócios sem Data Reunião.</p>
+<p>A reunião é do closer que moveu o cartão depois dela. Se quem moveu não é um dos seis closers, ela vai para o dono atual do negócio.</p>
+<p>A data da venda é a do dia em que o cartão entrou na coluna Venda Ganha ou recebeu o status Ganho, o que veio primeiro.</p>
+<p>No filtro Evento, o 8º Clube de Negócios Hotéis e Resorts conta os ingressos vendidos no funil Clube H&amp;R de 26/11 a 24/02: as duas vendas indicadas na criação do filtro (23/12) e todas as novas desde então. Leads contam pela data de entrada e reuniões pela data em que aconteceram, sempre a partir de 26/11. Reuniões que viraram venda de outro evento não entram.</p>
+<p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Os nomes só aparecem para quem tem esse acesso liberado.</p>
+<p>O período escolhe as reuniões pela data em que aconteceram. A situação de cada uma é a da data da leitura.</p>
+<p>Mudanças feitas em massa (dez ou mais no mesmo minuto) ficam fora das médias de tempo.</p>
+<p>Entram os funis Clube H&amp;R, PIB, Diagnóstico e Viabiliza. Negócios arquivados ficam fora.</p>
+</details>
+</main>
+<dialog id="dl" aria-labelledby="dlt"><div class="dt0"><div><span><h2 id="dlt"></h2><p class="m" id="dls"></p></span><button class="fe" id="dlf" type="button" aria-label="Fechar">×</button></div>
+<p class="sn" id="sl" hidden>Os nomes dos clientes não estão liberados para o seu acesso.</p>
+<label>Ordenar por<select id="so"><option value="0">Maior valor</option><option value="1">Menor valor</option><option value="2">Venda mais recente</option><option value="3">Closer</option><option value="4">Nome do cliente</option></select></label></div><ul class="lv" id="lv"></ul></dialog>
+<dialog id="da" aria-labelledby="dat"><div class="dt0"><div><span><h2 id="dat">Acessos ao painel</h2><p class="m" id="das"></p></span><button class="fe" id="daf" type="button" aria-label="Fechar">×</button></div></div><div class="us" id="us"></div></dialog>
+<div id="dica" hidden></div>
+<script>
+const painel = (B, NOMES, TUDO) => {
+const $ = (i) => document.getElementById(i), D0 = Date.parse(B.min + 'T00:00Z');
+const n = (iso) => Math.round((Date.parse(iso + 'T00:00Z') - D0) / 864e5), iso = (k) => new Date(D0 + k * 864e5).toISOString().slice(0, 10);
+const br = (k) => { const s = iso(k); return s.slice(8) + '/' + s.slice(5, 7); };
+const HOJE = n(B.hoje);
+let E = {v: 'geral', a: [Math.max(0, HOJE - 59), HOJE - 30], b: [HOJE - 29, HOJE], p: 0, e: -1, c: -1, f: -1, de: HOJE - 29, ate: HOJE};
+const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+const nf = new Intl.NumberFormat('pt-BR'), n1 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1});
+const pc = (v) => v == null ? '—' : Math.round(v * 100) + '%', rs = (v) => v == null ? '—' : 'R$ ' + nf.format(Math.round(v));
+const rsc = (v) => v >= 1e6 ? 'R$ ' + n1.format(v / 1e6) + ' mi' : v >= 1e4 ? 'R$ ' + nf.format(Math.round(v / 1e3)) + ' mil' : rs(v);
+const dd = (v, k) => v == null ? '—' : (v < 1 ? n1.format(v * 24) + ' h' : n1.format(v) + (n1.format(v) === '1' ? ' dia' : ' dias')) + (k ? ' (' + k + ')' : '');
+const mi = (v) => v == null ? '—' : v < 3600 ? Math.round(v / 60) + ' min' : n1.format(v / 3600) + ' h';
+const div = (a, b) => b ? a / b : null, soma = (a, i) => a.reduce((s, x) => s + x[i], 0);
+const media = (a) => { a = a.filter((x) => x != null); return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; };
+const pl = (r) => r.leads ? n1.format(r.vendas / r.leads * 100) + '%' : '—';
+const med = (a) => { a = a.slice().sort((x, y) => x - y); return a.length ? (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2 : null; };
+const plural = (q, s, p) => nf.format(q) + ' ' + (q === 1 ? s : p);
+const EVS = B.eventos || [];
+const calc = (c, de, ate) => {
+  const ok = (x) => (c < 0 || x[0] === c) && (E.f < 0 || x[1] === E.f) && x[2] >= de && x[2] <= ate;
+  const pd = (i) => (x) => ok(x) && (!E.p || x[i] & E.p);
+  const ev = (x) => E.e < 0 || x & 1 << E.e;
+  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9])), F = B.f.filter(ok).length, V = B.v.filter(pd(5)).filter((v) => ev(v[6])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
+  const tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]), tp = R.filter((r) => r[3] === 5 && r[6] != null).map((r) => r[6]), tq = R.filter((r) => r[7] != null).map((r) => r[7]);
+  const W = B.w.filter((w) => w[0] === c && w[1] >= de && w[1] <= ate).map((w) => w[2]);
+  const A = B.a.filter((a) => (c < 0 || a[0] === c) && (E.f < 0 || a[1] === E.f) && (!E.p || a[4] & E.p));
+  const G = B.g.filter(pd(4));
+  return {A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
+    vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tg, tp, tq, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
+};
+const dica = $('dica');
+const comDica = (e, t) => { const f = (ev) => { dica.textContent = t; dica.hidden = false; dica.style.left = Math.max(8, Math.min(ev.clientX + 12, innerWidth - dica.offsetWidth - 8)) + 'px'; dica.style.top = Math.min(ev.clientY + 14, innerHeight - dica.offsetHeight - 8) + 'px'; }; e.onpointermove = f; e.onpointerdown = f; e.onpointerleave = () => { dica.hidden = true; }; };
+addEventListener('scroll', () => { dica.hidden = true; }, {passive: true});
+const COR = ['#f0d694', '#dd6f3f', '#94743a', '#6d8fa6', '#4c4a46', '#96404a'], TXT = ['#1a1304', '#1d0a02', '#fff', '#08121a', '#f4efe3', '#fff'];
+const ROT = ['Ganho', 'Quente', 'Morna', 'Sem classificar', 'Voltou para contato ou repescagem', 'Perdido'];
+// lista de vendas; os nomes dos clientes vêm criptografados e só abrem com a senha
+let LISTA = [];
+const TEMN = NOMES.some(Boolean), SO = !TUDO && B.closers.length === 1;
+const lista = () => {
+  const o = +$('so').value, nm = (v) => NOMES[B.v.indexOf(v)] || 'Nome não liberado', cl = (v) => B.closers[v[0]] || 'Sem closer do time', C2 = (a, b) => a.localeCompare(b, 'pt-BR');
+  $('sl').hidden = TEMN; $('so').options[4].hidden = $('so').options[4].disabled = !TEMN;
+  const s = [(a, b) => b[3] - a[3], (a, b) => a[3] - b[3], (a, b) => b[2] - a[2], (a, b) => C2(cl(a), cl(b)) || b[3] - a[3], (a, b) => C2(nm(a), nm(b))][o];
+  $('lv').replaceChildren(...LISTA.slice().sort(s).map((v) => { const l = el('li'); l.append(el('b', nm(v)), el('b', rs(v[3])), el('span', B.prod.filter((_, i) => v[5] & 1 << i).join(', ') + ' · ' + cl(v) + ' · ' + br(v[2]))); return l; }));
+};
+const abreVendas = (V, quem) => {
+  LISTA = V; $('dlt').textContent = 'Vendas ' + quem; $('dls').textContent = (EVS[E.e] ? EVS[E.e].curto + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3));
+  lista(); $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
+};
+$('so').onchange = lista; $('dlf').onclick = () => $('dl').close(); $('dl').onclick = (e) => { if (e.target === $('dl')) $('dl').close(); };
+// clique no título ordena: números começam do maior, nomes de A a Z; a linha Time fica sempre no fim
+const ORD = {};
+const valor = (t) => {
+  t = String(t).split('→').pop().replace(/\(.*\)/, '').trim();
+  const m = t.replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); if (!m) return null;
+  return +m[0] * (/ mil$/.test(t) ? 1e3 : / mi$/.test(t) ? 1e6 : / h$/.test(t) ? 1 / 24 : / min$/.test(t) ? 1 / 1440 : 1);
+};
+const tabela = (id, cab, lin, ac) => {
+  const t = $(id), h = el('thead'), b = el('tbody'), tr = el('tr'), o = ORD[id];
+  if (o) { const cmp = (x, y) => { if (!o.c) return o.d * x[0][0].localeCompare(y[0][0], 'pt-BR'); const p = valor(x[0][o.c]), q = valor(y[0][o.c]); return p == null || q == null ? (p == null) - (q == null) : o.d * (p - q); }; lin = [...lin.filter((l) => l[1] !== 't').sort(cmp), ...lin.filter((l) => l[1] === 't')]; }
+  tr.append(...cab.map((c, i) => { const e = el('th'), k = el('button', c, 'or'); e.scope = 'col'; k.type = 'button'; const at = o && o.c === i; if (at) e.setAttribute('aria-sort', o.d > 0 ? 'ascending' : 'descending');
+    k.onclick = () => { ORD[id] = {c: i, d: at ? -o.d : i ? -1 : 1}; tabela(id, cab, lin, ac); t.querySelectorAll('.or')[i].focus({preventScroll: true}); }; e.append(k); return e; }));
+  h.append(tr); lin.forEach(([x, cl]) => { const r = el('tr', null, cl); r.append(...x.map((v, i) => { const f = ac && ac(x, i); if (!f) return el('td', v); const d = el('td'), k = el('button', v, 'lk'); k.type = 'button'; k.onclick = f; d.append(k); return d; })); b.append(r); }); t.replaceChildren(h, b);
+};
+const ATA = [['7 dias', () => [HOJE - 6, HOJE]], ['15 dias', () => [HOJE - 14, HOJE]], ['30 dias', () => [HOJE - 29, HOJE]], ['60 dias', () => [Math.max(0, HOJE - 59), HOJE]], ['Este mês', () => [n(B.hoje.slice(0, 8) + '01'), HOJE]], ['Mês passado', () => { const f = n(B.hoje.slice(0, 8) + '01') - 1; return [Math.max(0, n(iso(f).slice(0, 8) + '01')), f]; }]];
+const pinta = () => {
+  const g = calc(E.c, E.de, E.ate), dias = E.ate - E.de + 1;
+  $('de').value = iso(E.de); $('ate').value = iso(E.ate); $('closer').value = E.c; $('funil').value = E.f; $('evento').value = E.e;
+  const EA = EVS[E.e], vd = E.p || EA; $('ne').hidden = !EA; if (EA) $('ne').textContent = EA.nome + ': ingressos vendidos no funil ' + B.funis[EA.funil] + ', com vendas de ' + br(n(EA.de)) + ' a ' + br(n(EA.ate)) + '. Leads e reuniões contam a partir de ' + br(n(EA.de)) + '. As vendas de outros eventos ficam de fora.';
+  [...$('atalhos').children].forEach((b, i) => { const [x, y] = ATA[i][1](); b.setAttribute('aria-pressed', x === E.de && y === E.ate); });
+  const quem = E.c < 0 ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + B.closers[E.c], quando = br(E.de) + ' a ' + br(E.ate), es = B.prod.filter((_, i) => E.p & 1 << i);
+  $('hq').textContent = vd ? 'Vendas ' + quem + (EA ? ' para o ' + EA.curto : '') + ', ' + quando + (!E.p ? '' : ': ' + (es.length === 1 ? es[0] : es.length + ' produtos')) : 'Conversão ' + quem + ', ' + quando;
+  $('hn').textContent = vd ? nf.format(g.vendas) : pc(g.conv);
+  $('hs').textContent = vd ? (g.vendas ? 'Ticket médio de ' + rs(g.ticket) + '.' : 'Nenhuma venda com esses filtros.')
+    : g.re ? plural(g.s[0], 'venda', 'vendas') + ' em ' + plural(g.re, 'reunião', 'reuniões') + '.' : 'Nenhuma reunião nesse período.';
+  $('kp').replaceChildren(...[
+    ...(EA && !E.p ? [['Leads recebidos', nf.format(g.leads), 'De ' + br(E.de) + ' a ' + br(E.ate)]] : []),
+    ['Reuniões realizadas', nf.format(g.re), 'De ' + br(E.de) + ' a ' + br(E.ate)],
+    ['Foram para Quente', pc(div(g.fq, g.re)), plural(g.fq, 'reunião', 'reuniões') + ', ' + g.s[1] + ' ainda em Quente'],
+    ['Foram para Morna', pc(div(g.fm, g.re)), plural(g.fm, 'reunião', 'reuniões') + ', ' + g.s[2] + ' ainda em Morna'],
+    ['Reuniões sem sucesso', pc(g.perd), plural(g.s[5], 'perdida', 'perdidas')],
+    vd ? ['Conversão de reunião', pc(g.conv), plural(g.s[0], 'venda', 'vendas') + ' em ' + plural(g.re, 'reunião', 'reuniões')] : ['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')],
+    ...(EA && !E.p ? [['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')], ['Leads que viraram venda', pl(g), plural(g.vendas, 'venda', 'vendas') + ' em ' + plural(g.leads, 'lead', 'leads')]] : []),
+    ['Valor vendido', rsc(g.valor), plural(g.vendas, 'venda', 'vendas') + (g.col ? ', ' + g.col + ' sem o status Ganho' : '')],
+  ].map(([t, v, s]) => { const ok = t === 'Valor vendido' && g.vendas, k = el(ok ? 'button' : 'div', null, ok ? 'k ab' : 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', s, 'm')); if (ok) { k.type = 'button'; k.append(el('u', 'Ver clientes')); k.onclick = () => abreVendas(g.V, quem); } return k; }));
+  const L = (E.c < 0 ? B.closers.map((_, i) => i) : [E.c]).map((i) => [B.closers[i], calc(i, E.de, E.ate)]).sort((x, y) => y[1].re - x[1].re), mx = Math.max(1, ...L.map((l) => l[1].re));
+  $('barras').replaceChildren(...L.map(([nome, r]) => {
+    const w = el('div', null, 'bl'), t = el('div', null, 'bt'), s = el('div', null, 'bs'); s.style.width = 'calc((100% - 38px) * ' + r.re / mx + ')';
+    r.s.forEach((q, i) => { if (!q) return; const p = el('span', q / mx > .05 ? q : ''); p.style.cssText = 'flex:' + q + ' 1 0;background:' + COR[i] + ';color:' + TXT[i]; comDica(p, nome + ', ' + ROT[i] + ': ' + q + ' (' + pc(q / r.re) + ')'); s.append(p); });
+    t.append(s, el('span', r.re, 'm')); w.append(el('span', nome), t); return w;
+  }));
+  const time = SO ? [] : [[TUDO ? 'Time' : 'Total', calc(-1, E.de, E.ate), 't']], T = [...L, ...time];
+  tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
+  tabela('vel', ['Closer', 'Agendada até Quente', 'Agendada até a venda', 'Agendada até a perda', 'Resposta no WhatsApp'], T.map(([x, r, c]) => [[x, dd(media(r.tq), r.tq.length), dd(media(r.tg), r.tg.length), dd(media(r.tp), r.tp.length), mi(r.resp)], c]));
+  const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), v = z.filter((a) => a[3]).length; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Em média há ' + dd(media(z.map((a) => a[5]))) : 'Nenhum lead')); if (v) p.append(el('span', nf.format(v) + ' há mais de 7 dias')); l.append(p); }); w.append(el('h3', x), l); return w; };
+  $('qm').replaceChildren(...[...(E.c < 0 ? time : []), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
+  tabela('oq', ['Closer', 'Marcadas', 'Realizadas', 'No-show', 'Reagendadas', 'Canceladas antes', 'Sem resultado'], T.map(([x, r, c]) => { const h = [0, 1, 2].map((k) => r.G.filter((z) => z[3] === k).length); return [[x, r.re + r.faltas + r.G.length, r.re, r.faltas, ...h], c]; }));
+  const porDia = dias <= 16, ini = porDia ? E.de : E.de - ((new Date(D0 + E.de * 864e5).getUTCDay() + 6) % 7), passo = porDia ? 1 : 7, G = [];
+  for (let k = ini; k <= E.ate; k += passo) { const r = calc(E.c, Math.max(k, E.de), Math.min(k + passo - 1, E.ate)); G.push([Math.max(k, E.de), r.re, r.s[0], r.vendas, r.valor]); }
+  $('ht').textContent = porDia ? 'Reuniões por dia' : 'Reuniões por semana'; const pula = Math.ceil(G.length / 8);
+  const grafico = (id, val, txt) => { const m = Math.max(1, ...G.map((x) => x[val])); $(id).replaceChildren(...G.map((x, i) => { const c = el('div'), b = el('i'); b.style.height = x[val] / m * 165 + 'px'; c.append(el('span', x[val] || ''), b, el('small', i % pula ? '' : br(x[0]))); comDica(c, (porDia ? '' : 'Semana de ') + br(x[0]) + ': ' + txt(x)); return c; })); };
+  grafico('cols', 1, (x) => plural(x[1], 'reunião', 'reuniões') + ', ' + plural(x[2], 'virou venda', 'viraram venda')); grafico('colv', 3, (x) => plural(x[3], 'venda', 'vendas') + ', ' + rs(x[4]));
+  $('hv').textContent = porDia ? 'Vendas por dia' : 'Vendas por semana';
+  const Z = B.prod.map((x, i) => { const v = g.V.filter((q) => q[5] & 1 << i); return [x, v.length, soma(v, 3), i]; }).filter((x) => x[1] && (!E.p || E.p & 1 << x[3])).sort((x, y) => y[2] - x[2]), mz = Z.length ? Math.max(1, Z[0][2]) : 1;
+  $('vp').replaceChildren(...(Z.length ? Z.map(([x, q, v]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = v / mz * 100 + '%'; b.append(u); d.append(el('span', x), el('span', rs(v) + ' em ' + plural(q, 'venda', 'vendas')), b); return d; }) : [el('p', 'Nenhuma venda com esses filtros.', 'm')]));
+  const sel = B.prod.filter((_, i) => E.p & 1 << i); $('nt').hidden = !TUDO; $('ps').textContent = !sel.length ? 'Todos os produtos' : sel.length === 1 ? sel[0] : sel.length + ' produtos'; $('np').hidden = !E.p;
+  $('lista').querySelectorAll('input').forEach((c, i) => { c.checked = !!(E.p & 1 << i); });
+  compara();
+  const P = {}; B.p.forEach((p) => { if ((E.c < 0 || p[0] === E.c) && (E.f < 0 || p[1] === E.f) && p[2] >= E.de && p[2] <= E.ate) P[p[3]] = (P[p[3]] || 0) + p[4]; });
+  const Q = Object.entries(P).sort((x, y) => y[1] - x[1]).slice(0, 8);
+  $('mo').replaceChildren(...(Q.length ? Q.map(([i, q]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = q / Q[0][1] * 100 + '%'; b.append(u); d.append(el('span', B.motivos[i]), el('span', nf.format(q)), b); return d; }) : [el('p', 'Nenhuma perda registrada nesse período.', 'm')]));
+};
+$('closer').append(new Option(TUDO ? 'Todos os closers' : 'Todos os liberados', -1), ...B.closers.map((c, i) => new Option(c, i)));
+$('funil').append(new Option('Todos os funis', -1), ...B.funis.map((c, i) => new Option(c, i)));
+$('closer').onchange = (e) => { E.c = +e.target.value; pinta(); }; $('funil').onchange = (e) => { E.f = +e.target.value; if (E.e >= 0 && E.f !== EVS[E.e].funil) E.e = -1; pinta(); };
+$('le').hidden = !EVS.length; $('evento').append(new Option('Todos os eventos', -1), ...EVS.map((x, i) => new Option(x.menu || x.nome, i)));
+$('evento').onchange = (e) => { const a = EVS[E.e]; E.e = +e.target.value; const x = EVS[E.e]; $('erro').hidden = true; if (x) { E.f = x.funil; E.de = Math.max(0, n(x.de)); E.ate = Math.min(HOJE, n(x.ate)); } else if (a) { E.f = -1; E.de = HOJE - 29; E.ate = HOJE; } pinta(); };
+if (SO) { E.c = 0; $('lc').hidden = true; }
+$('atalhos').append(...ATA.map(([t, f]) => { const b = el('button', t); b.type = 'button'; b.onclick = () => { [E.de, E.ate] = f(); $('erro').hidden = true; pinta(); }; return b; }));
+const datas = () => {
+  const x = $('de').value, y = $('ate').value, er = $('erro'); if (!x || !y || x < '2000' || y < '2000') return;
+  const a = n(x), b = n(y), lim = br(0) + '/' + B.min.slice(0, 4) + ' a ' + br(HOJE) + '/' + B.hoje.slice(0, 4);
+  const msg = a > b ? 'A data inicial está depois da final. Ajuste uma das duas.' : a < 0 || b > HOJE ? 'Este painel tem dados de ' + lim + '. Escolha datas dentro desse intervalo.' : '';
+  er.textContent = msg; er.hidden = !msg; if (msg) return; E.de = a; E.ate = b; pinta();
+};
+const NC = [['Mês passado e este mês', () => { const f = n(B.hoje.slice(0, 8) + '01'); return [[Math.max(0, n(iso(f - 1).slice(0, 8) + '01')), f - 1], [f, HOJE]]; }], ['30 dias e os 30 anteriores', () => [[Math.max(0, HOJE - 59), HOJE - 30], [HOJE - 29, HOJE]]], ['15 dias e os 15 anteriores', () => [[HOJE - 29, HOJE - 15], [HOJE - 14, HOJE]]], ['7 dias e os 7 anteriores', () => [[HOJE - 13, HOJE - 7], [HOJE - 6, HOJE]]]];
+const compara = () => {
+  const A = calc(E.c, ...E.a), Z = calc(E.c, ...E.b), da = E.a[1] - E.a[0] + 1, db = E.b[1] - E.b[0] + 1;
+  ['a', 'b'].forEach((k) => { $(k + '1').value = iso(E[k][0]); $(k + '2').value = iso(E[k][1]); });
+  [...$('atc').children].forEach((b, i) => b.setAttribute('aria-pressed', JSON.stringify(NC[i][1]()) === JSON.stringify([E.a, E.b])));
+  $('ct').textContent = br(E.a[0]) + ' a ' + br(E.a[1]) + ' e ' + br(E.b[0]) + ' a ' + br(E.b[1]) + (E.c < 0 ? '' : ', ' + B.closers[E.c]);
+  const q = (v) => v == null ? '—' : nf.format(v), L = [['Reuniões realizadas', 're', q, 1, 'n'], ['Conversão de reunião', 'conv', pc, 1, 'p'], ['Vendas', 'vendas', q, 1, 'n'], ['Valor vendido', 'valor', rsc, 1, 'n'], ['Ticket médio', 'ticket', rsc, 1, 'n'], ['Foram para Quente', (x) => div(x.fq, x.re), pc, 1, 'p'], ['Foram para Morna', (x) => div(x.fm, x.re), pc, 0, 'p'], ['Reuniões sem sucesso', 'perd', pc, -1, 'p'],
+    ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['Da agenda até Quente', (x) => media(x.tq), dd, -1, 'n'], ['Da agenda até a venda', (x) => media(x.tg), dd, -1, 'n'], ...(E.c < 0 ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
+  $('vs').replaceChildren(...L.map(([t, k, f, bom, tipo]) => {
+    const v = typeof k === 'function' ? k : (x) => x[k], x = v(A), y = v(Z), d = el('div'), m = el('span', t), s = el('small'); let w = '';
+    if (x == null || y == null) s.textContent = 'Sem dados para comparar';
+    else { const df = tipo === 'p' ? Math.round(y * 100) - Math.round(x * 100) : y - x; if (!df) s.textContent = 'Igual'; else { const pf = tipo === 'p' ? Math.abs(df) + (Math.abs(df) === 1 ? ' ponto' : ' pontos') : x ? Math.round(Math.abs(df) / x * 100) + '%' : ''; s.textContent = (df > 0 ? 'Subiu ' : 'Caiu ') + pf; w = !bom ? '' : df * bom > 0 ? 'bom' : 'ruim'; } }
+    s.className = w; m.append(s); d.append(el('b', f(x)), m, el('b', f(y))); return d;
+  }));
+  $('cn').textContent = (da === db ? 'Os dois períodos têm ' + plural(da, 'dia', 'dias') + '.' : 'Atenção: o período 1 tem ' + plural(da, 'dia', 'dias') + ' e o período 2 tem ' + plural(db, 'dia', 'dias') + '. Para comparar com justiça, olhe os percentuais, o ticket e os tempos.') + ' Reuniões recentes ainda podem virar venda, então a conversão do período mais novo tende a crescer.' + (Math.min(E.a[0], E.b[0]) < n('2026-11-19') ? ' As colunas Quente e Morna começaram a ser usadas em novembro (no Clube H&R, por volta do dia 19), então os percentuais de antes disso ficam mais baixos.' : '');
+  tabela('cc', ['Closer', 'Reuniões', 'Conversão', 'Vendas', 'Valor'], [...(E.c < 0 ? B.closers.map((_, i) => i) : [E.c]), ...(SO ? [] : [-1])].map((i) => { const x = calc(i, ...E.a), y = calc(i, ...E.b), j = (f, k) => f(x[k]) + ' → ' + f(y[k]); return [[i < 0 ? (TUDO ? 'Time' : 'Total') : B.closers[i], j(q, 're'), j(pc, 'conv'), j(q, 'vendas'), j(rsc, 'valor')], i < 0 ? 't' : null]; }));
+};
+const datasC = () => {
+  const v = ['a1', 'a2', 'b1', 'b2'].map((i) => $(i).value), er = $('erc'); if (v.some((x) => !x || x < '2000')) return;
+  const [p, q, t, u] = v.map(n), lim = br(0) + ' a ' + br(HOJE);
+  const msg = p > q ? 'No período 1, a data inicial está depois da final.' : t > u ? 'No período 2, a data inicial está depois da final.' : Math.min(p, t) < 0 || Math.max(q, u) > HOJE ? 'Este painel tem dados de ' + lim + '. Escolha datas dentro desse intervalo.' : '';
+  er.textContent = msg; er.hidden = !msg; if (msg) return; E.a = [p, q]; E.b = [t, u]; compara();
+};
+['a1', 'a2', 'b1', 'b2'].forEach((i) => { $(i).min = B.min; $(i).max = B.hoje; $(i).onchange = datasC; });
+$('atc').append(...NC.map(([t, f]) => { const b = el('button', t); b.type = 'button'; b.onclick = () => { [E.a, E.b] = f(); $('erc').hidden = true; compara(); }; return b; }));
+const abre = () => {
+  const ks = [...$('menu').children].map((a) => a.hash.slice(1)), k = ks.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'geral'; E.v = k;
+  ks.forEach((x, i) => { $('v-' + x).hidden = x !== k; if (x === k) $('menu').children[i].setAttribute('aria-current', 'page'); else $('menu').children[i].removeAttribute('aria-current'); });
+  const semData = k === 'comparar' || k === 'carteira'; document.querySelectorAll('.dt').forEach((e) => { e.hidden = semData; }); $('atalhos').hidden = semData; if (semData) $('erro').hidden = true;
+};
+$('menu').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); history.replaceState(null, '', a.hash); abre(); };
+addEventListener('hashchange', abre);
+const limpar = el('button', 'Mostrar todos os produtos'); limpar.type = 'button'; limpar.onclick = () => { E.p = 0; $('pd').open = false; pinta(); };
+$('lista').append(limpar, ...B.prod.map((x, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.onchange = () => { E.p ^= 1 << i; pinta(); }; l.append(c, el('span', x)); return l; }));
+addEventListener('pointerdown', (e) => { if (!$('pd').contains(e.target)) $('pd').open = false; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('pd').open) { $('pd').open = false; $('ps').focus(); } });
+['de', 'ate'].forEach((i) => { $(i).min = B.min; $(i).max = B.hoje; $(i).onchange = datas; });
+$('leg').append(...ROT.map((r, i) => { const s = el('span'), b = el('i'); b.style.background = COR[i]; s.append(b, r); return s; }));
+$('lido').textContent = 'Números do Clint em ' + B.lido.slice(8, 10) + '/' + B.lido.slice(5, 7) + '/' + B.lido.slice(0, 4) + ' às ' + B.lido.slice(11);
+pinta(); abre();
+};
+// ---- entrada, cadastro e aprovação ----
+// Quem decide o que cada pessoa recebe são as regras do banco (firestore.rules), não esta página.
+(() => {
+const K = 'AIzaSyAeFvMWQrOH_7zIM5UCJpx6uSp3uyr2o0M', DOCS = 'projects/painel-closers/databases/(default)/documents', FS = 'https://firestore.googleapis.com/v1/' + DOCS;
+const $ = (i) => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+const guarda = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }, pega = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const mk = location.hash.match(/^#i=([\w-]{40,})$/); let CHAVE = mk ? mk[1] : pega('ativa') || ''; if (mk) { guarda('ativa', CHAVE); history.replaceState(null, '', location.pathname); }
+['chave'].forEach((k) => guarda(k, null));
+const ERR = {EMAIL_EXISTS: 'Este e-mail já tem cadastro. Use "Entrar" ou "Esqueci a senha".', INVALID_LOGIN_CREDENTIALS: 'E-mail ou senha não conferem.', EMAIL_NOT_FOUND: 'E-mail ou senha não conferem.', INVALID_PASSWORD: 'E-mail ou senha não conferem.', INVALID_EMAIL: 'Confira o e-mail: ele parece incompleto.', USER_DISABLED: 'Este acesso foi desativado.', TOO_MANY_ATTEMPTS_TRY_LATER: 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.', WEAK_PASSWORD: 'Use uma senha com pelo menos 8 caracteres.', PASSWORD_DOES_NOT_MEET_REQUIREMENTS: 'Use uma senha mais forte, com letras e números.'};
+const erro = (c) => { const e = new Error(ERR[c] || 'Não foi possível concluir agora. Confira a internet e tente de novo.'); e.c = c; return e; };
+let S = null; // sessão: token, renova, uid, vence
+const auth = async (m, corpo) => { let r, j; try { r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:' + m + '?key=' + K, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Firebase-Locale': 'pt-BR'}, body: JSON.stringify(corpo)}); j = await r.json(); } catch (e) { throw erro('REDE'); } if (!r.ok) throw erro(String(j.error && j.error.message || '').split(' ')[0].replace(/:$/, '')); return j; };
+const sessao = (j) => { S = {token: j.idToken || j.id_token, renova: j.refreshToken || j.refresh_token, uid: j.localId || j.user_id, vence: Date.now() + 3e6}; guarda('sessao', S.renova); };
+const renova = async (t) => { let r; try { r = await fetch('https://securetoken.googleapis.com/v1/token?key=' + K, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(t)}); } catch (e) { throw erro('REDE'); } if (!r.ok) throw erro('SESSAO'); sessao(await r.json()); };
+const banco = async (url, op) => { if (Date.now() > S.vence) await renova(S.renova); let r; try { r = await fetch(url, {...op, cache: 'no-store', headers: {Authorization: 'Bearer ' + S.token, ...(op && op.body ? {'Content-Type': 'application/json'} : {})}}); } catch (e) { throw erro('REDE'); } if (r.status === 404) return null; if (!r.ok) throw erro(r.status === 403 ? 'NEGADO' : 'BANCO'); return r.json(); };
+const val = (v) => 'stringValue' in v ? v.stringValue : 'booleanValue' in v ? v.booleanValue : 'timestampValue' in v ? v.timestampValue : 'arrayValue' in v ? (v.arrayValue.values || []).map(val) : null;
+const cod = (v) => typeof v === 'string' ? {stringValue: v} : typeof v === 'boolean' ? {booleanValue: v} : {arrayValue: {values: v.map(cod)}};
+const lerDoc = (d) => d && Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, val(v)]));
+const ler = async (c) => lerDoc(await banco(FS + '/' + c));
+const campos = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, cod(v)]));
+const grava = (w) => banco(FS + ':commit', {method: 'POST', body: JSON.stringify({writes: w})});
+const doc = (c, o) => ({update: {name: DOCS + '/' + c, fields: campos(o)}});
+
+const tela = (tit, ...x) => { $('pg').hidden = true; $('ent').hidden = false; $('entc').replaceChildren(el('h1', tit), ...x); };
+const p = (t, c) => el('p', t, c || 'm'), aviso = () => { const e = el('p', null, 'erro'); e.setAttribute('role', 'alert'); e.hidden = true; return e; };
+const botao = (t, f, c) => { const b = el('button', t, c || 'bo'); b.type = 'button'; b.onclick = f; return b; };
+const campo = (t, a) => { const l = el('label', t), i = el('input'); Object.assign(i, {required: true, ...a}); l.append(i); return [l, i]; };
+const roda = async (b, er, f) => { const t = b.textContent; b.disabled = true; b.textContent = 'Aguarde'; er.hidden = true; try { await f(); } catch (e) { er.textContent = e.message; er.hidden = false; } b.disabled = false; b.textContent = t; };
+const formu = (cs, txt, f) => { const m = el('form'), b = el('button', txt, 'bo'), er = aviso(); m.append(...cs.map((c) => c[0]), er, b); m.onsubmit = (e) => { e.preventDefault(); roda(b, er, f); }; return m; };
+const sair = () => { guarda('sessao', null); S = null; location.hash = ''; location.reload(); };
+
+const entrar = (msg) => {
+  const e = campo('E-mail', {type: 'email', autocomplete: 'username'}), s = campo('Senha', {type: 'password', autocomplete: 'current-password'}), l = el('div', null, 'ln');
+  l.append(botao('Criar cadastro', cadastro, 'lk'), botao('Esqueci a senha', esqueci, 'lk'));
+  tela('Desempenho dos closers', p(msg || 'Entre com seu e-mail e senha.'), formu([e, s], 'Entrar', async () => { sessao(await auth('signInWithPassword', {email: e[1].value.trim(), password: s[1].value, returnSecureToken: true})); await segue(); }), l);
+};
+const cadastro = () => {
+  const n = campo('Nome completo', {autocomplete: 'name', maxLength: 80}), e = campo('E-mail', {type: 'email', autocomplete: 'username'}), s = campo('Crie uma senha (8 caracteres ou mais)', {type: 'password', autocomplete: 'new-password', minLength: 8});
+  tela('Criar cadastro', p('Depois do cadastro, seu acesso precisa ser aprovado. Crie uma senha só para este painel.'), formu([n, e, s], 'Criar cadastro', async () => {
+    if (!n[1].value.trim()) throw new Error('Preencha seu nome.');
+    sessao(await auth('signUp', {email: e[1].value.trim(), password: s[1].value, displayName: n[1].value.trim(), returnSecureToken: true}));
+    await auth('sendOobCode', {requestType: 'VERIFY_EMAIL', idToken: S.token}); await segue();
+  }), botao('Já tenho cadastro', () => entrar(), 'lk'));
+};
+const esqueci = () => {
+  const e = campo('E-mail', {type: 'email', autocomplete: 'username'});
+  tela('Esqueci a senha', p('Enviamos um link para você criar outra senha.'), formu([e], 'Enviar link', async () => { try { await auth('sendOobCode', {requestType: 'PASSWORD_RESET', email: e[1].value.trim()}); } catch (x) { if (x.c !== 'EMAIL_NOT_FOUND') throw x; } entrar('Se esse e-mail tiver cadastro, o link chega em alguns minutos. Veja também o spam.'); }), botao('Voltar', () => entrar(), 'lk'));
+};
+const espera = (tit, txt, extra) => { const er = aviso(), b = botao('Verificar de novo', () => roda(b, er, async () => { await renova(S.renova); await segue(); })); tela(tit, p(txt), er, b, ...(extra || []), botao('Sair', sair, 'lk')); };
+const confirma = (email) => { const o = el('p', 'E-mail enviado de novo.', 'ok'), er = aviso(); o.hidden = true; const b = botao('Reenviar e-mail', () => roda(b, er, async () => { await auth('sendOobCode', {requestType: 'VERIFY_EMAIL', idToken: S.token}); o.hidden = false; }), 'bo s'); espera('Confirme seu e-mail', 'Enviamos um link para ' + email + '. Abra o link e depois toque em "Verificar de novo". Se não achar, veja no spam.', [b, o, er]); };
+
+const segue = async () => {
+  const u = (await auth('lookup', {idToken: S.token})).users[0];
+  if (!u.emailVerified) return confirma(u.email);
+  if (!JSON.parse(atob(S.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email_verified) await renova(S.renova);
+  let cfg, adm = true; try { cfg = await ler('config/importacao'); } catch (e) { if (e.c !== 'NEGADO') throw e; adm = false; }
+  if (adm) return administra(cfg);
+  let eu = await ler('usuarios/' + S.uid);
+  if (!eu) { await grava([{...doc('usuarios/' + S.uid, {nome: (u.displayName || u.email).slice(0, 80), email: u.email, estado: 'pendente', tudo: false, closers: [], nomes: false}), updateTransforms: [{fieldPath: 'criado', setToServerValue: 'REQUEST_TIME'}], currentDocument: {exists: false}}]); eu = {estado: 'pendente'}; }
+  if (eu.estado === 'recusado') return espera('Acesso não liberado', 'Seu cadastro não está liberado para ver o painel. Fale com o responsável.');
+  if (eu.estado !== 'aprovado' || !eu.tudo && !eu.closers.length) return espera('Aguardando aprovação', 'Seu cadastro foi recebido. Assim que for aprovado, o painel aparece aqui.');
+  const base = JSON.parse((await ler('base/painel')).j);
+  await monta(base, eu.tudo ? base.ids : eu.closers, eu.tudo, eu.nomes);
+};
+const monta = async (base, ids, tudo, comNomes) => {
+  const D = await Promise.all(ids.map(async (id) => [id, JSON.parse((await ler('dados/' + id)).j), comNomes ? JSON.parse((await ler('nomes/' + id)).j) : null]));
+  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = [];
+  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => N.push(n ? n[i] : null)); });
+  painel(B, N, tudo); $('ent').hidden = true; $('pg').hidden = false;
+};
+const b64 = (x) => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const importa = async (cfg) => {
+  const chave = CHAVE || cfg && cfg.chave; let a; try { const r = await fetch('dados.enc', {cache: 'no-store'}); if (r.ok) a = await r.json(); } catch (e) {}
+  if (!a || !chave || cfg && cfg.versao === a.v && !CHAVE) return;
+  let q; try { const k = await crypto.subtle.importKey('raw', b64(chave), 'AES-GCM', false, ['decrypt']); q = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(a.i)}, k, b64(a.c)))); } catch (e) { if (cfg) return; throw new Error('O link de ativação não confere. Abra o link completo que você recebeu.'); }
+  const {nomes, ...base} = q.base;
+  await grava([doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
+};
+const administra = async (cfg) => {
+  await importa(cfg); const b = await ler('base/painel');
+  if (!b) return espera('Falta ativar o painel', 'Você entrou como administrador, mas os dados ainda não foram carregados. Abra o link de ativação completo.');
+  const nomes = JSON.parse((await ler('config/closers')).j), base = JSON.parse(b.j);
+  await monta(base, base.ids, true, true); $('bac').hidden = false; $('bac').onclick = () => { $('da').showModal(); acessos(nomes); }; acessos(nomes).catch(() => {});
+};
+const EST = {pendente: 'Aguardando sua aprovação', aprovado: 'Acesso liberado', recusado: 'Sem acesso'};
+const acessos = async (nomes) => {
+  let L = [], pg = ''; do { const r = await banco(FS + '/usuarios?pageSize=100' + (pg ? '&pageToken=' + encodeURIComponent(pg) : '')) || {}; L.push(...(r.documents || []).map((d) => ({id: d.name.split('/').pop(), ...lerDoc(d)}))); pg = r.nextPageToken; } while (pg);
+  const O = {pendente: 0, aprovado: 1, recusado: 2}; L.sort((a, b) => O[a.estado] - O[b.estado] || a.nome.localeCompare(b.nome, 'pt-BR')); const n = L.filter((x) => x.estado === 'pendente').length;
+  $('bac').textContent = n ? 'Acessos (' + n + ' para aprovar)' : 'Acessos'; $('bac').className = n ? 'bo' : 'bo s';
+  $('das').textContent = L.length ? n ? n === 1 ? '1 pessoa aguardando' : n + ' pessoas aguardando' : 'Ninguém aguardando' : 'Ninguém se cadastrou ainda. Mande o link do painel para a pessoa criar o cadastro.';
+  $('us').replaceChildren(...L.map((x) => {
+    const w = el('div', null, x.estado === 'pendente' ? 'pe' : ''), t = el('div'), fs = el('fieldset'), g = el('div', null, 'cl'), bs = el('div', null, 'ln'), er = aviso(), ok = el('p', 'Salvo.', 'ok'); ok.hidden = true;
+    const op = (txt, tipo, nome, on) => { const l = el('label', null, 'op'), i = el('input'); i.type = tipo; if (nome) i.name = nome; i.checked = on; l.append(i, txt); return [l, i]; };
+    const tu = op('Tudo, com todos os closers', 'radio', 'v' + x.id, x.tudo), so = op('Só os números de:', 'radio', 'v' + x.id, !x.tudo), cs = nomes.map((c, i) => op(c, 'checkbox', '', x.closers.includes('c' + i))), nc = op('Mostrar os nomes dos clientes', 'checkbox', '', x.nomes);
+    const viz = () => { cs.forEach((c) => { c[1].disabled = tu[1].checked; }); ok.hidden = true; }; [tu, so, nc, ...cs].forEach((c) => { c[1].onchange = viz; }); viz();
+    t.append(el('h3', x.nome), p(x.email + ' · ' + EST[x.estado])); g.append(...cs.map((c) => c[0])); fs.append(el('legend', 'O que esta pessoa vê'), tu[0], so[0], g, nc[0]);
+    const salva = (b, estado) => roda(b, er, async () => {
+      const ch = tu[1].checked ? [] : cs.map((c, i) => c[1].checked ? 'c' + i : '').filter(Boolean); if (estado === 'aprovado' && !tu[1].checked && !ch.length) throw new Error('Marque pelo menos um closer, ou escolha "Tudo".');
+      await grava([{...doc('usuarios/' + x.id, {estado, tudo: estado === 'aprovado' && tu[1].checked, closers: estado === 'aprovado' ? ch : [], nomes: estado === 'aprovado' && nc[1].checked}), updateMask: {fieldPaths: ['estado', 'tudo', 'closers', 'nomes']}, currentDocument: {exists: true}}]);
+      if (x.estado === estado) ok.hidden = false; else await acessos(nomes);
+    });
+    const a = botao(x.estado === 'aprovado' ? 'Salvar' : 'Aprovar', () => salva(a, 'aprovado')); bs.append(a);
+    if (x.estado !== 'recusado') { const c = botao(x.estado === 'aprovado' ? 'Tirar acesso' : 'Recusar', () => salva(c, 'recusado'), 'bo s'); bs.append(c); }
+    w.append(t, fs, er, ok, bs); return w;
+  }));
+};
+$('daf').onclick = () => $('da').close(); $('bsa').onclick = sair;
+(async () => { const t = pega('sessao'); if (!t) return entrar(CHAVE ? 'Você abriu o link de ativação. Se for seu primeiro acesso, toque em "Criar cadastro".' : ''); try { await renova(t); await segue(); } catch (e) { if (e.c === 'REDE') return tela('Sem conexão', p(e.message), botao('Tentar de novo', () => location.reload())); if (e.c === 'SESSAO') { guarda('sessao', null); return entrar(); } tela('Não foi possível abrir', p(e.message), botao('Tentar de novo', () => location.reload()), botao('Sair', sair, 'lk')); } })();
+})();
+</script>
+</body>
+</html>
