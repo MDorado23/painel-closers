@@ -110,6 +110,13 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 .mo .li{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:14px;padding:5px 0}.mo .li span:nth-child(2){color:var(--au2)}.mo .li:focus-visible{outline:2px solid var(--au);outline-offset:4px;border-radius:4px}.mo .tt{border-top:1px solid #2c281f;padding-top:12px}.mo .tt b{font-weight:500;color:var(--au2)}#sd{margin-top:32px}
 .par2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.par2>*{display:grid;gap:4px;min-width:0}.par2 .m{font-size:13px;line-height:1.35}.dq{background:none;border:0;margin:0;font:inherit;color:inherit;text-align:left;border-left:1px solid #3a3426;padding:0 0 0 12px}.par2 button.dq{cursor:pointer}.par2 button.dq .m{text-decoration:underline;text-decoration-color:#6b5628;text-underline-offset:3px}.par2 button.dq:focus-visible{outline:2px solid var(--au);outline-offset:3px;border-radius:4px}
 @media (max-width:640px){#vel td:not(:first-child){white-space:pre-line}#vel th,#vel td{padding-left:4px;padding-right:4px;font-size:13.5px}#vel th:first-child,#vel td:first-child{padding-left:12px;white-space:normal;min-width:0}#vel th:last-child,#vel td:last-child{padding-right:10px}#vel .or{gap:4px}}
+.menu.dez{grid-template-columns:repeat(10,minmax(0,1fr))}
+.pgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.pg1{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:18px;display:grid;gap:16px;min-width:0}
+.pgt{display:flex;justify-content:space-between;align-items:start;gap:12px}.pgt>div{min-width:0}.pgt h3{margin:0 0 4px;font-weight:500;font-size:18px;overflow-wrap:anywhere}.pgt p{margin:0;font-size:14px}.sit{flex:none;max-width:45%;font-size:13px;line-height:1.25;border:1px solid #6b5628;color:var(--au2);border-radius:10px;padding:5px 10px}.sit.bom{border-color:#3f6b48;color:#8fcf9b}.sit.ruim{border-color:#7c4436;color:#f0a08a}
+.pg1 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}.pg1 legend{padding:0;font-size:13px;color:var(--mu)}.pg1 .tp{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;color:var(--tx);cursor:pointer}.pg1 .tp input{width:20px;height:20px;accent-color:var(--au);margin:0}
+.pgn,.pgp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pgn>div{display:grid;gap:3px}.pgn span{font-size:13px}.pgn b{font-weight:500;font-size:24px;letter-spacing:-.02em;color:var(--au2)}.pg1 label:not(.tp){display:grid;gap:6px;align-content:end;font-size:13px;color:var(--mu);min-width:0}
+.pg1 input[type=text],.pg1 textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:0 12px;height:46px;width:100%;min-width:0;box-sizing:border-box}.pg1 textarea{height:auto;min-height:72px;padding:11px 12px;resize:vertical;line-height:1.4}.pg1 input:focus-visible,.pg1 textarea:focus-visible{outline:2px solid var(--au);outline-offset:1px}.pg1 p{margin:0}.pgb{display:flex;align-items:center;gap:14px}
+@media (max-width:1100px){.menu.dez{grid-template-columns:repeat(5,minmax(0,1fr))}}@media (max-width:860px){.pgl{grid-template-columns:minmax(0,1fr)}}@media (max-width:640px){.menu.dez{grid-template-columns:repeat(3,minmax(0,1fr))}.menu.dez a:last-child{grid-column:1/-1;min-height:0;display:flex;align-items:center;justify-content:start}}
 </style>
 </head>
 <body>
@@ -126,6 +133,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <a href="#velocidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l3 2M10 2h4"/></svg>Velocidade</a>
 <a href="#evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Evolução</a>
 <a href="#perdas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9 9l6 6M15 9l-6 6"/></svg>Motivos de perda</a>
+<a href="#pagamentos" id="mpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM3 11h18M7 15h4"/></svg>Pagamentos</a>
 </nav>
 <section class="filtros" aria-label="Filtros">
 <div class="campos">
@@ -146,6 +154,10 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <div class="kp" id="kp"></div>
 </section>
 <section id="sd"><h2 id="dh"></h2><div class="cx"><div class="mo" id="dm"></div></div><p class="m nota" id="dn"></p></section>
+</div>
+<div class="vista" id="v-pagamentos" hidden>
+<section><h2>Pagamento dos ingressos</h2><div class="kp" id="pgk" aria-live="polite"></div></section>
+<section style="margin-top:32px"><h2>Vendas</h2><div class="pgl" id="pgl"></div><p class="m nota">Só você, como administrador, vê e edita esta tela. O valor do ingresso vem do Clint. A lista mostra as vendas de ingresso do Clube H&amp;R dentro dos filtros escolhidos.</p></section>
 </div>
 <div class="vista" id="v-comparar" hidden>
 <section><h2>Escolha os dois períodos</h2><div class="lados"><div class="lado"><h3><i style="background:#8b8373"></i>Período 1</h3><div class="par"><label>De<input type="date" id="a1"></label><label>Até<input type="date" id="a2"></label></div></div><div class="lado"><h3><i style="background:#f0d694"></i>Período 2</h3><div class="par"><label>De<input type="date" id="b1"></label><label>Até<input type="date" id="b2"></label></div></div></div><div class="atalhos" id="atc" role="group" aria-label="Comparações prontas" style="margin-top:14px"></div><p class="erro" id="erc" role="alert" hidden style="margin-top:10px"></p></section>
@@ -197,7 +209,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <dialog id="da" aria-labelledby="dat"><div class="dt0"><div><span><h2 id="dat">Acessos ao painel</h2><p class="m" id="das"></p></span><button class="fe" id="daf" type="button" aria-label="Fechar">×</button></div></div><div class="us" id="us"></div></dialog>
 <div id="dica" hidden></div>
 <script>
-const painel = (B, NOMES, TUDO) => {
+const painel = (B, NOMES, TUDO, PAG) => {
 const $ = (i) => document.getElementById(i), D0 = Date.parse(B.min + 'T00:00Z');
 const n = (iso) => Math.round((Date.parse(iso + 'T00:00Z') - D0) / 864e5), iso = (k) => new Date(D0 + k * 864e5).toISOString().slice(0, 10);
 const br = (k) => { const s = iso(k); return s.slice(8) + '/' + s.slice(5, 7); };
@@ -268,6 +280,44 @@ const tabela = (id, cab, lin, ac) => {
   h.append(tr); lin.forEach(([x, cl]) => { const r = el('tr', null, cl); r.append(...x.map((v, i) => { const f = ac && ac(x, i); if (!f) return el('td', v); const d = el('td'), k = el('button', v, 'lk'); k.type = 'button'; k.onclick = f; d.append(k); return d; })); b.append(r); }); t.replaceChildren(h, b);
 };
 const ATA = [['7 dias', () => [HOJE - 6, HOJE]], ['15 dias', () => [HOJE - 14, HOJE]], ['30 dias', () => [HOJE - 29, HOJE]], ['60 dias', () => [Math.max(0, HOJE - 59), HOJE]], ['Este mês', () => [n(B.hoje.slice(0, 8) + '01'), HOJE]], ['Mês passado', () => { const f = n(B.hoje.slice(0, 8) + '01') - 1; return [Math.max(0, n(iso(f).slice(0, 8) + '01')), f]; }]];
+// acompanhamento de pagamentos: só existe para o administrador; cada venda é gravada pelo código do negócio no Clint
+const rc = (v) => 'R$ ' + new Intl.NumberFormat('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}).format(v);
+const emReais = (t) => { t = String(t).replace(/[R$\s]/g, ''); if (!t) return 0; if (!/^\d[\d.,]*$/.test(t)) return NaN; t = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : /\.\d{1,2}$/.test(t) ? t.replace(/\.(?=.*\.)/g, '') : t.replace(/\./g, ''); return Math.round(+t * 100) / 100; };
+const hojeL = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }, dBR = (x) => x.slice(8) + '/' + x.slice(5, 7) + '/' + x.slice(0, 4);
+const FICHA = new Map(); let PGV = [];
+const pgDe = (v) => ({t: '', p: 0, d: '', o: '', ...(PAG.dados[B.vi[B.v.indexOf(v)]] || {})});
+const pgSit = (v) => { const x = pgDe(v), f = Math.max(0, v[3] - x.p); return !f ? ['Quitado', 'bom', 3] : x.d && x.d < hojeL() ? ['Atrasado desde ' + dBR(x.d), 'ruim', 0] : x.p ? ['Pago em parte', '', x.d ? 1 : 2] : ['Nada pago', '', x.d ? 1 : 2]; };
+const pgResumo = () => {
+  const X = PGV.map(pgDe), val = soma(PGV, 3), pago = X.reduce((a, x) => a + x.p, 0), falta = PGV.reduce((a, v, i) => a + Math.max(0, v[3] - X[i].p), 0), du = X.filter((x) => x.t === 'd').length, si = X.filter((x) => x.t === 's').length, sem = X.length - du - si, at = PGV.filter((v) => pgSit(v)[1] === 'ruim').length;
+  const prox = PGV.map((v, i) => [X[i].d, v]).filter(([d, v]) => d && d >= hojeL() && pgSit(v)[2] === 1).sort((a, b) => a[0] < b[0] ? -1 : 1)[0];
+  $('pgk').replaceChildren(...[['Ingressos vendidos', nf.format(X.length), plural(si, 'simples', 'simples') + ' e ' + plural(du, 'duplo', 'duplos') + (sem ? ', ' + sem + ' sem tipo' : '')], ['Pessoas no evento', nf.format(X.length + du), sem ? 'Sem tipo conta como 1 pessoa' : 'Duplo conta como 2'], ['Valor vendido', rc(val), 'Soma dos ingressos'], ['Já pago', rc(pago), pc(div(pago, val)) + ' do valor vendido'], ['Falta pagar', rc(falta), plural(PGV.filter((v) => pgSit(v)[2] < 3).length, 'ingresso em aberto', 'ingressos em aberto')], ['Próximo pagamento', prox ? dBR(prox[0]).slice(0, 5) : '—', at ? plural(at, 'pagamento atrasado', 'pagamentos atrasados') : prox ? nomeV(prox[1]) : 'Nenhuma data marcada']].map(([t, v, x]) => { const k = el('div', null, 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', x, 'm')); return k; }));
+};
+const nomeV = (v) => NOMES[B.v.indexOf(v)] || 'Sem nome no Clint';
+const ficha = (v) => {
+  const id = B.vi[B.v.indexOf(v)]; if (FICHA.has(id)) return FICHA.get(id);
+  const x = pgDe(v), w = el('form', null, 'pg1'), top = el('div', null, 'pgt'), q = el('div'), sit = el('span', null, 'sit'), fs = el('fieldset'), falta = el('b'), er = el('p', null, 'erro'), ok = el('p', 'Salvo.', 'ok'), bt = el('button', 'Salvar', 'bo'); w.noValidate = true; er.hidden = ok.hidden = true; er.setAttribute('role', 'alert'); ok.setAttribute('role', 'status');
+  const campo = (t, c) => { const l = el('label', t); l.append(c); return l; }, inp = (tp, val) => { const i = el('input'); i.type = tp; i.value = val; return i; };
+  const pg = inp('text', x.p ? rc(x.p).slice(3) : ''), dt = inp('date', x.d), ob = el('textarea', x.o); pg.inputMode = 'decimal'; pg.placeholder = '0,00'; pg.autocomplete = 'off'; ob.rows = 2; ob.maxLength = 2000; ob.placeholder = 'Escreva o que quiser';
+  const tipos = [['s', 'Simples (1 pessoa)'], ['d', 'Duplo (2 pessoas)']].map(([k, t]) => { const l = el('label', null, 'tp'), i = inp('radio', k); i.name = 't' + id; i.checked = x.t === k; l.append(i, t); return [l, i]; });
+  q.append(el('h3', nomeV(v)), el('p', B.prod.filter((_, i) => v[5] & 1 << i).join(', ') + ' · ' + (B.closers[v[0]] || 'Sem closer do time') + ' · venda em ' + br(v[2]), 'm')); top.append(q, sit); fs.append(el('legend', 'Tipo do ingresso'), ...tipos.map((t) => t[0]));
+  const vals = el('div', null, 'pgn'), c1 = el('div'), c2 = el('div'); c1.append(el('span', 'Valor do ingresso', 'm'), el('b', rc(v[3]))); c2.append(el('span', 'Falta pagar', 'm'), falta); vals.append(c1, c2);
+  const conta = () => { const n0 = emReais(pg.value); falta.textContent = isNaN(n0) ? '—' : rc(Math.max(0, v[3] - n0)); }, marca = () => { const [t, c] = pgSit(v); sit.textContent = t; sit.className = 'sit ' + c; };
+  const par = el('div', null, 'pgp'), pe = el('div', null, 'pgb'); par.append(campo('Quanto já foi pago (R$)', pg), campo('Data do próximo pagamento', dt)); pe.append(bt, ok); bt.type = 'submit';
+  w.append(top, fs, vals, par, campo('Observação', ob), er, pe); w.oninput = () => { ok.hidden = true; conta(); }; conta(); marca();
+  w.onsubmit = async (e) => {
+    e.preventDefault(); er.hidden = ok.hidden = true; const n0 = emReais(pg.value), msg = isNaN(n0) ? 'Confira o valor pago. Use só números, como 5.000 ou 5.000,50.' : n0 > v[3] ? 'O valor pago é maior que o valor do ingresso, ' + rc(v[3]) + '. Confira o número ou corrija o valor no Clint.' : '';
+    if (msg) { er.textContent = msg; er.hidden = false; pg.focus(); return; }
+    const novo = {t: (tipos.find((t) => t[1].checked) || [0, {value: ''}])[1].value, p: n0, d: dt.value, o: ob.value.trim()}; bt.disabled = true; bt.textContent = 'Salvando';
+    try { await PAG.salva(id, novo); PAG.dados[id] = novo; pg.value = n0 ? rc(n0).slice(3) : ''; conta(); marca(); pgResumo(); ok.hidden = false; } catch (e2) { er.textContent = 'Não foi salvo. ' + e2.message; er.hidden = false; }
+    bt.disabled = false; bt.textContent = 'Salvar';
+  };
+  FICHA.set(id, w); return w;
+};
+const pagamentos = (V) => {
+  PGV = V.filter((v) => v[5] & 15); pgResumo();
+  $('pgl').replaceChildren(...(PGV.length ? PGV.slice().sort((a, b) => pgSit(a)[2] - pgSit(b)[2] || (pgDe(a).d || '9').localeCompare(pgDe(b).d || '9') || b[2] - a[2]).map(ficha) : [el('p', 'Nenhum ingresso vendido com esses filtros.', 'm')]));
+};
+if (PAG) $('menu').classList.add('dez'); else $('mpg').remove();
 const pinta = () => {
   const g = calc(E.c, E.de, E.ate), dias = E.ate - E.de + 1;
   $('de').value = iso(E.de); $('ate').value = iso(E.ate); $('closer').value = E.c; $('funil').value = E.f; $('evento').value = E.e;
@@ -295,6 +345,7 @@ const pinta = () => {
   const tot = el('div', null, 'tt'); tot.append(el('b', 'Total'), el('b', nf.format(g.re)));
   $('dm').replaceChildren(...DN.map(linha), tot);
   $('dn').textContent = 'Toque em uma linha para ver os clientes. Cada reunião aparece uma vez, na coluna em que o lead está hoje. As colunas Quente e Morna têm mais gente no Clint (' + g.q + ' e ' + g.m + ') porque também guardam leads sem reunião realizada nesse período.';
+  if (PAG) pagamentos(g.V);
   const L = (E.c < 0 ? B.closers.map((_, i) => i) : [E.c]).map((i) => [B.closers[i], calc(i, E.de, E.ate)]).sort((x, y) => y[1].re - x[1].re), mx = Math.max(1, ...L.map((l) => l[1].re));
   $('barras').replaceChildren(...L.map(([nome, r]) => {
     const w = el('div', null, 'bl'), t = el('div', null, 'bt'), s = el('div', null, 'bs'); s.style.width = 'calc((100% - 38px) * ' + r.re / mx + ')';
@@ -441,11 +492,11 @@ const segue = async () => {
   const base = JSON.parse((await ler('base/painel')).j);
   await monta(base, eu.tudo ? base.ids : eu.closers, eu.tudo, eu.nomes);
 };
-const monta = async (base, ids, tudo, comNomes) => {
+const monta = async (base, ids, tudo, comNomes, pag) => {
   const D = await Promise.all(ids.map(async (id) => [id, JSON.parse((await ler('dados/' + id)).j), comNomes ? JSON.parse((await ler('nomes/' + id)).j) : null]));
-  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = [];
-  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => N.push(n ? n[i] : null)); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); });
-  painel(B, N, tudo); $('ent').hidden = true; $('pg').hidden = false;
+  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = []; B.vi = [];
+  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => { N.push(n ? n[i] : null); if (pag) B.vi.push(pag.ids[id][i]); }); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); });
+  painel(B, N, tudo, pag); $('ent').hidden = true; $('pg').hidden = false;
 };
 const b64 = (x) => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 const importa = async (cfg) => {
@@ -453,13 +504,15 @@ const importa = async (cfg) => {
   if (!a || !chave || cfg && cfg.versao === a.v && !CHAVE) return;
   let q; try { const k = await crypto.subtle.importKey('raw', b64(chave), 'AES-GCM', false, ['decrypt']); q = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(a.i)}, k, b64(a.c)))); } catch (e) { if (cfg) return; throw new Error('O link de ativação não confere. Abra o link completo que você recebeu.'); }
   const {nomes, ...base} = q.base;
-  await grava([doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
+  await grava([doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/vendas', {j: JSON.stringify(q.vendas)}), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
 };
 const administra = async (cfg) => {
   await importa(cfg); const b = await ler('base/painel');
   if (!b) return espera('Falta ativar o painel', 'Você entrou como administrador, mas os dados ainda não foram carregados. Abra o link de ativação completo.');
   const nomes = JSON.parse((await ler('config/closers')).j), base = JSON.parse(b.j);
-  await monta(base, base.ids, true, true); $('bac').hidden = false; $('bac').onclick = () => { $('da').showModal(); acessos(nomes); }; acessos(nomes).catch(() => {});
+  const vd = await ler('config/vendas'), pd = await ler('config/pagamentos') || {};
+  const pag = vd && {ids: JSON.parse(vd.j), dados: Object.fromEntries(Object.entries(pd).map(([k, v]) => [k, JSON.parse(v)])), salva: (id, x) => grava([{...doc('config/pagamentos', {[id]: JSON.stringify(x)}), updateMask: {fieldPaths: ['`' + id + '`']}}])};
+  await monta(base, base.ids, true, true, pag); $('bac').hidden = false; $('bac').onclick = () => { $('da').showModal(); acessos(nomes); }; acessos(nomes).catch(() => {});
 };
 const EST = {pendente: 'Aguardando sua aprovação', aprovado: 'Acesso liberado', recusado: 'Sem acesso'};
 const acessos = async (nomes) => {
