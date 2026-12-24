@@ -109,7 +109,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 @media (max-width:640px){.campos label:not(.dt){grid-column:1/-1}.k.ab:last-child:nth-child(odd){grid-column:1/-1}}
 .mo .li{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:14px;padding:5px 0}.mo .li span:nth-child(2){color:var(--au2)}.mo .li:focus-visible{outline:2px solid var(--au);outline-offset:4px;border-radius:4px}.mo .tt{border-top:1px solid #2c281f;padding-top:12px}.mo .tt b{font-weight:500;color:var(--au2)}#sd{margin-top:32px}
 .par2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.par2>*{display:grid;gap:4px;min-width:0}.par2 .m{font-size:13px;line-height:1.35}.dq{background:none;border:0;margin:0;font:inherit;color:inherit;text-align:left;border-left:1px solid #3a3426;padding:0 0 0 12px}.par2 button.dq{cursor:pointer}.par2 button.dq .m{text-decoration:underline;text-decoration-color:#6b5628;text-underline-offset:3px}.par2 button.dq:focus-visible{outline:2px solid var(--au);outline-offset:3px;border-radius:4px}
-@media (max-width:640px){#vel th,#vel td{padding-left:4px;padding-right:4px;font-size:13.5px}#vel th:first-child,#vel td:first-child{padding-left:12px;white-space:normal;min-width:0}#vel th:last-child,#vel td:last-child{padding-right:10px}#vel .or{gap:4px}}
+@media (max-width:640px){#vel td:not(:first-child){white-space:pre-line}#vel th,#vel td{padding-left:4px;padding-right:4px;font-size:13.5px}#vel th:first-child,#vel td:first-child{padding-left:12px;white-space:normal;min-width:0}#vel th:last-child,#vel td:last-child{padding-right:10px}#vel .or{gap:4px}}
 </style>
 </head>
 <body>
@@ -164,8 +164,8 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <section><h2>Vendas por produto</h2><div class="cx"><div class="mo" id="vp"></div></div><p class="m nota">Usa o campo Produto do negócio no Clint. Venda sem produto preenchido conta como PIB se for abaixo de R$ 500 e como Clube H&amp;R a partir de R$ 500. Uma venda com mais de um produto aparece em cada um deles, com o valor cheio.</p></section>
 </div>
 <div class="vista" id="v-velocidade" hidden>
-<section><h2>Tempo até virar venda ou lead perdido</h2><p class="m dicao">Toque no título de uma coluna para ordenar.</p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
-<p class="m nota"><b>Quente:</b> de quando o lead entrou na coluna Quente até virar venda ou perdido.<br><b>Morna:</b> de quando entrou na coluna Morna até virar venda ou perdido.<br><b>Geral:</b> da reunião realizada até virar venda ou perdido, tenha passado ou não por essas colunas.</p><p class="m nota">Média de tempo, com a quantidade de leads entre parênteses. Quem ainda não virou venda nem perdido não entra na conta.</p></section>
+<section><h2>Tempo do lead até virar venda ou perdido</h2><p class="m dicao">Toque no título de uma coluna para ordenar.</p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
+<p class="m nota"><b>Quente:</b> de quando o lead entrou na coluna Quente até virar venda ou perdido.<br><b>Morna:</b> de quando entrou na coluna Morna até virar venda ou perdido.<br><b>Geral:</b> da reunião realizada até virar venda ou perdido, tenha passado ou não por essas colunas.</p><p class="m nota">Média de tempo, com a quantidade de leads entre parênteses. Quem ainda está em Quente ou Morna também conta, com o tempo até a última leitura do Clint. <span id="va"></span></p></section>
 </div>
 <div class="vista" id="v-evolucao" hidden>
 <section><h2 id="ht"></h2><div class="cx"><div class="cols" id="cols"></div></div></section>
@@ -186,7 +186,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Nas listas de reuniões, a data é a da reunião. Os nomes só aparecem para quem tem esse acesso liberado.</p>
 <p>O período escolhe as reuniões pela data em que aconteceram. A situação de cada uma é a da data da leitura.</p>
 <p>Em Quente agora e Em Morna agora são o total de cartões abertos em cada coluna do Clint na hora da leitura. Não mudam com o período; mudam com closer, funil e produto.</p>
-<p>Na Velocidade entram as reuniões realizadas do período que já viraram venda ou lead perdido. Perda é a entrada definitiva em Desqualificado ou o status Perdido, o que veio primeiro. Se o lead entrou na coluna mais de uma vez, vale a primeira.</p>
+<p>Na Velocidade entram as reuniões realizadas do período que viraram venda, viraram lead perdido ou continuam em Quente ou Morna. Quem está em aberto em outra coluna, como Repescagem ou Em contato, não entra. Perda é a entrada definitiva em Desqualificado ou o status Perdido, o que veio primeiro. Se o lead entrou na coluna mais de uma vez, vale a primeira.</p>
 <p>Mudanças feitas em massa (dez ou mais no mesmo minuto) ficam fora das médias de tempo.</p>
 <p>Entram os funis Clube H&amp;R, PIB, Diagnóstico e Viabiliza. Negócios arquivados ficam fora.</p>
 </details>
@@ -303,7 +303,8 @@ const pinta = () => {
   }));
   const time = SO ? [] : [[TUDO ? 'Time' : 'Total', calc(-1, E.de, E.ate), 't']], T = [...L, ...time];
   tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
-  tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td].map((z) => dd(media(z), z.length))], c]));
+  const ab = [7, 12, 6].map((i) => g.R.filter((r) => r[i] != null && (r[10] === 1 || r[10] === 2)).length); $('va').textContent = 'Ainda em aberto: ' + ab[0] + ' dos ' + g.tq.length + ' da visão Quente, ' + ab[1] + ' dos ' + g.tm.length + ' da Morna e ' + ab[2] + ' dos ' + g.td.length + ' do Geral.';
+  tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td].map((z) => dd(media(z), z.length).replace(' (', '\n('))], c]));
   const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), v = z.filter((a) => a[3]).length; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Em média há ' + dd(media(z.map((a) => a[5]))) : 'Nenhum lead')); if (v) p.append(el('span', nf.format(v) + ' há mais de 7 dias')); l.append(p); }); w.append(el('h3', x), l); return w; };
   $('qm').replaceChildren(...[...(E.c < 0 ? time : []), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
   tabela('oq', ['Closer', 'Marcadas', 'Realizadas', 'No-show', 'Reagendadas', 'Canceladas antes', 'Sem resultado'], T.map(([x, r, c]) => { const h = [0, 1, 2].map((k) => r.G.filter((z) => z[3] === k).length); return [[x, r.re + r.faltas + r.G.length, r.re, r.faltas, ...h], c]; }));
