@@ -107,7 +107,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 @media (max-width:900px){.qm{grid-template-columns:repeat(2,minmax(0,1fr))}.res{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.dois{grid-template-columns:minmax(0,1fr);gap:36px}}
 @media (max-width:640px){.so{display:inline}.qm{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.menu a{min-height:92px;padding:11px;gap:10px;font-size:13px}.lados{gap:10px}.lado{padding:12px}.lado .par{grid-template-columns:minmax(0,1fr)}.vs>div{grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);gap:8px}.vs span{font-size:13px}.vs small{font-size:12px}.pg{padding:22px 16px 44px;gap:32px}.campos{grid-template-columns:repeat(2,minmax(0,1fr))}.campos label:first-child{grid-column:1/-1}.campos label:nth-child(2),.prod{grid-column:1/-1}.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.k{padding:14px}.bl{grid-template-columns:minmax(0,1fr);margin-bottom:16px}select,input[type=date]{padding-left:10px}}
 @media (max-width:640px){.campos label:not(.dt){grid-column:1/-1}.k.ab:last-child:nth-child(odd){grid-column:1/-1}}
-.mo .tt{border-top:1px solid #2c281f;padding-top:12px}.mo .tt b{font-weight:500;color:var(--au2)}#sd{margin-top:32px}
+.mo .li{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:14px;padding:5px 0}.mo .li span:nth-child(2){color:var(--au2)}.mo .li:focus-visible{outline:2px solid var(--au);outline-offset:4px;border-radius:4px}.mo .tt{border-top:1px solid #2c281f;padding-top:12px}.mo .tt b{font-weight:500;color:var(--au2)}#sd{margin-top:32px}
 </style>
 </head>
 <body>
@@ -181,7 +181,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <p>A reunião é do closer que moveu o cartão depois dela. Se quem moveu não é um dos seis closers, ela vai para o dono atual do negócio.</p>
 <p>A data da venda é a do dia em que o cartão entrou na coluna Venda Ganha ou recebeu o status Ganho, o que veio primeiro.</p>
 <p>No filtro Evento, o 8º Clube de Negócios Hotéis e Resorts conta os ingressos vendidos no funil Clube H&amp;R de 26/11 a 24/02: as duas vendas indicadas na criação do filtro (23/12) e todas as novas desde então. Leads contam pela data de entrada e reuniões pela data em que aconteceram, sempre a partir de 26/11. Reuniões que viraram venda de outro evento não entram.</p>
-<p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Os nomes só aparecem para quem tem esse acesso liberado.</p>
+<p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Nas listas de reuniões, a data é a da reunião. Os nomes só aparecem para quem tem esse acesso liberado.</p>
 <p>O período escolhe as reuniões pela data em que aconteceram. A situação de cada uma é a da data da leitura.</p>
 <p>Em Quente agora e Em Morna agora são o total de cartões abertos em cada coluna do Clint na hora da leitura. Não mudam com o período; mudam com closer, funil e produto.</p>
 <p>Mudanças feitas em massa (dez ou mais no mesmo minuto) ficam fora das médias de tempo.</p>
@@ -190,7 +190,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 </main>
 <dialog id="dl" aria-labelledby="dlt"><div class="dt0"><div><span><h2 id="dlt"></h2><p class="m" id="dls"></p></span><button class="fe" id="dlf" type="button" aria-label="Fechar">×</button></div>
 <p class="sn" id="sl" hidden>Os nomes dos clientes não estão liberados para o seu acesso.</p>
-<label>Ordenar por<select id="so"><option value="0">Maior valor</option><option value="1">Menor valor</option><option value="2">Venda mais recente</option><option value="3">Closer</option><option value="4">Nome do cliente</option></select></label></div><ul class="lv" id="lv"></ul></dialog>
+<label>Ordenar por<select id="so"></select></label></div><ul class="lv" id="lv"></ul></dialog>
 <dialog id="da" aria-labelledby="dat"><div class="dt0"><div><span><h2 id="dat">Acessos ao painel</h2><p class="m" id="das"></p></span><button class="fe" id="daf" type="button" aria-label="Fechar">×</button></div></div><div class="us" id="us"></div></dialog>
 <div id="dica" hidden></div>
 <script>
@@ -222,7 +222,7 @@ const calc = (c, de, ate) => {
   const A = B.a.filter((a) => (c < 0 || a[0] === c) && (E.f < 0 || a[1] === E.f) && (!E.p || a[4] & E.p));
   const G = B.g.filter(pd(4));
   const ds = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => R.filter((r) => r[10] === k).length);
-  return {ds, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
+  return {ds, R, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
     vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tg, tp, tq, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
 };
 const dica = $('dica');
@@ -231,18 +231,24 @@ addEventListener('scroll', () => { dica.hidden = true; }, {passive: true});
 const COR = ['#f0d694', '#dd6f3f', '#94743a', '#6d8fa6', '#4c4a46', '#96404a'], TXT = ['#1a1304', '#1d0a02', '#fff', '#08121a', '#f4efe3', '#fff'];
 const ROT = ['Ganho', 'Quente', 'Morna', 'Sem classificar', 'Voltou para contato ou repescagem', 'Perdido'];
 // lista de vendas; os nomes dos clientes vêm criptografados e só abrem com a senha
-let LISTA = [];
-const TEMN = NOMES.some(Boolean), SO = !TUDO && B.closers.length === 1;
+let LISTA = [], MR = false;
+const TEMN = NOMES.some(Boolean) || (B.nr || []).some(Boolean), SO = !TUDO && B.closers.length === 1;
+const DNOME = ['Virou venda', 'Negociação Quente', 'Negociação Morna', 'Repescagem', 'Voltou para Em contato', 'Outra coluna', 'Perdido no Clint', 'Desqualificado, ainda sem o status Perdido'];
+const nmL = (v) => (MR ? (B.nr || [])[B.r.indexOf(v)] : NOMES[B.v.indexOf(v)]) || 'Nome não liberado', clL = (v) => B.closers[v[0]] || 'Sem closer do time', C2 = (a, b) => a.localeCompare(b, 'pt-BR');
+const ORL = [['Maior valor', (a, b) => b[3] - a[3], 0], ['Menor valor', (a, b) => a[3] - b[3], 0], ['Mais recente', (a, b) => b[2] - a[2], 2], ['Mais antiga', (a, b) => a[2] - b[2], 1], ['Closer', (a, b) => C2(clL(a), clL(b)) || b[2] - a[2], 2], ['Nome do cliente', (a, b) => C2(nmL(a), nmL(b)), 2]];
 const lista = () => {
-  const o = +$('so').value, nm = (v) => NOMES[B.v.indexOf(v)] || 'Nome não liberado', cl = (v) => B.closers[v[0]] || 'Sem closer do time', C2 = (a, b) => a.localeCompare(b, 'pt-BR');
-  $('sl').hidden = TEMN; $('so').options[4].hidden = $('so').options[4].disabled = !TEMN;
-  const s = [(a, b) => b[3] - a[3], (a, b) => a[3] - b[3], (a, b) => b[2] - a[2], (a, b) => C2(cl(a), cl(b)) || b[3] - a[3], (a, b) => C2(nm(a), nm(b))][o];
-  $('lv').replaceChildren(...LISTA.slice().sort(s).map((v) => { const l = el('li'); l.append(el('b', nm(v)), el('b', rs(v[3])), el('span', B.prod.filter((_, i) => v[5] & 1 << i).join(', ') + ' · ' + cl(v) + ' · ' + br(v[2]))); return l; }));
+  $('sl').hidden = TEMN;
+  $('lv').replaceChildren(...LISTA.slice().sort(ORL[+$('so').value][1]).map((v) => { const l = el('li'), mt = MR && B.motivos[v[11]];
+    l.append(el('b', nmL(v)), el('b', MR ? br(v[2]) : rs(v[3])), el('span', MR ? clL(v) + ' · ' + B.funis[v[1]] + (v[10] === 6 || v[10] === 7 ? ' · ' + (mt || 'Sem motivo informado') : '') : B.prod.filter((_, i) => v[5] & 1 << i).join(', ') + ' · ' + clL(v) + ' · ' + br(v[2]))); return l; }));
 };
-const abreVendas = (V, quem) => {
-  LISTA = V; $('dlt').textContent = 'Vendas ' + quem; $('dls').textContent = (EVS[E.e] ? EVS[E.e].curto + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3));
+const abreLista = (V, r, tit, sub) => {
+  LISTA = V; const mudou = r !== MR || !$('so').options.length; MR = r;
+  if (mudou) $('so').replaceChildren(...ORL.map(([t, , q], i) => [t, q, i]).filter(([, q, i]) => (r ? q > 0 : q !== 1) && (i !== 5 || TEMN)).map(([t, , i]) => new Option(t, i)));
+  $('dlt').textContent = tit; $('dls').textContent = (EVS[E.e] ? EVS[E.e].curto + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + sub;
   lista(); $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
 };
+const abreVendas = (V, quem) => abreLista(V, false, 'Vendas ' + quem, plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3)));
+const abreReunioes = (V, tit, quem) => abreLista(V, true, tit, plural(V.length, 'reunião', 'reuniões') + ' ' + quem);
 $('so').onchange = lista; $('dlf').onclick = () => $('dl').close(); $('dl').onclick = (e) => { if (e.target === $('dl')) $('dl').close(); };
 // clique no título ordena: números começam do maior, nomes de A a Z; a linha Time fica sempre no fim
 const ORD = {};
@@ -280,11 +286,11 @@ const pinta = () => {
     ['Valor vendido', rsc(g.valor), plural(g.vendas, 'venda', 'vendas') + (g.col ? ', ' + g.col + ' sem o status Ganho' : '')],
   ].map(([t, v, s]) => { const ok = t === 'Valor vendido' && g.vendas, k = el(ok ? 'button' : 'div', null, ok ? 'k ab' : 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', s, 'm')); if (ok) { k.type = 'button'; k.append(el('u', 'Ver clientes')); k.onclick = () => abreVendas(g.V, quem); } return k; }));
   $('sd').hidden = !g.re; $('dh').textContent = 'Onde estão hoje as ' + nf.format(g.re) + ' reuniões realizadas';
-  const DN = [['Perdido no Clint', 6], ['Negociação Morna', 2], ['Repescagem', 3], ['Voltou para Em contato', 4], ['Negociação Quente', 1], ['Desqualificado, ainda sem o status Perdido', 7], ['Virou venda', 0], ['Outra coluna', 5]].map(([t, k]) => [t, g.ds[k]]).filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
-  const linha = (t, q, p) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = p * 100 + '%'; b.append(u); d.append(el('span', t), el('span', nf.format(q) + ' (' + pc(p) + ')'), b); return d; };
+  const DN = DNOME.map((t, k) => [t, g.ds[k], k]).filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
+  const linha = ([t, q, k]) => { const d = el('button', null, 'li'), b = el('i'), u = el('u'); d.type = 'button'; u.style.width = q / g.re * 100 + '%'; b.append(u); d.append(el('span', t), el('span', nf.format(q) + ' (' + pc(q / g.re) + ') ›'), b); d.onclick = () => abreReunioes(g.R.filter((r) => r[10] === k), t, quem); return d; };
   const tot = el('div', null, 'tt'); tot.append(el('b', 'Total'), el('b', nf.format(g.re)));
-  $('dm').replaceChildren(...DN.map(([t, q]) => linha(t, q, q / g.re)), tot);
-  $('dn').textContent = 'Cada reunião aparece uma vez, na coluna em que o lead está hoje. As colunas Quente e Morna têm mais gente no Clint (' + g.q + ' e ' + g.m + ') porque também guardam leads sem reunião realizada nesse período.';
+  $('dm').replaceChildren(...DN.map(linha), tot);
+  $('dn').textContent = 'Toque em uma linha para ver os clientes. Cada reunião aparece uma vez, na coluna em que o lead está hoje. As colunas Quente e Morna têm mais gente no Clint (' + g.q + ' e ' + g.m + ') porque também guardam leads sem reunião realizada nesse período.';
   const L = (E.c < 0 ? B.closers.map((_, i) => i) : [E.c]).map((i) => [B.closers[i], calc(i, E.de, E.ate)]).sort((x, y) => y[1].re - x[1].re), mx = Math.max(1, ...L.map((l) => l[1].re));
   $('barras').replaceChildren(...L.map(([nome, r]) => {
     const w = el('div', null, 'bl'), t = el('div', null, 'bt'), s = el('div', null, 'bs'); s.style.width = 'calc((100% - 38px) * ' + r.re / mx + ')';
@@ -432,8 +438,8 @@ const segue = async () => {
 };
 const monta = async (base, ids, tudo, comNomes) => {
   const D = await Promise.all(ids.map(async (id) => [id, JSON.parse((await ler('dados/' + id)).j), comNomes ? JSON.parse((await ler('nomes/' + id)).j) : null]));
-  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = [];
-  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => N.push(n ? n[i] : null)); });
+  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = [];
+  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => N.push(n ? n[i] : null)); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); });
   painel(B, N, tudo); $('ent').hidden = true; $('pg').hidden = false;
 };
 const b64 = (x) => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
