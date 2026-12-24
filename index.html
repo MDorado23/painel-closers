@@ -107,6 +107,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 @media (max-width:900px){.qm{grid-template-columns:repeat(2,minmax(0,1fr))}.res{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.dois{grid-template-columns:minmax(0,1fr);gap:36px}}
 @media (max-width:640px){.so{display:inline}.qm{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.menu a{min-height:92px;padding:11px;gap:10px;font-size:13px}.lados{gap:10px}.lado{padding:12px}.lado .par{grid-template-columns:minmax(0,1fr)}.vs>div{grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);gap:8px}.vs span{font-size:13px}.vs small{font-size:12px}.pg{padding:22px 16px 44px;gap:32px}.campos{grid-template-columns:repeat(2,minmax(0,1fr))}.campos label:first-child{grid-column:1/-1}.campos label:nth-child(2),.prod{grid-column:1/-1}.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.k{padding:14px}.bl{grid-template-columns:minmax(0,1fr);margin-bottom:16px}select,input[type=date]{padding-left:10px}}
 @media (max-width:640px){.campos label:not(.dt){grid-column:1/-1}.k.ab:last-child:nth-child(odd){grid-column:1/-1}}
+.mo .tt{border-top:1px solid #2c281f;padding-top:12px}.mo .tt b{font-weight:500;color:var(--au2)}#sd{margin-top:32px}
 </style>
 </head>
 <body>
@@ -142,6 +143,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <div class="hero"><p id="hq"></p><div><b id="hn"></b></div><p class="m" id="hs"></p></div>
 <div class="kp" id="kp"></div>
 </section>
+<section id="sd"><h2 id="dh"></h2><div class="cx"><div class="mo" id="dm"></div></div><p class="m nota" id="dn"></p></section>
 </div>
 <div class="vista" id="v-comparar" hidden>
 <section><h2>Escolha os dois períodos</h2><div class="lados"><div class="lado"><h3><i style="background:#8b8373"></i>Período 1</h3><div class="par"><label>De<input type="date" id="a1"></label><label>Até<input type="date" id="a2"></label></div></div><div class="lado"><h3><i style="background:#f0d694"></i>Período 2</h3><div class="par"><label>De<input type="date" id="b1"></label><label>Até<input type="date" id="b2"></label></div></div></div><div class="atalhos" id="atc" role="group" aria-label="Comparações prontas" style="margin-top:14px"></div><p class="erro" id="erc" role="alert" hidden style="margin-top:10px"></p></section>
@@ -219,7 +221,8 @@ const calc = (c, de, ate) => {
   const W = B.w.filter((w) => w[0] === c && w[1] >= de && w[1] <= ate).map((w) => w[2]);
   const A = B.a.filter((a) => (c < 0 || a[0] === c) && (E.f < 0 || a[1] === E.f) && (!E.p || a[4] & E.p));
   const G = B.g.filter(pd(4));
-  return {A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
+  const ds = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => R.filter((r) => r[10] === k).length);
+  return {ds, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
     vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tg, tp, tq, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
 };
 const dica = $('dica');
@@ -269,13 +272,19 @@ const pinta = () => {
   $('kp').replaceChildren(...[
     ...(EA && !E.p ? [['Leads recebidos', nf.format(g.leads), 'De ' + br(E.de) + ' a ' + br(E.ate)]] : []),
     ['Reuniões realizadas', nf.format(g.re), 'De ' + br(E.de) + ' a ' + br(E.ate)],
-    ['Em Quente agora', nf.format(g.q), 'Total da coluna no Clint. ' + pc(div(g.fq, g.re)) + ' das reuniões do período passaram por ela'],
-    ['Em Morna agora', nf.format(g.m), 'Total da coluna no Clint. ' + pc(div(g.fm, g.re)) + ' das reuniões do período passaram por ela'],
+    ['Em Quente agora', nf.format(g.q), 'Total da coluna no Clint. ' + g.ds[1] + (g.ds[1] === 1 ? ' veio' : ' vieram') + ' das ' + nf.format(g.re) + ' reuniões'],
+    ['Em Morna agora', nf.format(g.m), 'Total da coluna no Clint. ' + g.ds[2] + (g.ds[2] === 1 ? ' veio' : ' vieram') + ' das ' + nf.format(g.re) + ' reuniões'],
     ['Reuniões sem sucesso', pc(g.perd), plural(g.s[5], 'perdida', 'perdidas')],
     vd ? ['Conversão de reunião', pc(g.conv), plural(g.s[0], 'venda', 'vendas') + ' em ' + plural(g.re, 'reunião', 'reuniões')] : ['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')],
     ...(EA && !E.p ? [['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')], ['Leads que viraram venda', pl(g), plural(g.vendas, 'venda', 'vendas') + ' em ' + plural(g.leads, 'lead', 'leads')]] : []),
     ['Valor vendido', rsc(g.valor), plural(g.vendas, 'venda', 'vendas') + (g.col ? ', ' + g.col + ' sem o status Ganho' : '')],
   ].map(([t, v, s]) => { const ok = t === 'Valor vendido' && g.vendas, k = el(ok ? 'button' : 'div', null, ok ? 'k ab' : 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', s, 'm')); if (ok) { k.type = 'button'; k.append(el('u', 'Ver clientes')); k.onclick = () => abreVendas(g.V, quem); } return k; }));
+  $('sd').hidden = !g.re; $('dh').textContent = 'Onde estão hoje as ' + nf.format(g.re) + ' reuniões realizadas';
+  const DN = [['Perdido no Clint', 6], ['Negociação Morna', 2], ['Repescagem', 3], ['Voltou para Em contato', 4], ['Negociação Quente', 1], ['Desqualificado, ainda sem o status Perdido', 7], ['Virou venda', 0], ['Outra coluna', 5]].map(([t, k]) => [t, g.ds[k]]).filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
+  const linha = (t, q, p) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = p * 100 + '%'; b.append(u); d.append(el('span', t), el('span', nf.format(q) + ' (' + pc(p) + ')'), b); return d; };
+  const tot = el('div', null, 'tt'); tot.append(el('b', 'Total'), el('b', nf.format(g.re)));
+  $('dm').replaceChildren(...DN.map(([t, q]) => linha(t, q, q / g.re)), tot);
+  $('dn').textContent = 'Cada reunião aparece uma vez, na coluna em que o lead está hoje. As colunas Quente e Morna têm mais gente no Clint (' + g.q + ' e ' + g.m + ') porque também guardam leads sem reunião realizada nesse período.';
   const L = (E.c < 0 ? B.closers.map((_, i) => i) : [E.c]).map((i) => [B.closers[i], calc(i, E.de, E.ate)]).sort((x, y) => y[1].re - x[1].re), mx = Math.max(1, ...L.map((l) => l[1].re));
   $('barras').replaceChildren(...L.map(([nome, r]) => {
     const w = el('div', null, 'bl'), t = el('div', null, 'bt'), s = el('div', null, 'bs'); s.style.width = 'calc((100% - 38px) * ' + r.re / mx + ')';
