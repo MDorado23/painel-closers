@@ -109,7 +109,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 @media (max-width:640px){.campos label:not(.dt){grid-column:1/-1}.k.ab:last-child:nth-child(odd){grid-column:1/-1}}
 .mo .li{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:14px;padding:5px 0}.mo .li span:nth-child(2){color:var(--au2)}.mo .li:focus-visible{outline:2px solid var(--au);outline-offset:4px;border-radius:4px}.mo .tt{border-top:1px solid #2c281f;padding-top:12px}.mo .tt b{font-weight:500;color:var(--au2)}#sd{margin-top:32px}
 .par2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.par2>*{display:grid;gap:4px;min-width:0}.par2 .m{font-size:13px;line-height:1.35}.dq{background:none;border:0;margin:0;font:inherit;color:inherit;text-align:left;border-left:1px solid #3a3426;padding:0 0 0 12px}.par2 button.dq{cursor:pointer}.par2 button.dq .m{text-decoration:underline;text-decoration-color:#6b5628;text-underline-offset:3px}.par2 button.dq:focus-visible{outline:2px solid var(--au);outline-offset:3px;border-radius:4px}
-@media (max-width:640px){#vel td:not(:first-child){white-space:pre-line}#vel th,#vel td{padding-left:4px;padding-right:4px;font-size:13.5px}#vel th:first-child,#vel td:first-child{padding-left:12px;white-space:normal;min-width:0}#vel th:last-child,#vel td:last-child{padding-right:10px}#vel .or{gap:4px}}
+@media (max-width:640px){#vel td:not(:first-child){white-space:pre}#vel td:first-child{white-space:normal}#vel th,#vel td{padding-left:3px;padding-right:3px;font-size:13px}#vel th:first-child,#vel td:first-child{padding-left:12px;white-space:normal;min-width:0}#vel th:last-child,#vel td:last-child{padding-right:10px}#vel .or{gap:3px}}
 .menu.dez{grid-template-columns:repeat(10,minmax(0,1fr))}
 .pgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.pg1{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:18px;display:grid;gap:16px;min-width:0}
 .pgt{display:flex;justify-content:space-between;align-items:start;gap:12px}.pgt>div{min-width:0}.pgt h3{margin:0 0 4px;font-weight:500;font-size:18px;overflow-wrap:anywhere}.pgt p{margin:0;font-size:14px}.sit{flex:none;max-width:45%;font-size:13px;line-height:1.25;border:1px solid #6b5628;color:var(--au2);border-radius:10px;padding:5px 10px}.sit.bom{border-color:#3f6b48;color:#8fcf9b}.sit.ruim{border-color:#7c4436;color:#f0a08a}
@@ -177,7 +177,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 </div>
 <div class="vista" id="v-velocidade" hidden>
 <section><h2>Tempo do lead até virar venda ou perdido</h2><p class="m dicao">Toque no título de uma coluna para ordenar.</p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
-<p class="m nota"><b>Quente:</b> de quando o lead entrou na coluna Quente até virar venda ou perdido.<br><b>Morna:</b> de quando entrou na coluna Morna até virar venda ou perdido.<br><b>Geral:</b> da reunião realizada até virar venda ou perdido, tenha passado ou não por essas colunas.</p><p class="m nota">Média de tempo, com a quantidade de leads entre parênteses. Quem ainda está em Quente ou Morna também conta, com o tempo até a última leitura do Clint. <span id="va"></span></p></section>
+<p class="m nota"><b>Quente:</b> de quando o lead entrou na coluna Quente até virar venda ou perdido.<br><b>Morna:</b> de quando entrou na coluna Morna até virar venda ou perdido.<br><b>Geral:</b> da reunião realizada até virar venda ou perdido, tenha passado ou não por essas colunas.<br><b>Venda:</b> da reunião realizada até a venda, só de quem comprou.</p><p class="m nota">Média de tempo, com a quantidade de leads entre parênteses. Quem ainda está em Quente ou Morna também conta, com o tempo até a última leitura do Clint. <span id="va"></span></p></section>
 </div>
 <div class="vista" id="v-evolucao" hidden>
 <section><h2 id="ht"></h2><div class="cx"><div class="cols" id="cols"></div></div></section>
@@ -232,13 +232,13 @@ const calc = (c, de, ate) => {
   const pd = (i) => (x) => ok(x) && (!E.p || x[i] & E.p);
   const ev = (x) => E.e < 0 || x & 1 << E.e;
   const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9])), F = B.f.filter(ok).length, V = B.v.filter(pd(5)).filter((v) => ev(v[6])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
-  const [tq, tm, td] = [7, 12, 6].map((i) => R.filter((r) => r[i] != null).map((r) => r[i]));
+  const [tq, tm, td] = [7, 12, 6].map((i) => R.filter((r) => r[i] != null).map((r) => r[i])), tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]);
   const W = B.w.filter((w) => w[0] === c && w[1] >= de && w[1] <= ate).map((w) => w[2]);
   const A = B.a.filter((a) => (c < 0 || a[0] === c) && (E.f < 0 || a[1] === E.f) && (!E.p || a[4] & E.p));
   const G = B.g.filter(pd(4));
   const ds = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => R.filter((r) => r[10] === k).length);
   return {ds, R, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
-    vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tq, tm, td, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
+    vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tq, tm, td, tg, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
 };
 const dica = $('dica');
 const comDica = (e, t) => { const f = (ev) => { dica.textContent = t; dica.hidden = false; dica.style.left = Math.max(8, Math.min(ev.clientX + 12, innerWidth - dica.offsetWidth - 8)) + 'px'; dica.style.top = Math.min(ev.clientY + 14, innerHeight - dica.offsetHeight - 8) + 'px'; }; e.onpointermove = f; e.onpointerdown = f; e.onpointerleave = () => { dica.hidden = true; }; };
@@ -355,7 +355,7 @@ const pinta = () => {
   const time = SO ? [] : [[TUDO ? 'Time' : 'Total', calc(-1, E.de, E.ate), 't']], T = [...L, ...time];
   tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
   const ab = [7, 12, 6].map((i) => g.R.filter((r) => r[i] != null && (r[10] === 1 || r[10] === 2)).length); $('va').textContent = 'Ainda em aberto: ' + ab[0] + ' dos ' + g.tq.length + ' da visão Quente, ' + ab[1] + ' dos ' + g.tm.length + ' da Morna e ' + ab[2] + ' dos ' + g.td.length + ' do Geral.';
-  tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td].map((z) => dd(media(z), z.length).replace(' (', '\n('))], c]));
+  tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral', 'Venda'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td, r.tg].map((z) => dd(media(z), z.length).replace(' (', '\n('))], c]));
   const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), v = z.filter((a) => a[3]).length; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Em média há ' + dd(media(z.map((a) => a[5]))) : 'Nenhum lead')); if (v) p.append(el('span', nf.format(v) + ' há mais de 7 dias')); l.append(p); }); w.append(el('h3', x), l); return w; };
   $('qm').replaceChildren(...[...(E.c < 0 ? time : []), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
   tabela('oq', ['Closer', 'Marcadas', 'Realizadas', 'No-show', 'Reagendadas', 'Canceladas antes', 'Sem resultado'], T.map(([x, r, c]) => { const h = [0, 1, 2].map((k) => r.G.filter((z) => z[3] === k).length); return [[x, r.re + r.faltas + r.G.length, r.re, r.faltas, ...h], c]; }));
@@ -394,7 +394,7 @@ const compara = () => {
   [...$('atc').children].forEach((b, i) => b.setAttribute('aria-pressed', JSON.stringify(NC[i][1]()) === JSON.stringify([E.a, E.b])));
   $('ct').textContent = br(E.a[0]) + ' a ' + br(E.a[1]) + ' e ' + br(E.b[0]) + ' a ' + br(E.b[1]) + (E.c < 0 ? '' : ', ' + B.closers[E.c]);
   const q = (v) => v == null ? '—' : nf.format(v), L = [['Reuniões realizadas', 're', q, 1, 'n'], ['Conversão de reunião', 'conv', pc, 1, 'p'], ['Vendas', 'vendas', q, 1, 'n'], ['Valor vendido', 'valor', rsc, 1, 'n'], ['Ticket médio', 'ticket', rsc, 1, 'n'], ['Foram para Quente', (x) => div(x.fq, x.re), pc, 1, 'p'], ['Foram para Morna', (x) => div(x.fm, x.re), pc, 0, 'p'], ['Reuniões sem sucesso', 'perd', pc, -1, 'p'],
-    ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['De Quente até venda ou perda', (x) => media(x.tq), dd, 0, 'n'], ['De Morna até venda ou perda', (x) => media(x.tm), dd, 0, 'n'], ['Da reunião até venda ou perda', (x) => media(x.td), dd, 0, 'n'], ...(E.c < 0 ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
+    ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['De Quente até venda ou perda', (x) => media(x.tq), dd, 0, 'n'], ['De Morna até venda ou perda', (x) => media(x.tm), dd, 0, 'n'], ['Da reunião até venda ou perda', (x) => media(x.td), dd, 0, 'n'], ['Da reunião até a venda', (x) => media(x.tg), dd, -1, 'n'], ...(E.c < 0 ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
   $('vs').replaceChildren(...L.map(([t, k, f, bom, tipo]) => {
     const v = typeof k === 'function' ? k : (x) => x[k], x = v(A), y = v(Z), d = el('div'), m = el('span', t), s = el('small'); let w = '';
     if (x == null || y == null) s.textContent = 'Sem dados para comparar';
