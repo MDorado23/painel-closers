@@ -181,6 +181,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <p>No filtro Evento, o 8º Clube de Negócios Hotéis e Resorts conta os ingressos vendidos no funil Clube H&amp;R de 26/11 a 24/02: as duas vendas indicadas na criação do filtro (23/12) e todas as novas desde então. Leads contam pela data de entrada e reuniões pela data em que aconteceram, sempre a partir de 26/11. Reuniões que viraram venda de outro evento não entram.</p>
 <p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Os nomes só aparecem para quem tem esse acesso liberado.</p>
 <p>O período escolhe as reuniões pela data em que aconteceram. A situação de cada uma é a da data da leitura.</p>
+<p>Em Quente agora e Em Morna agora são o total de cartões abertos em cada coluna do Clint na hora da leitura. Não mudam com o período; mudam com closer, funil e produto.</p>
 <p>Mudanças feitas em massa (dez ou mais no mesmo minuto) ficam fora das médias de tempo.</p>
 <p>Entram os funis Clube H&amp;R, PIB, Diagnóstico e Viabiliza. Negócios arquivados ficam fora.</p>
 </details>
@@ -268,8 +269,8 @@ const pinta = () => {
   $('kp').replaceChildren(...[
     ...(EA && !E.p ? [['Leads recebidos', nf.format(g.leads), 'De ' + br(E.de) + ' a ' + br(E.ate)]] : []),
     ['Reuniões realizadas', nf.format(g.re), 'De ' + br(E.de) + ' a ' + br(E.ate)],
-    ['Foram para Quente', pc(div(g.fq, g.re)), plural(g.fq, 'reunião', 'reuniões') + ', ' + g.s[1] + ' ainda em Quente'],
-    ['Foram para Morna', pc(div(g.fm, g.re)), plural(g.fm, 'reunião', 'reuniões') + ', ' + g.s[2] + ' ainda em Morna'],
+    ['Em Quente agora', nf.format(g.q), 'Total da coluna no Clint. ' + pc(div(g.fq, g.re)) + ' das reuniões do período passaram por ela'],
+    ['Em Morna agora', nf.format(g.m), 'Total da coluna no Clint. ' + pc(div(g.fm, g.re)) + ' das reuniões do período passaram por ela'],
     ['Reuniões sem sucesso', pc(g.perd), plural(g.s[5], 'perdida', 'perdidas')],
     vd ? ['Conversão de reunião', pc(g.conv), plural(g.s[0], 'venda', 'vendas') + ' em ' + plural(g.re, 'reunião', 'reuniões')] : ['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')],
     ...(EA && !E.p ? [['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')], ['Leads que viraram venda', pl(g), plural(g.vendas, 'venda', 'vendas') + ' em ' + plural(g.leads, 'lead', 'leads')]] : []),
