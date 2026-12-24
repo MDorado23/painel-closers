@@ -163,8 +163,8 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <section><h2>Vendas por produto</h2><div class="cx"><div class="mo" id="vp"></div></div><p class="m nota">Usa o campo Produto do negócio no Clint. Venda sem produto preenchido conta como PIB se for abaixo de R$ 500 e como Clube H&amp;R a partir de R$ 500. Uma venda com mais de um produto aparece em cada um deles, com o valor cheio.</p></section>
 </div>
 <div class="vista" id="v-velocidade" hidden>
-<section><h2>Velocidade do atendimento</h2><p class="m dicao">Tempo médio entre a data da reunião realizada e a entrada do lead em cada coluna. Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
-<p class="m nota">O número entre parênteses é a quantidade de reuniões na média. Um lead que passou por mais de uma coluna conta em cada uma. Com poucos casos, leia como indício. Resposta é a espera mediana do cliente em horário de atendimento, somando todos os funis.</p></section>
+<section><h2>Velocidade do atendimento</h2><p class="m dicao">Tempo médio da reunião realizada até o lead sair de Quente, sair de Morna, ser perdido ou comprar. Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
+<p class="m nota">O número entre parênteses é a quantidade de reuniões na média. “Ainda em” mostra quem não saiu da coluna e há quanto tempo fez a reunião. Um lead que passou pelas duas colunas conta nas duas. Com poucos casos, leia como indício. Resposta é a espera mediana do cliente em horário de atendimento, somando todos os funis.</p></section>
 </div>
 <div class="vista" id="v-evolucao" hidden>
 <section><h2 id="ht"></h2><div class="cx"><div class="cols" id="cols"></div></div></section>
@@ -185,7 +185,7 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 <p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Nas listas de reuniões, a data é a da reunião. Os nomes só aparecem para quem tem esse acesso liberado.</p>
 <p>O período escolhe as reuniões pela data em que aconteceram. A situação de cada uma é a da data da leitura.</p>
 <p>Em Quente agora e Em Morna agora são o total de cartões abertos em cada coluna do Clint na hora da leitura. Não mudam com o período; mudam com closer, funil e produto.</p>
-<p>Na Velocidade, o tempo começa no dia e hora do campo Data Reunião e vai até a primeira entrada na coluna. Perda é a entrada em Desqualificado ou o status Perdido, o que veio primeiro. Mudança feita antes do dia da reunião não entra.</p>
+<p>Na Velocidade, o tempo começa no dia e hora do campo Data Reunião e vai até a última saída do lead da coluna. Quem ainda está nela fica fora dessa média e aparece em Ainda em Quente ou Ainda em Morna. Perda é a entrada em Desqualificado ou o status Perdido, o que veio primeiro.</p>
 <p>Mudanças feitas em massa (dez ou mais no mesmo minuto) ficam fora das médias de tempo.</p>
 <p>Entram os funis Clube H&amp;R, PIB, Diagnóstico e Viabiliza. Negócios arquivados ficam fora.</p>
 </details>
@@ -219,13 +219,13 @@ const calc = (c, de, ate) => {
   const pd = (i) => (x) => ok(x) && (!E.p || x[i] & E.p);
   const ev = (x) => E.e < 0 || x & 1 << E.e;
   const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9])), F = B.f.filter(ok).length, V = B.v.filter(pd(5)).filter((v) => ev(v[6])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
-  const tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]), tp = R.filter((r) => r[3] === 5 && r[6] != null).map((r) => r[6]), tq = R.filter((r) => r[7] != null).map((r) => r[7]), tm = R.filter((r) => r[12] != null).map((r) => r[12]);
+  const tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]), tp = R.filter((r) => r[3] === 5 && r[6] != null).map((r) => r[6]), tq = R.filter((r) => r[7] != null).map((r) => r[7]), tm = R.filter((r) => r[12] != null).map((r) => r[12]), sq = R.filter((r) => r[13] != null).map((r) => r[13]), sm = R.filter((r) => r[14] != null).map((r) => r[14]);
   const W = B.w.filter((w) => w[0] === c && w[1] >= de && w[1] <= ate).map((w) => w[2]);
   const A = B.a.filter((a) => (c < 0 || a[0] === c) && (E.f < 0 || a[1] === E.f) && (!E.p || a[4] & E.p));
   const G = B.g.filter(pd(4));
   const ds = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => R.filter((r) => r[10] === k).length);
   return {ds, R, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
-    vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tg, tp, tq, tm, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
+    vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tg, tp, tq, tm, sq, sm, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
 };
 const dica = $('dica');
 const comDica = (e, t) => { const f = (ev) => { dica.textContent = t; dica.hidden = false; dica.style.left = Math.max(8, Math.min(ev.clientX + 12, innerWidth - dica.offsetWidth - 8)) + 'px'; dica.style.top = Math.min(ev.clientY + 14, innerHeight - dica.offsetHeight - 8) + 'px'; }; e.onpointermove = f; e.onpointerdown = f; e.onpointerleave = () => { dica.hidden = true; }; };
@@ -302,7 +302,7 @@ const pinta = () => {
   }));
   const time = SO ? [] : [[TUDO ? 'Time' : 'Total', calc(-1, E.de, E.ate), 't']], T = [...L, ...time];
   tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
-  tabela('vel', ['Closer', 'Até Quente', 'Até Morna', 'Até a perda', 'Até a venda', 'Resposta no WhatsApp'], T.map(([x, r, c]) => [[x, dd(media(r.tq), r.tq.length), dd(media(r.tm), r.tm.length), dd(media(r.tp), r.tp.length), dd(media(r.tg), r.tg.length), mi(r.resp)], c]));
+  tabela('vel', ['Closer', 'Até sair de Quente', 'Até sair de Morna', 'Até ser perdida', 'Até a venda', 'Ainda em Quente', 'Ainda em Morna', 'Resposta no WhatsApp'], T.map(([x, r, c]) => [[x, dd(media(r.tq), r.tq.length), dd(media(r.tm), r.tm.length), dd(media(r.tp), r.tp.length), dd(media(r.tg), r.tg.length), dd(media(r.sq), r.sq.length), dd(media(r.sm), r.sm.length), mi(r.resp)], c]));
   const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), v = z.filter((a) => a[3]).length; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Em média há ' + dd(media(z.map((a) => a[5]))) : 'Nenhum lead')); if (v) p.append(el('span', nf.format(v) + ' há mais de 7 dias')); l.append(p); }); w.append(el('h3', x), l); return w; };
   $('qm').replaceChildren(...[...(E.c < 0 ? time : []), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
   tabela('oq', ['Closer', 'Marcadas', 'Realizadas', 'No-show', 'Reagendadas', 'Canceladas antes', 'Sem resultado'], T.map(([x, r, c]) => { const h = [0, 1, 2].map((k) => r.G.filter((z) => z[3] === k).length); return [[x, r.re + r.faltas + r.G.length, r.re, r.faltas, ...h], c]; }));
@@ -341,7 +341,7 @@ const compara = () => {
   [...$('atc').children].forEach((b, i) => b.setAttribute('aria-pressed', JSON.stringify(NC[i][1]()) === JSON.stringify([E.a, E.b])));
   $('ct').textContent = br(E.a[0]) + ' a ' + br(E.a[1]) + ' e ' + br(E.b[0]) + ' a ' + br(E.b[1]) + (E.c < 0 ? '' : ', ' + B.closers[E.c]);
   const q = (v) => v == null ? '—' : nf.format(v), L = [['Reuniões realizadas', 're', q, 1, 'n'], ['Conversão de reunião', 'conv', pc, 1, 'p'], ['Vendas', 'vendas', q, 1, 'n'], ['Valor vendido', 'valor', rsc, 1, 'n'], ['Ticket médio', 'ticket', rsc, 1, 'n'], ['Foram para Quente', (x) => div(x.fq, x.re), pc, 1, 'p'], ['Foram para Morna', (x) => div(x.fm, x.re), pc, 0, 'p'], ['Reuniões sem sucesso', 'perd', pc, -1, 'p'],
-    ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['Da reunião até Quente', (x) => media(x.tq), dd, -1, 'n'], ['Da reunião até Morna', (x) => media(x.tm), dd, 0, 'n'], ['Da reunião até a perda', (x) => media(x.tp), dd, 0, 'n'], ['Da reunião até a venda', (x) => media(x.tg), dd, -1, 'n'], ...(E.c < 0 ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
+    ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['Da reunião até sair de Quente', (x) => media(x.tq), dd, 0, 'n'], ['Da reunião até sair de Morna', (x) => media(x.tm), dd, 0, 'n'], ['Da reunião até a perda', (x) => media(x.tp), dd, 0, 'n'], ['Da reunião até a venda', (x) => media(x.tg), dd, -1, 'n'], ...(E.c < 0 ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
   $('vs').replaceChildren(...L.map(([t, k, f, bom, tipo]) => {
     const v = typeof k === 'function' ? k : (x) => x[k], x = v(A), y = v(Z), d = el('div'), m = el('span', t), s = el('small'); let w = '';
     if (x == null || y == null) s.textContent = 'Sem dados para comparar';
