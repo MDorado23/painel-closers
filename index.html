@@ -728,12 +728,14 @@ const administra = async (cfg) => {
   const docs = Object.fromEntries(await Promise.all(base.ids.map(async (i) => [i, await ler('dados/' + i)])));
   const mentS = parte(ms), qt = await ler('config/quitar'), Q = qt && JSON.parse(qt.j);
   // quitação pedida pelo administrador: marca como pago, uma única vez, tudo o que não é da 8ª edição; "antes" guarda como estava
-  if (ids && Q && (await ler('config/quitado') || {}).id !== Q.id) {
+  const qf = (ids && Q && await ler('config/quitado')) || {};
+  if (ids && Q && qf.id !== Q.id) {
+    const so2 = qf.id && Q.id.startsWith(qf.id), pa = Q.parcial || {}; // já quitado antes: só acerta os que pagaram em parte
     const nv = {}, nm = {}, cent = (v) => Math.round(v * 100) / 100, e8 = (mentS._eventos || {})[8] || ['2026-11-26', '2027-02-24'], bm = mb ? JSON.parse(mb.j) : [];
-    base.ids.forEach((i) => { const o = JSON.parse(docs[i].j); ids[i].forEach((id, k) => { if (Q.vendas.includes(id) && o.v[k]) nv[id] = {t: '', o: '', m: '', ...(dados[id] || {}), p: o.v[k][2], d: ''}; }); });
-    [...new Set([...bm.map((x) => x.id), ...Object.keys(mentS).filter((k) => k[0] !== '_')])].forEach((id) => { const x = mentS[id] || bm.find((y) => y.id === id), d = x.d || ''; if (!x.v || x.x || d && d >= e8[0] && d <= e8[1]) return; const l = x.l.map((z) => ({...z, k: z.q})), resto = cent(x.v - l.reduce((a, z) => a + z.q * z.v, 0)); if (resto > 0) l.push({t: 'p', f: '', q: 1, v: resto, d, k: 1}); const {nota, id: _, ...y} = x; nm[id] = {...y, o: x.o || '', l}; });
+    base.ids.forEach((i) => { const o = JSON.parse(docs[i].j); ids[i].forEach((id, k) => { if ((so2 ? id in pa : Q.vendas.includes(id)) && o.v[k]) nv[id] = {t: '', o: '', m: '', ...(dados[id] || {}), p: id in pa ? pa[id] : o.v[k][2], d: ''}; }); });
+    if (!so2) [...new Set([...bm.map((x) => x.id), ...Object.keys(mentS).filter((k) => k[0] !== '_')])].forEach((id) => { const x = mentS[id] || bm.find((y) => y.id === id), d = x.d || ''; if (!x.v || x.x || d && d >= e8[0] && d <= e8[1]) return; const l = x.l.map((z) => ({...z, k: z.q})), resto = cent(x.v - l.reduce((a, z) => a + z.q * z.v, 0)); if (resto > 0) l.push({t: 'p', f: '', q: 1, v: resto, d, k: 1}); const {nota, id: _, ...y} = x; nm[id] = {...y, o: x.o || '', l}; });
     const junto = (c, O) => ({...doc(c, Object.fromEntries(Object.entries(O).map(([k, v]) => [k, JSON.stringify(v)]))), updateMask: {fieldPaths: Object.keys(O).map((k) => '`' + k + '`')}}), so = (A, O) => Object.fromEntries(Object.keys(O).filter((k) => A[k]).map((k) => [k, A[k]]));
-    await grava([...(Object.keys(nv).length ? [junto('config/pagamentos', nv)] : []), ...(Object.keys(nm).length ? [junto('config/mentorias', nm)] : []), doc('config/quitado', {id: Q.id, antes: JSON.stringify({pagamentos: so(dados, nv), mentorias: so(mentS, nm)})})]);
+    await grava([...(Object.keys(nv).length ? [junto('config/pagamentos', nv)] : []), ...(Object.keys(nm).length ? [junto('config/mentorias', nm)] : []), doc('config/quitado', {id: Q.id, ...(so2 ? {antes: qf.antes || ''} : {}), [so2 ? 'antes2' : 'antes']: JSON.stringify({pagamentos: so(dados, nv), mentorias: so(mentS, nm)})})]);
     Object.assign(dados, nv); Object.assign(mentS, nm);
   }
   if (ids) { const w = base.ids.filter((i) => docs[i].ids !== JSON.stringify(ids[i]) || (docs[i].pg || '{}') !== copia(i, dados)).map((i) => docPg(i, dados)); if (w.length) await grava(w); }
