@@ -134,6 +134,8 @@ details summary{cursor:pointer;color:var(--au2);padding:6px 0}details p{margin:1
 .pd1{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0}.pd1.pe{border-color:var(--au)}.pd1 h3{margin:0;font-weight:500;font-size:17px;overflow-wrap:anywhere}.pd1 p{margin:0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.pd1 dl{margin:0;display:grid;gap:0}.pd1 dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:9px 0;border-top:1px solid #2c281f;font-size:15px}.pd1 dt{color:var(--mu)}.pd1 dd{margin:0;text-align:right}.pd1 dd s{color:var(--mu);margin-right:9px}.pd1 dd b{font-weight:500;color:var(--au2)}.pd1 .pgb{flex-wrap:wrap;gap:10px 14px}.pd1 .pgt h3{margin:0 0 4px}.pd1 label{display:grid;gap:6px;font-size:13px;color:var(--mu)}.pd1 input{font:inherit;font-size:16px;color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:0 12px;height:46px;width:100%;box-sizing:border-box}
 a.bo{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.zp{display:grid;gap:10px;justify-items:start}.cta{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:#f0a08a;color:#1a0b06;font-size:13px;line-height:18px;text-align:center;margin-left:6px}.menu.onze{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media (max-width:640px){.menu.onze{grid-template-columns:repeat(3,minmax(0,1fr))}.menu.onze a:last-child{grid-column:span 2;min-height:92px;display:grid;align-items:stretch}}
+.dt0>.tot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tot3[hidden]{display:none!important}.tot3>div{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;display:grid;gap:2px;min-width:0}.tot3 span{font-size:13px;color:var(--mu)}.tot3 b{font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--au2);white-space:nowrap}.tot3 .pgo b{color:#8fcf9b}.tot3 .apg b{color:#f0a08a}.tot3 i{grid-column:1/-1;height:4px;border-radius:2px;background:#2c281f;overflow:hidden;margin-top:5px}.tot3 i u{display:block;height:100%;background:currentColor}.tot3 .pgo i{color:#8fcf9b}.tot3 .apg i{color:#f0a08a}.tot3 .tge i{color:var(--au)}.tnt{margin:0;font-size:13px}.lv .pgl2{grid-column:1/-1;font-size:14px}
+@media (max-width:640px){.dt0>.tot3{grid-template-columns:repeat(2,minmax(0,1fr))}.tot3 .tge{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}.tot3 .tge b{grid-row:1/3;grid-column:2}.tot3 b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -239,7 +241,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 </main>
 <dialog id="dl" aria-labelledby="dlt"><div class="dt0"><div><span><h2 id="dlt"></h2><p class="m" id="dls"></p></span><button class="fe" id="dlf" type="button" aria-label="Fechar">×</button></div>
 <p class="sn" id="sl" hidden>Os nomes dos clientes não estão liberados para o seu acesso.</p>
-<label>Ordenar por<select id="so"></select></label></div><ul class="lv" id="lv"></ul></dialog>
+<div class="tot3" id="lt" hidden></div><p class="m tnt" id="ltn" hidden></p><label>Ordenar por<select id="so"></select></label></div><ul class="lv" id="lv"></ul></dialog>
 <dialog id="da" aria-labelledby="dat"><div class="dt0"><div><span><h2 id="dat">Acessos ao painel</h2><p class="m" id="das"></p></span><button class="fe" id="daf" type="button" aria-label="Fechar">×</button></div></div><div class="us" id="us"></div></dialog>
 <div id="dica" hidden></div>
 <script>
@@ -288,13 +290,21 @@ const ORL = [['Maior valor', (a, b) => b[3] - a[3], 0], ['Menor valor', (a, b) =
 const lista = () => {
   $('sl').hidden = TEMN;
   $('lv').replaceChildren(...LISTA.slice().sort(ORL[+$('so').value][1]).map((v) => { const l = el('li'), mt = MR && B.motivos[v[11]];
-    l.append(el('b', nmL(v)), el('b', MR ? br(v[2]) : rs(v[3])), el('span', MR ? clL(v) + ' · ' + B.funis[v[1]] + (v[10] === 6 || v[10] === 7 ? ' · ' + (mt || 'Sem motivo informado') : '') : B.prod.filter((_, i) => v[5] & 1 << i).join(', ') + ' · ' + clL(v) + ' · ' + br(v[2]))); return l; }));
+    l.append(el('b', nmL(v)), el('b', MR ? br(v[2]) : rs(v[3])), el('span', MR ? clL(v) + ' · ' + B.funis[v[1]] + (v[10] === 6 || v[10] === 7 ? ' · ' + (mt || 'Sem motivo informado') : '') : B.prod.filter((_, i) => v[5] & 1 << i).join(', ') + ' · ' + clL(v) + ' · ' + br(v[2])));
+    if (!MR && PAG) { const p = pgDe(v).p; l.append(el('span', v[5] & 64 ? 'Pagamento na aba Mentorias' : p >= v[3] ? 'Quitado' : 'Pago ' + rc(p) + ' · a pagar ' + rc(v[3] - p), 'pgl2')); } return l; }));
+};
+// total, pago e a pagar das vendas da lista; as mentorias têm controle próprio e ficam fora do pago e do a pagar
+const totais = () => {
+  const on = !MR && PAG && LISTA.length; $('lt').hidden = !on; $('ltn').hidden = true; if (!on) return;
+  const X = LISTA.filter((v) => !(v[5] & 64)), tg = soma(LISTA, 3), tt = soma(X, 3), pago = X.reduce((a, v) => a + Math.min(v[3], pgDe(v).p), 0), mt = LISTA.length - X.length, p1 = (x) => tt ? n1.format(x / tt * 100) + '%' : '—';
+  $('lt').replaceChildren(...[['Valor total', tg, plural(LISTA.length, 'venda', 'vendas'), 1, 'tge'], ['Valor pago', pago, p1(pago) + ' do total', div(pago, tt) || 0, 'pgo'], ['Valor a pagar', tt - pago, p1(tt - pago) + ' do total', div(tt - pago, tt) || 0, 'apg']].map(([t, v, x, w, c]) => { const d = el('div', null, c), i = el('i'), u = el('u'); u.style.width = w * 100 + '%'; i.append(u); d.append(el('span', t), el('b', rc(v)), el('span', x), i); return d; }));
+  if (mt) { $('ltn').textContent = 'Pago e a pagar não incluem ' + plural(mt, 'mentoria', 'mentorias') + ' (' + rc(tg - tt) + '), que ' + (mt === 1 ? 'tem' : 'têm') + ' controle na aba Mentorias. Os percentuais são sobre ' + rc(tt) + '.'; $('ltn').hidden = false; }
 };
 const abreLista = (V, r, tit, sub) => {
   LISTA = V; const mudou = r !== MR || !$('so').options.length; MR = r;
   if (mudou) $('so').replaceChildren(...ORL.map(([t, , q], i) => [t, q, i]).filter(([, q, i]) => (r ? q > 0 : q !== 1) && (i !== 5 || TEMN)).map(([t, , i]) => new Option(t, i)));
   $('dlt').textContent = tit; $('dls').textContent = (EVS[E.e] ? EVS[E.e].curto + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + sub;
-  lista(); $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
+  lista(); totais(); $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
 };
 const abreVendas = (V, quem) => abreLista(V, false, 'Vendas ' + quem, plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3)));
 const abreReunioes = (V, tit, quem) => abreLista(V, true, tit, plural(V.length, 'reunião', 'reuniões') + ' ' + quem);
