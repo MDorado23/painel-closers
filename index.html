@@ -231,7 +231,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <p>Não entram as que continuam em Reunião Agendada depois da data, as canceladas antes da hora e os negócios sem Data Reunião.</p>
 <p>A reunião é do closer que moveu o cartão depois dela. Se quem moveu não é um dos seis closers, ela vai para o dono atual do negócio.</p>
 <p>A data da venda é a do dia em que o cartão entrou na coluna Venda Ganha ou recebeu o status Ganho, o que veio primeiro.</p>
-<p>No filtro Evento, o 8º Clube de Negócios Hotéis e Resorts conta os ingressos vendidos no funil Clube H&amp;R de 26/11 a 24/02: as duas vendas indicadas na criação do filtro (23/12) e todas as novas desde então. Leads contam pela data de entrada e reuniões pela data em que aconteceram, sempre a partir de 26/11. Reuniões que viraram venda de outro evento não entram.</p>
+<p>No filtro Evento, o 8º Clube de Negócios Hotéis e Resorts conta os ingressos vendidos no funil Clube H&amp;R de 26/11 a 24/02: as vendas indicadas pelo administrador e todas as novas desde 23/12. Uma compra feita antes de 26/11 por quem vai neste evento também conta, desde o primeiro dia dele. Leads contam pela data de entrada e reuniões pela data em que aconteceram, sempre a partir de 26/11. Reuniões que viraram venda de outro evento não entram.</p>
 <p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Nas listas de reuniões, a data é a da reunião. Os nomes só aparecem para quem tem esse acesso liberado.</p>
 <p>O período escolhe as reuniões pela data em que aconteceram. A situação de cada uma é a da data da leitura.</p>
 <p>Em Quente agora e Em Morna agora são o total de cartões abertos em cada coluna do Clint na hora da leitura. Não mudam com o período; mudam com closer, funil e produto.</p>
@@ -267,13 +267,15 @@ const EVS = B.eventos || [];
 // marcados de um filtro: [0, 2]; juntar: "A, B e C"
 const bits = (m, q) => Array.from({length: q}, (_, i) => i).filter((i) => m & 1 << i), junta = (L) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' e ' + L[L.length - 1];
 const SEL = () => E.c ? -2 : -1, FE = () => EVS.reduce((a, x, i) => E.e & 1 << i ? a | 1 << x.funil : a, 0);
+// venda feita antes, mas indicada para o evento: com o filtro do evento ligado, conta a partir do primeiro dia dele
+const diaEv = (v) => { const L = bits(E.e & v[6], EVS.length); return L.length ? Math.max(v[2], Math.min(...L.map((i) => n(EVS[i].de)))) : v[2]; };
 const calc = (c, de, ate) => {
   const doC = (x) => c === -1 || (c === -2 ? x[0] >= 0 && E.c & 1 << x[0] : x[0] === c), doF = (x) => !E.f || E.f & 1 << x[1], fe = FE();
   const ok = (x) => doC(x) && doF(x) && x[2] >= de && x[2] <= ate;
   const pd = (i) => (x) => ok(x) && (!E.p || x[i] & E.p);
   // o evento limita só as vendas do funil dele; os outros funis marcados entram com todas as vendas do período
   const ev = (m, f) => !E.e || m & E.e || !(fe & 1 << f);
-  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter(pd(5)).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
+  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter((v) => { const x = diaEv(v); return pd(5)(x === v[2] ? v : [v[0], v[1], x, v[3], v[4], v[5]]); }).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
   const [tq, tm, td] = [7, 12, 6].map((i) => R.filter((r) => r[i] != null).map((r) => r[i])), tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]);
   const W = B.w.filter((w) => c !== -1 && doC(w) && w[1] >= de && w[1] <= ate).map((w) => w[2]);
   const A = B.a.filter((a) => doC(a) && doF(a) && (!E.p || a[4] & E.p));
@@ -516,7 +518,7 @@ const linhasC = () => E.c ? bits(E.c, B.closers.length) : B.closers.map((_, i) =
 const pinta = () => {
   const g = calc(SEL(), E.de, E.ate), dias = E.ate - E.de + 1;
   $('de').value = iso(E.de); $('ate').value = iso(E.ate); FILTROS.forEach((f) => f());
-  const EA = evSel(), EO = evOutros(), vd = E.p || EA; $('ne').hidden = !EA; if (EA) $('ne').textContent = bits(E.e, EVS.length).map((i) => EVS[i]).map((x) => x.nome + ': ingressos vendidos no funil ' + B.funis[x.funil] + ', com vendas de ' + br(n(x.de)) + ' a ' + br(n(x.ate)) + '. Leads e reuniões contam a partir de ' + br(n(x.de)) + '. As vendas de outros eventos ficam de fora.').join(' ') + (EO ? ' Em ' + EO + ' entram todas as vendas, leads e reuniões do período.' : '');
+  const EA = evSel(), EO = evOutros(), vd = E.p || EA; $('ne').hidden = !EA; if (EA) $('ne').textContent = bits(E.e, EVS.length).map((i) => EVS[i]).map((x) => x.nome + ': ingressos vendidos no funil ' + B.funis[x.funil] + ', com vendas de ' + br(n(x.de)) + ' a ' + br(n(x.ate)) + (B.v.some((v) => v[6] & 1 << EVS.indexOf(x) && v[2] < n(x.de)) ? ', mais as compras anteriores de quem vai neste evento' : '') + '. Leads e reuniões contam a partir de ' + br(n(x.de)) + '. As vendas de outros eventos ficam de fora.').join(' ') + (EO ? ' Em ' + EO + ' entram todas as vendas, leads e reuniões do período.' : '');
   [...$('atalhos').children].forEach((b, i) => { const [x, y] = ATA[i][1](); b.setAttribute('aria-pressed', x === E.de && y === E.ate); });
   const quem = quemC(), quando = br(E.de) + ' a ' + br(E.ate), es = B.prod.filter((_, i) => E.p & 1 << i);
   $('hq').textContent = vd ? 'Vendas ' + quem + (EA ? ' para o ' + EA.curto + (EO ? ', mais ' + EO : '') : '') + ', ' + quando + (!E.p ? '' : ': ' + (es.length === 1 ? es[0] : es.length + ' produtos')) : 'Conversão ' + quem + ', ' + quando;
