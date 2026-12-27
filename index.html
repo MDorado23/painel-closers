@@ -712,7 +712,7 @@ const importa = async (cfg) => {
   if (!a || !chave || cfg && cfg.versao === a.v && !CHAVE) return;
   let q; try { const k = await crypto.subtle.importKey('raw', b64(chave), 'AES-GCM', false, ['decrypt']); q = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(a.i)}, k, b64(a.c)))); } catch (e) { if (cfg) return; throw new Error('O link de ativação não confere. Abra o link completo que você recebeu.'); }
   const {nomes, ...base} = q.base;
-  await grava([doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i]), ids: JSON.stringify(q.vendas[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/vendas', {j: JSON.stringify(q.vendas)}), doc('config/mentbase', {j: JSON.stringify(q.ment)}), doc('config/jogo', {j: '[]'}), ...q.regras.map((j, i) => doc('base/regra' + (i + 1), {j})), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
+  await grava([doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i]), ids: JSON.stringify(q.vendas[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/vendas', {j: JSON.stringify(q.vendas)}), doc('config/mentbase', {j: JSON.stringify(q.ment)}), ...(q.quitar ? [doc('config/quitar', {j: JSON.stringify(q.quitar)})] : []), doc('config/jogo', {j: '[]'}), ...q.regras.map((j, i) => doc('base/regra' + (i + 1), {j})), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
 };
 const administra = async (cfg) => {
   await importa(cfg); const b = await ler('base/painel');
@@ -726,8 +726,18 @@ const administra = async (cfg) => {
   const grv = (id, x, mais) => { const i = onde(id), D = {...dados, [id]: x}; return grava([{...doc('config/pagamentos', {[id]: JSON.stringify(x)}), updateMask: {fieldPaths: ['`' + id + '`']}}, ...(i ? [docPg(i, D)] : []), ...(mais || [])]); };
   const resolve = (x, estado, resposta) => ({...doc('pedidos/' + x.id, {estado, resposta}), updateMask: {fieldPaths: ['estado', 'resposta']}, currentDocument: {updateTime: x.versao}});
   const docs = Object.fromEntries(await Promise.all(base.ids.map(async (i) => [i, await ler('dados/' + i)])));
+  const mentS = parte(ms), qt = await ler('config/quitar'), Q = qt && JSON.parse(qt.j);
+  // quitação pedida pelo administrador: marca como pago, uma única vez, tudo o que não é da 8ª edição; "antes" guarda como estava
+  if (ids && Q && (await ler('config/quitado') || {}).id !== Q.id) {
+    const nv = {}, nm = {}, cent = (v) => Math.round(v * 100) / 100, e8 = (mentS._eventos || {})[8] || ['2026-11-26', '2027-02-24'], bm = mb ? JSON.parse(mb.j) : [];
+    base.ids.forEach((i) => { const o = JSON.parse(docs[i].j); ids[i].forEach((id, k) => { if (Q.vendas.includes(id) && o.v[k]) nv[id] = {t: '', o: '', m: '', ...(dados[id] || {}), p: o.v[k][2], d: ''}; }); });
+    [...new Set([...bm.map((x) => x.id), ...Object.keys(mentS).filter((k) => k[0] !== '_')])].forEach((id) => { const x = mentS[id] || bm.find((y) => y.id === id), d = x.d || ''; if (!x.v || x.x || d && d >= e8[0] && d <= e8[1]) return; const l = x.l.map((z) => ({...z, k: z.q})), resto = cent(x.v - l.reduce((a, z) => a + z.q * z.v, 0)); if (resto > 0) l.push({t: 'p', f: '', q: 1, v: resto, d, k: 1}); const {nota, id: _, ...y} = x; nm[id] = {...y, o: x.o || '', l}; });
+    const junto = (c, O) => ({...doc(c, Object.fromEntries(Object.entries(O).map(([k, v]) => [k, JSON.stringify(v)]))), updateMask: {fieldPaths: Object.keys(O).map((k) => '`' + k + '`')}}), so = (A, O) => Object.fromEntries(Object.keys(O).filter((k) => A[k]).map((k) => [k, A[k]]));
+    await grava([...(Object.keys(nv).length ? [junto('config/pagamentos', nv)] : []), ...(Object.keys(nm).length ? [junto('config/mentorias', nm)] : []), doc('config/quitado', {id: Q.id, antes: JSON.stringify({pagamentos: so(dados, nv), mentorias: so(mentS, nm)})})]);
+    Object.assign(dados, nv); Object.assign(mentS, nm);
+  }
   if (ids) { const w = base.ids.filter((i) => docs[i].ids !== JSON.stringify(ids[i]) || (docs[i].pg || '{}') !== copia(i, dados)).map((i) => docPg(i, dados)); if (w.length) await grava(w); }
-  const pag = vd && {adm: true, docs, cid: [], pend: {}, ids, dados, salva: grv, lista: () => consulta('estado', 'pendente'), aprova: (x, novo) => grv(x.venda, novo, [resolve(x, 'aprovado', '')]), recusa: (x, m) => grava([resolve(x, 'recusado', m)]), ment: mb && JSON.parse(mb.j), mentS: parte(ms), salvaM: (id, x) => mescla('config/mentorias', id, x)};
+  const pag = vd && {adm: true, docs, cid: [], pend: {}, ids, dados, salva: grv, lista: () => consulta('estado', 'pendente'), aprova: (x, novo) => grv(x.venda, novo, [resolve(x, 'aprovado', '')]), recusa: (x, m) => grava([resolve(x, 'recusado', m)]), ment: mb && JSON.parse(mb.j), mentS, salvaM: (id, x) => mescla('config/mentorias', id, x)};
   await monta(base, base.ids, true, true, pag); $('bac').hidden = false; $('bac').onclick = () => { $('da').showModal(); acessos(nomes); }; acessos(nomes).catch(() => {});
 };
 const EST = {pendente: 'Aguardando sua aprovação', aprovado: 'Acesso liberado', recusado: 'Sem acesso'};
