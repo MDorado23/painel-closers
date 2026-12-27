@@ -136,6 +136,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 @media (max-width:640px){.menu.onze{grid-template-columns:repeat(3,minmax(0,1fr))}.menu.onze a:last-child{grid-column:span 2;min-height:92px;display:grid;align-items:stretch}}
 .dt0>.tot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tot3[hidden]{display:none!important}.tot3>div{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;display:grid;gap:2px;min-width:0}.tot3 span{font-size:13px;color:var(--mu)}.tot3 b{font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--au2);white-space:nowrap}.tot3 .pgo b{color:#8fcf9b}.tot3 .apg b{color:#f0a08a}.tot3 i{grid-column:1/-1;height:4px;border-radius:2px;background:#2c281f;overflow:hidden;margin-top:5px}.tot3 i u{display:block;height:100%;background:currentColor}.tot3 .pgo i{color:#8fcf9b}.tot3 .apg i{color:#f0a08a}.tot3 .tge i{color:var(--au)}.tnt{margin:0;font-size:13px}.lv .pgl2{grid-column:1/-1;font-size:14px}
 @media (max-width:640px){.dt0>.tot3{grid-template-columns:repeat(2,minmax(0,1fr))}.tot3 .tge{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}.tot3 .tge b{grid-row:1/3;grid-column:2}.tot3 b{font-size:18px}}
+.mfl .lista label{display:flex;align-items:center;gap:11px;padding:0 9px;min-height:42px;font-size:15px;color:var(--tx);border-radius:8px;cursor:pointer}.lista label:has(input:checked){color:var(--au2)}@media (max-width:640px){.mfg #lme{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -158,9 +159,9 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 </nav>
 <section class="filtros" aria-label="Filtros">
 <div class="campos">
-<label id="le">Evento<select id="evento"></select></label>
-<label id="lc">Closer<select id="closer"></select></label>
-<label>Funil<select id="funil"></select></label>
+<div class="prod" id="le"><span id="evento-r">Evento</span><details id="evento"><summary aria-describedby="evento-r"></summary><div class="lista" role="group" aria-label="Evento"></div></details></div>
+<div class="prod" id="lc"><span id="closer-r">Closer</span><details id="closer"><summary aria-describedby="closer-r"></summary><div class="lista" role="group" aria-label="Closer"></div></details></div>
+<div class="prod" id="lf"><span id="funil-r">Funil</span><details id="funil"><summary aria-describedby="funil-r"></summary><div class="lista" role="group" aria-label="Funil"></div></details></div>
 <div class="prod"><span id="pl">Produto</span><details id="pd"><summary id="ps" aria-describedby="pl"></summary><div class="lista" id="lista" role="group" aria-label="Produtos"></div></details></div>
 <label class="dt">De<input type="date" id="de"></label>
 <label class="dt">Até<input type="date" id="ate"></label>
@@ -186,7 +187,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <section style="margin-top:32px"><h2>Vendas</h2><p class="m dicao">Toque em uma venda para abrir e editar.</p><div class="mts" id="pgl"></div><p class="m nota" id="pgx"></p></section>
 </div>
 <div class="vista" id="v-mentorias" hidden>
-<section class="mfl" aria-label="Filtros das mentorias"><div class="mfg"><label>Evento<select id="me"></select></label><label>De<input type="date" id="md"></label><label>Até<input type="date" id="mt"></label></div>
+<section class="mfl" aria-label="Filtros das mentorias"><div class="mfg"><div class="prod" id="lme"><span id="me-r">Evento</span><details id="me"><summary aria-describedby="me-r"></summary><div class="lista" role="group" aria-label="Evento"></div></details></div><label>De<input type="date" id="md"></label><label>Até<input type="date" id="mt"></label></div>
 <div class="mfb"><p class="m" id="mfx" aria-live="polite"></p><button type="button" class="lk" id="mlp">Limpar filtros</button></div>
 <details id="mev"><summary>Ajustar as datas dos eventos</summary><form id="mef" novalidate></form></details></section>
 <section><h2>Mentorias vendidas</h2><div class="kp" id="mk" aria-live="polite"></div></section>
@@ -250,7 +251,7 @@ const $ = (i) => document.getElementById(i), D0 = Date.parse(B.min + 'T00:00Z');
 const n = (iso) => Math.round((Date.parse(iso + 'T00:00Z') - D0) / 864e5), iso = (k) => new Date(D0 + k * 864e5).toISOString().slice(0, 10);
 const br = (k) => { const s = iso(k); return s.slice(8) + '/' + s.slice(5, 7); };
 const HOJE = n(B.hoje);
-let E = {v: 'geral', a: [Math.max(0, HOJE - 59), HOJE - 30], b: [HOJE - 29, HOJE], p: 0, e: -1, c: -1, f: -1, de: HOJE - 29, ate: HOJE};
+let E = {v: 'geral', a: [Math.max(0, HOJE - 59), HOJE - 30], b: [HOJE - 29, HOJE], p: 0, e: 0, c: 0, f: 0, de: HOJE - 29, ate: HOJE};
 const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 const nf = new Intl.NumberFormat('pt-BR'), n1 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1});
 const pc = (v) => v == null ? '—' : Math.round(v * 100) + '%', rs = (v) => v == null ? '—' : 'R$ ' + nf.format(Math.round(v));
@@ -263,14 +264,19 @@ const pl = (r) => r.leads ? n1.format(r.vendas / r.leads * 100) + '%' : '—';
 const med = (a) => { a = a.slice().sort((x, y) => x - y); return a.length ? (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2 : null; };
 const plural = (q, s, p) => nf.format(q) + ' ' + (q === 1 ? s : p);
 const EVS = B.eventos || [];
+// marcados de um filtro: [0, 2]; juntar: "A, B e C"
+const bits = (m, q) => Array.from({length: q}, (_, i) => i).filter((i) => m & 1 << i), junta = (L) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' e ' + L[L.length - 1];
+const SEL = () => E.c ? -2 : -1, FE = () => EVS.reduce((a, x, i) => E.e & 1 << i ? a | 1 << x.funil : a, 0);
 const calc = (c, de, ate) => {
-  const ok = (x) => (c < 0 || x[0] === c) && (E.f < 0 || x[1] === E.f) && x[2] >= de && x[2] <= ate;
+  const doC = (x) => c === -1 || (c === -2 ? x[0] >= 0 && E.c & 1 << x[0] : x[0] === c), doF = (x) => !E.f || E.f & 1 << x[1], fe = FE();
+  const ok = (x) => doC(x) && doF(x) && x[2] >= de && x[2] <= ate;
   const pd = (i) => (x) => ok(x) && (!E.p || x[i] & E.p);
-  const ev = (x) => E.e < 0 || x & 1 << E.e;
-  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9])), F = B.f.filter(ok).length, V = B.v.filter(pd(5)).filter((v) => ev(v[6])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
+  // o evento limita só as vendas do funil dele; os outros funis marcados entram com todas as vendas do período
+  const ev = (m, f) => !E.e || m & E.e || !(fe & 1 << f);
+  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter(pd(5)).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
   const [tq, tm, td] = [7, 12, 6].map((i) => R.filter((r) => r[i] != null).map((r) => r[i])), tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]);
-  const W = B.w.filter((w) => w[0] === c && w[1] >= de && w[1] <= ate).map((w) => w[2]);
-  const A = B.a.filter((a) => (c < 0 || a[0] === c) && (E.f < 0 || a[1] === E.f) && (!E.p || a[4] & E.p));
+  const W = B.w.filter((w) => c !== -1 && doC(w) && w[1] >= de && w[1] <= ate).map((w) => w[2]);
+  const A = B.a.filter((a) => doC(a) && doF(a) && (!E.p || a[4] & E.p));
   const G = B.g.filter(pd(4));
   const ds = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => R.filter((r) => r[10] === k).length);
   return {ds, R, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
@@ -303,7 +309,7 @@ const totais = () => {
 const abreLista = (V, r, tit, sub) => {
   LISTA = V; const mudou = r !== MR || !$('so').options.length; MR = r;
   if (mudou) $('so').replaceChildren(...ORL.map(([t, , q], i) => [t, q, i]).filter(([, q, i]) => (r ? q > 0 : q !== 1) && (i !== 5 || TEMN)).map(([t, , i]) => new Option(t, i)));
-  $('dlt').textContent = tit; $('dls').textContent = (EVS[E.e] ? EVS[E.e].curto + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + sub;
+  $('dlt').textContent = tit; $('dls').textContent = (evSel() ? evSel().curto + (evOutros() ? ' + ' + evOutros() : '') + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + sub;
   lista(); totais(); $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
 };
 const abreVendas = (V, quem) => abreLista(V, false, 'Vendas ' + quem, plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3)));
@@ -432,11 +438,12 @@ const sitM = (x) => { const c = contaM(x); return !x.v ? ['Sem valor', ''] : !c.
 const resumoL = (x) => { const o = []; for (const t of 'epib') { const L = x.l.filter((r) => r.t === t), q = L.reduce((a, r) => a + r.q, 0); if (!q) continue; const fs = [...new Set(L.map((r) => r.f).filter(Boolean))].map((f) => FPG.find((y) => y[0] === f)[1].toLowerCase()); o.push(plural(q, TPG[t][1], TPG[t][2]) + (fs.length ? ' (' + fs.join(', ') + ')' : '')); } return o.join(', '); };
 const MN = new Map(), mentBase = (id) => PAG.ment.find((x) => x.id === id), mentDe = (id) => PAG.mentS[id] || mentBase(id), mentTodas = () => [...new Set([...PAG.ment.map((x) => x.id), ...Object.keys(PAG.mentS).filter((k) => k[0] !== '_')])];
 // filtro por data da venda; as datas de cada evento ficam em _eventos e podem ser ajustadas na tela
-const MF = {e: '', de: '', ate: ''}, EVM0 = {8: ['2026-11-26', '2027-02-24'], 7: ['', '2026-11-25']}, evM = (n) => (PAG.mentS._eventos || {})[n] || EVM0[n];
-const mentIds = () => mentTodas().filter((id) => { const d = mentDe(id).d || ''; return (!MF.de || d >= MF.de) && (!MF.ate || (d && d <= MF.ate)); });
+const MF = {e: 0, de: '', ate: ''}, EVM0 = {8: ['2026-11-26', '2027-02-24'], 7: ['', '2026-11-25']}, evM = (n) => (PAG.mentS._eventos || {})[n] || EVM0[n];
+const EVN = [8, 7], evL = () => EVN.filter((_, i) => MF.e & 1 << i), naF = (d, a, b) => (!a || d >= a) && (!b || (d && d <= b));
+const mentIds = () => mentTodas().filter((id) => { const d = mentDe(id).d || ''; if (MF.e) return evL().some((k) => naF(d, ...evM(k))); return (!MF.de || d >= MF.de) && (!MF.ate || (d && d <= MF.ate)); });
 const mentFiltra = () => {
-  $('me').value = MF.e; $('md').value = MF.de; $('mt').value = MF.ate; const on = MF.de || MF.ate, inv = MF.de && MF.ate && MF.de > MF.ate; $('mlp').hidden = !on && !MF.e;
-  $('mfx').textContent = inv ? 'A data “De” precisa ser antes da data “Até”.' : (on ? 'Vendas ' + (MF.de ? 'de ' + dBR(MF.de) + (MF.ate ? ' a ' + dBR(MF.ate) : ' em diante') : 'até ' + dBR(MF.ate)) : 'Todas as datas de venda') + '.' + (MF.e && !MF.de ? ' O início do ' + MF.e + 'º evento ainda não foi definido. Ajuste abaixo.' : '');
+  if (MF.tx) MF.tx(); $('md').value = MF.de; $('mt').value = MF.ate; const on = MF.de || MF.ate, inv = MF.de && MF.ate && MF.de > MF.ate; $('mlp').hidden = !on && !MF.e;
+  $('mfx').textContent = inv ? 'A data “De” precisa ser antes da data “Até”.' : (on ? 'Vendas ' + (MF.de ? 'de ' + dBR(MF.de) + (MF.ate ? ' a ' + dBR(MF.ate) : ' em diante') : 'até ' + dBR(MF.ate)) : 'Todas as datas de venda') + '.' + (evL().includes(7) && !evM(7)[0] ? ' O início do 7º evento ainda não foi definido. Ajuste abaixo.' : '');
   mentResumo(); mentLista(); $('mvz').hidden = $('ml').children.length > 0;
 };
 const mentResumo = () => {
@@ -472,19 +479,26 @@ const mentLista = () => {
   poe($('ml'), on.filter((i) => !z.includes(i))); poe($('mlz'), z); poe($('mlx'), xs); $('mz').hidden = !z.length; $('mx').hidden = !xs.length; $('mz').firstChild.textContent = plural(z.length, 'mentoria sem valor no Clint', 'mentorias sem valor no Clint'); $('mx').firstChild.textContent = plural(xs.length, 'mentoria tirada da lista', 'mentorias tiradas da lista');
 };
 const C3 = (a, b) => (a || '').localeCompare(b || '', 'pt-BR');
+// lista de marcar vários: fica aberta enquanto a pessoa escolhe; devolve a função que atualiza o texto e as marcas
+const FILTROS = [];
+const marcar = (id, tudo, itens, varios, pega, muda) => {
+  const d = $(id), t = d.querySelector('summary'), li = d.querySelector('.lista'), z = el('button', tudo); z.type = 'button'; z.onclick = () => { d.open = false; muda(0); };
+  const cs = itens.map((x, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.onchange = () => muda(pega() ^ 1 << i); l.append(c, el('span', x)); return [l, c]; }); li.append(z, ...cs.map((c) => c[0]));
+  return () => { const m = pega(), L = itens.filter((_, i) => m & 1 << i); cs.forEach((c, i) => { c[1].checked = !!(m & 1 << i); }); t.textContent = !L.length ? tudo : L.length === 1 ? L[0] : L.length === itens.length && L.length > 2 ? tudo : L.length === 2 && L.join().length < 24 ? L.join(' e ') : L.length + ' ' + varios; t.title = L.join(', '); };
+};
 if (PAG && PAG.ment) {
   const dl0 = el('datalist'); dl0.id = 'mcl'; dl0.append(...[...B.closers, 'Marcel Dorado', 'Leonardo Michel'].map((n) => new Option(n))); $('v-mentorias').append(dl0);
-  $('me').append(new Option('Todos os eventos', ''), ...[8, 7].map((n) => new Option(n + 'º Clube de Negócios H&R', n)));
-  $('me').onchange = (e) => { MF.e = e.target.value; [MF.de, MF.ate] = MF.e ? evM(MF.e) : ['', '']; mentFiltra(); };
-  for (const [i, k] of [['md', 'de'], ['mt', 'ate']]) $(i).onchange = (e) => { MF[k] = e.target.value; MF.e = ''; mentFiltra(); };
-  $('mlp').onclick = () => { MF.e = MF.de = MF.ate = ''; mentFiltra(); };
+  const poeE = () => { const L = evL().map(evM), a = L.map((x) => x[0]), b = L.map((x) => x[1]); MF.de = !L.length || a.includes('') ? '' : a.sort()[0]; MF.ate = !L.length || b.includes('') ? '' : b.sort()[b.length - 1]; };
+  MF.tx = marcar('me', 'Todos os eventos', EVN.map((k) => k + 'º Clube de Negócios H&R'), 'eventos', () => MF.e, (m) => { MF.e = m; poeE(); mentFiltra(); });
+  for (const [i, k] of [['md', 'de'], ['mt', 'ate']]) $(i).onchange = (e) => { MF[k] = e.target.value; MF.e = 0; mentFiltra(); };
+  $('mlp').onclick = () => { MF.e = 0; MF.de = MF.ate = ''; mentFiltra(); };
   { const IE = {}, g = el('div', null, 'mfe'), er = el('p', null, 'erro'), ok = el('p', 'Salvo.', 'ok'), bt = el('button', 'Salvar datas', 'bo s'), pe = el('div', null, 'pgb'); er.hidden = ok.hidden = true; er.setAttribute('role', 'alert'); ok.setAttribute('role', 'status'); bt.type = 'submit'; pe.append(bt, ok);
     for (const n of [8, 7]) { IE[n] = ['Início', 'Fim'].map((t, i) => { const l = el('label', t + ' do ' + n + 'º evento'), x = el('input'); x.type = 'date'; x.value = evM(n)[i]; l.append(x); g.append(l); return x; }); }
     $('mef').append(g, er, pe); $('mef').oninput = () => { ok.hidden = true; };
     $('mef').onsubmit = async (e) => { e.preventDefault(); er.hidden = ok.hidden = true; const o = {}; for (const n of [8, 7]) o[n] = IE[n].map((x) => x.value); if ([8, 7].some((n) => o[n][0] && o[n][1] && o[n][0] > o[n][1])) { er.textContent = 'O início de cada evento precisa ser antes do fim.'; er.hidden = false; return; } bt.disabled = true;
-      try { await PAG.salvaM('_eventos', o); PAG.mentS._eventos = o; if (MF.e) [MF.de, MF.ate] = evM(MF.e); mentFiltra(); ok.hidden = false; } catch (e2) { er.textContent = 'Não foi salvo. ' + e2.message; er.hidden = false; } bt.disabled = false; }; }
+      try { await PAG.salvaM('_eventos', o); PAG.mentS._eventos = o; if (MF.e) poeE(); mentFiltra(); ok.hidden = false; } catch (e2) { er.textContent = 'Não foi salvo. ' + e2.message; er.hidden = false; } bt.disabled = false; }; }
   mentFiltra();
-  $('mn').onclick = () => { MF.e = MF.de = MF.ate = ''; mentFiltra(); const id = 'm' + Date.now(); PAG.mentS[id] = {n: '', c: '', d: hojeL(), v: 0, l: [], o: ''}; const f = mentFicha(id); $('ml').prepend(f); f.open = true; f.querySelector('input').focus(); };
+  $('mn').onclick = () => { MF.e = 0; MF.de = MF.ate = ''; mentFiltra(); const id = 'm' + Date.now(); PAG.mentS[id] = {n: '', c: '', d: hojeL(), v: 0, l: [], o: ''}; const f = mentFicha(id); $('ml').prepend(f); f.open = true; f.querySelector('input').focus(); };
 } else $('mmt').remove();
 if (PAG) { $('menu').classList.add(ADM ? 'dez' : 'onze'); $('pgx').textContent = (ADM ? 'O que você salva aqui vale na hora. O que os closers mudam só vale depois que você aprova; eles não veem a medalha, a comissão nem a sua observação. ' : 'Você pode mudar o tipo do ingresso, o valor pago e a data do próximo pagamento. A mudança só vale depois da aprovação do Marcel. ') + 'O valor da venda vem do Clint. As mentorias ficam fora desta lista.'; pedidos(); setInterval(() => { if (!document.hidden) pedidos(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pedidos(); }); } else $('mpg').remove();
 $('pcs').replaceChildren(...[['b', 'Bronze', '1 ou mais Premium', 'Tabela 1 ou superior'], ['p', 'Prata', '2 ou mais Premium', 'Tabela 2 ou superior'], ['o', 'Ouro', '4 ou mais Premium', 'Tabela 3 ou superior'], ['d', 'Diamante (Platinum)', '6 ou mais Premium', 'Tabela 4']].map(([k, t, q, tb]) => { const c = el('div', null, 'k pc'), i = el('span', null, 'mdi'), d = el('div'); i.innerHTML = medalha(k, 'regras' + k); d.append(el('span', t), el('b', pctM(k) + '%'), el('span', q, 'm'), el('span', tb, 'm')); c.append(i, d); return c; }));
@@ -495,13 +509,17 @@ const regras = async () => {
     $('rgs').replaceChildren(...L.map((x, i) => { const b = el('button', null, 'rg'), g = el('img'); b.type = 'button'; g.src = x.j; g.alt = i ? 'Tabelas de comissão: Bronze 5% com 1 ou mais Premium, Prata 10% com 2 ou mais, Ouro 15% com 4 ou mais, Platinum 20% com 6 ou mais, e os preços de cada tabela.' : 'Regulamento da campanha de vendas Hotéis e Resorts, com 11 regras e as penalidades.'; b.setAttribute('aria-pressed', 'false'); b.onclick = () => b.setAttribute('aria-pressed', String(b.classList.toggle('gr'))); b.append(g); return b; }));
   } catch (e) { JOK = false; $('rgs').replaceChildren(el('p', 'As imagens não carregaram. Abra esta tela de novo.', 'm')); }
 };
+const evSel = () => { const L = bits(E.e, EVS.length).map((i) => EVS[i]); return !L.length ? null : L.length === 1 ? L[0] : {curto: junta(L.map((x) => x.curto))}; };
+const evOutros = () => { const fe = FE(); return junta(B.funis.filter((_, i) => !(fe & 1 << i) && (!E.f || E.f & 1 << i))); };
+const quemC = () => { const L = bits(E.c, B.closers.length).map((i) => B.closers[i]); return !L.length ? (TUDO ? 'do time' : 'dos closers liberados') : L.length < 3 ? 'de ' + junta(L) : 'de ' + L.length + ' closers'; };
+const linhasC = () => E.c ? bits(E.c, B.closers.length) : B.closers.map((_, i) => i), VAR = () => bits(E.c, B.closers.length).length > 1;
 const pinta = () => {
-  const g = calc(E.c, E.de, E.ate), dias = E.ate - E.de + 1;
-  $('de').value = iso(E.de); $('ate').value = iso(E.ate); $('closer').value = E.c; $('funil').value = E.f; $('evento').value = E.e;
-  const EA = EVS[E.e], vd = E.p || EA; $('ne').hidden = !EA; if (EA) $('ne').textContent = EA.nome + ': ingressos vendidos no funil ' + B.funis[EA.funil] + ', com vendas de ' + br(n(EA.de)) + ' a ' + br(n(EA.ate)) + '. Leads e reuniões contam a partir de ' + br(n(EA.de)) + '. As vendas de outros eventos ficam de fora.';
+  const g = calc(SEL(), E.de, E.ate), dias = E.ate - E.de + 1;
+  $('de').value = iso(E.de); $('ate').value = iso(E.ate); FILTROS.forEach((f) => f());
+  const EA = evSel(), EO = evOutros(), vd = E.p || EA; $('ne').hidden = !EA; if (EA) $('ne').textContent = bits(E.e, EVS.length).map((i) => EVS[i]).map((x) => x.nome + ': ingressos vendidos no funil ' + B.funis[x.funil] + ', com vendas de ' + br(n(x.de)) + ' a ' + br(n(x.ate)) + '. Leads e reuniões contam a partir de ' + br(n(x.de)) + '. As vendas de outros eventos ficam de fora.').join(' ') + (EO ? ' Em ' + EO + ' entram todas as vendas, leads e reuniões do período.' : '');
   [...$('atalhos').children].forEach((b, i) => { const [x, y] = ATA[i][1](); b.setAttribute('aria-pressed', x === E.de && y === E.ate); });
-  const quem = E.c < 0 ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + B.closers[E.c], quando = br(E.de) + ' a ' + br(E.ate), es = B.prod.filter((_, i) => E.p & 1 << i);
-  $('hq').textContent = vd ? 'Vendas ' + quem + (EA ? ' para o ' + EA.curto : '') + ', ' + quando + (!E.p ? '' : ': ' + (es.length === 1 ? es[0] : es.length + ' produtos')) : 'Conversão ' + quem + ', ' + quando;
+  const quem = quemC(), quando = br(E.de) + ' a ' + br(E.ate), es = B.prod.filter((_, i) => E.p & 1 << i);
+  $('hq').textContent = vd ? 'Vendas ' + quem + (EA ? ' para o ' + EA.curto + (EO ? ', mais ' + EO : '') : '') + ', ' + quando + (!E.p ? '' : ': ' + (es.length === 1 ? es[0] : es.length + ' produtos')) : 'Conversão ' + quem + ', ' + quando;
   $('hn').textContent = vd ? nf.format(g.vendas) : pc(g.conv);
   $('hs').textContent = vd ? (g.vendas ? 'Ticket médio de ' + rs(g.ticket) + '.' : 'Nenhuma venda com esses filtros.')
     : g.re ? plural(g.s[0], 'venda', 'vendas') + ' em ' + plural(g.re, 'reunião', 'reuniões') + '.' : 'Nenhuma reunião nesse período.';
@@ -523,21 +541,21 @@ const pinta = () => {
   $('dm').replaceChildren(...DN.map(linha), tot);
   $('dn').textContent = 'Toque em uma linha para ver os clientes. Cada reunião aparece uma vez, na coluna em que o lead está hoje. As colunas Quente e Morna têm mais gente no Clint (' + g.q + ' e ' + g.m + ') porque também guardam leads sem reunião realizada nesse período.';
   if (PAG) pagamentos(g.V);
-  const L = (E.c < 0 ? B.closers.map((_, i) => i) : [E.c]).map((i) => [B.closers[i], calc(i, E.de, E.ate)]).sort((x, y) => y[1].re - x[1].re), mx = Math.max(1, ...L.map((l) => l[1].re));
+  const L = linhasC().map((i) => [B.closers[i], calc(i, E.de, E.ate)]).sort((x, y) => y[1].re - x[1].re), mx = Math.max(1, ...L.map((l) => l[1].re));
   $('barras').replaceChildren(...L.map(([nome, r]) => {
     const w = el('div', null, 'bl'), t = el('div', null, 'bt'), s = el('div', null, 'bs'); s.style.width = 'calc((100% - 38px) * ' + r.re / mx + ')';
     r.s.forEach((q, i) => { if (!q) return; const p = el('span', q / mx > .05 ? q : ''); p.style.cssText = 'flex:' + q + ' 1 0;background:' + COR[i] + ';color:' + TXT[i]; comDica(p, nome + ', ' + ROT[i] + ': ' + q + ' (' + pc(q / r.re) + ')'); s.append(p); });
     t.append(s, el('span', r.re, 'm')); w.append(el('span', nome), t); return w;
   }));
-  const time = SO ? [] : [[TUDO ? 'Time' : 'Total', calc(-1, E.de, E.ate), 't']], T = [...L, ...time];
-  tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
+  const somaS = VAR() ? [['Marcados', g, 't']] : [], time = SO ? [] : [...somaS, [TUDO ? 'Time' : 'Total', calc(-1, E.de, E.ate), 't']], T = [...L, ...time];
+  tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[0] === 'Marcados' ? quem : q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
   const ab = [7, 12, 6].map((i) => g.R.filter((r) => r[i] != null && (r[10] === 1 || r[10] === 2)).length); $('va').textContent = 'Ainda em aberto: ' + ab[0] + ' dos ' + g.tq.length + ' da visão Quente, ' + ab[1] + ' dos ' + g.tm.length + ' da Morna e ' + ab[2] + ' dos ' + g.td.length + ' do Geral.';
   tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral', 'Venda'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td, r.tg].map((z) => dd(media(z), z.length).replace(' (', '\n('))], c]));
   const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), v = z.filter((a) => a[3]).length; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Em média há ' + dd(media(z.map((a) => a[5]))) : 'Nenhum lead')); if (v) p.append(el('span', nf.format(v) + ' há mais de 7 dias')); l.append(p); }); w.append(el('h3', x), l); return w; };
-  $('qm').replaceChildren(...[...(E.c < 0 ? time : []), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
+  $('qm').replaceChildren(...[...(E.c ? somaS : time), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
   tabela('oq', ['Closer', 'Marcadas', 'Realizadas', 'No-show', 'Reagendadas', 'Canceladas antes', 'Sem resultado'], T.map(([x, r, c]) => { const h = [0, 1, 2].map((k) => r.G.filter((z) => z[3] === k).length); return [[x, r.re + r.faltas + r.G.length, r.re, r.faltas, ...h], c]; }));
   const porDia = dias <= 16, ini = porDia ? E.de : E.de - ((new Date(D0 + E.de * 864e5).getUTCDay() + 6) % 7), passo = porDia ? 1 : 7, G = [];
-  for (let k = ini; k <= E.ate; k += passo) { const r = calc(E.c, Math.max(k, E.de), Math.min(k + passo - 1, E.ate)); G.push([Math.max(k, E.de), r.re, r.s[0], r.vendas, r.valor]); }
+  for (let k = ini; k <= E.ate; k += passo) { const r = calc(SEL(), Math.max(k, E.de), Math.min(k + passo - 1, E.ate)); G.push([Math.max(k, E.de), r.re, r.s[0], r.vendas, r.valor]); }
   $('ht').textContent = porDia ? 'Reuniões por dia' : 'Reuniões por semana'; const pula = Math.ceil(G.length / 8);
   const grafico = (id, val, txt) => { const m = Math.max(1, ...G.map((x) => x[val])); $(id).replaceChildren(...G.map((x, i) => { const c = el('div'), b = el('i'); b.style.height = x[val] / m * 165 + 'px'; c.append(el('span', x[val] || ''), b, el('small', i % pula ? '' : br(x[0]))); comDica(c, (porDia ? '' : 'Semana de ') + br(x[0]) + ': ' + txt(x)); return c; })); };
   grafico('cols', 1, (x) => plural(x[1], 'reunião', 'reuniões') + ', ' + plural(x[2], 'virou venda', 'viraram venda')); grafico('colv', 3, (x) => plural(x[3], 'venda', 'vendas') + ', ' + rs(x[4]));
@@ -547,16 +565,19 @@ const pinta = () => {
   const sel = B.prod.filter((_, i) => E.p & 1 << i); $('nt').hidden = !TUDO; $('ps').textContent = !sel.length ? 'Todos os produtos' : sel.length === 1 ? sel[0] : sel.length + ' produtos'; $('np').hidden = !E.p;
   $('lista').querySelectorAll('input').forEach((c, i) => { c.checked = !!(E.p & 1 << i); });
   compara();
-  const P = {}; B.p.forEach((p) => { if ((E.c < 0 || p[0] === E.c) && (E.f < 0 || p[1] === E.f) && p[2] >= E.de && p[2] <= E.ate) P[p[3]] = (P[p[3]] || 0) + p[4]; });
+  const P = {}; B.p.forEach((p) => { if ((!E.c || p[0] >= 0 && E.c & 1 << p[0]) && (!E.f || E.f & 1 << p[1]) && p[2] >= E.de && p[2] <= E.ate) P[p[3]] = (P[p[3]] || 0) + p[4]; });
   const Q = Object.entries(P).sort((x, y) => y[1] - x[1]).slice(0, 8);
   $('mo').replaceChildren(...(Q.length ? Q.map(([i, q]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = q / Q[0][1] * 100 + '%'; b.append(u); d.append(el('span', B.motivos[i]), el('span', nf.format(q)), b); return d; }) : [el('p', 'Nenhuma perda registrada nesse período.', 'm')]));
 };
-$('closer').append(new Option(TUDO ? 'Todos os closers' : 'Todos os liberados', -1), ...B.closers.map((c, i) => new Option(c, i)));
-$('funil').append(new Option('Todos os funis', -1), ...B.funis.map((c, i) => new Option(c, i)));
-$('closer').onchange = (e) => { E.c = +e.target.value; pinta(); }; $('funil').onchange = (e) => { E.f = +e.target.value; if (E.e >= 0 && E.f !== EVS[E.e].funil) E.e = -1; pinta(); };
-$('le').hidden = !EVS.length; $('evento').append(new Option('Todos os eventos', -1), ...EVS.map((x, i) => new Option(x.menu || x.nome, i)));
-$('evento').onchange = (e) => { const a = EVS[E.e]; E.e = +e.target.value; const x = EVS[E.e]; $('erro').hidden = true; if (x) { E.f = x.funil; E.de = Math.max(0, n(x.de)); E.ate = Math.min(HOJE, n(x.ate)); } else if (a) { E.f = -1; E.de = HOJE - 29; E.ate = HOJE; } pinta(); };
-if (SO) { E.c = 0; $('lc').hidden = true; }
+FILTROS.push(marcar('closer', TUDO ? 'Todos os closers' : 'Todos os liberados', B.closers, 'closers', () => E.c, (m) => { E.c = m; pinta(); }));
+FILTROS.push(marcar('funil', 'Todos os funis', B.funis, 'funis', () => E.f, (m) => { E.f = m; if (m) EVS.forEach((x, i) => { if (!(m & 1 << x.funil)) E.e &= ~(1 << i); }); pinta(); }));
+$('le').hidden = !EVS.length;
+FILTROS.push(marcar('evento', 'Todos os eventos', EVS.map((x) => x.menu || x.nome), 'eventos', () => E.e, (m) => {
+  const novos = bits(m & ~E.e, EVS.length), L = bits(m, EVS.length).map((i) => EVS[i]), antes = E.e; E.e = m; $('erro').hidden = true;
+  if (L.length) { if (!antes) E.f = 0; if (!antes || E.f) novos.forEach((i) => { E.f |= 1 << EVS[i].funil; }); E.de = Math.max(0, Math.min(...L.map((x) => n(x.de)))); E.ate = Math.min(HOJE, Math.max(...L.map((x) => n(x.ate)))); }
+  else if (antes) { E.f = 0; E.de = HOJE - 29; E.ate = HOJE; } pinta();
+}));
+if (SO) { E.c = 1; $('lc').hidden = true; }
 $('atalhos').append(...ATA.map(([t, f]) => { const b = el('button', t); b.type = 'button'; b.onclick = () => { [E.de, E.ate] = f(); $('erro').hidden = true; pinta(); }; return b; }));
 const datas = () => {
   const x = $('de').value, y = $('ate').value, er = $('erro'); if (!x || !y || x < '2000' || y < '2000') return;
@@ -566,12 +587,12 @@ const datas = () => {
 };
 const NC = [['Mês passado e este mês', () => { const f = n(B.hoje.slice(0, 8) + '01'); return [[Math.max(0, n(iso(f - 1).slice(0, 8) + '01')), f - 1], [f, HOJE]]; }], ['30 dias e os 30 anteriores', () => [[Math.max(0, HOJE - 59), HOJE - 30], [HOJE - 29, HOJE]]], ['15 dias e os 15 anteriores', () => [[HOJE - 29, HOJE - 15], [HOJE - 14, HOJE]]], ['7 dias e os 7 anteriores', () => [[HOJE - 13, HOJE - 7], [HOJE - 6, HOJE]]]];
 const compara = () => {
-  const A = calc(E.c, ...E.a), Z = calc(E.c, ...E.b), da = E.a[1] - E.a[0] + 1, db = E.b[1] - E.b[0] + 1;
+  const A = calc(SEL(), ...E.a), Z = calc(SEL(), ...E.b), da = E.a[1] - E.a[0] + 1, db = E.b[1] - E.b[0] + 1;
   ['a', 'b'].forEach((k) => { $(k + '1').value = iso(E[k][0]); $(k + '2').value = iso(E[k][1]); });
   [...$('atc').children].forEach((b, i) => b.setAttribute('aria-pressed', JSON.stringify(NC[i][1]()) === JSON.stringify([E.a, E.b])));
-  $('ct').textContent = br(E.a[0]) + ' a ' + br(E.a[1]) + ' e ' + br(E.b[0]) + ' a ' + br(E.b[1]) + (E.c < 0 ? '' : ', ' + B.closers[E.c]);
+  $('ct').textContent = br(E.a[0]) + ' a ' + br(E.a[1]) + ' e ' + br(E.b[0]) + ' a ' + br(E.b[1]) + (E.c ? ', ' + junta(linhasC().map((i) => B.closers[i])) : '');
   const q = (v) => v == null ? '—' : nf.format(v), L = [['Reuniões realizadas', 're', q, 1, 'n'], ['Conversão de reunião', 'conv', pc, 1, 'p'], ['Vendas', 'vendas', q, 1, 'n'], ['Valor vendido', 'valor', rsc, 1, 'n'], ['Ticket médio', 'ticket', rsc, 1, 'n'], ['Foram para Quente', (x) => div(x.fq, x.re), pc, 1, 'p'], ['Foram para Morna', (x) => div(x.fm, x.re), pc, 0, 'p'], ['Reuniões sem sucesso', 'perd', pc, -1, 'p'],
-    ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['De Quente até venda ou perda', (x) => media(x.tq), dd, 0, 'n'], ['De Morna até venda ou perda', (x) => media(x.tm), dd, 0, 'n'], ['Da reunião até venda ou perda', (x) => media(x.td), dd, 0, 'n'], ['Da reunião até a venda', (x) => media(x.tg), dd, -1, 'n'], ...(E.c < 0 ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
+    ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['De Quente até venda ou perda', (x) => media(x.tq), dd, 0, 'n'], ['De Morna até venda ou perda', (x) => media(x.tm), dd, 0, 'n'], ['Da reunião até venda ou perda', (x) => media(x.td), dd, 0, 'n'], ['Da reunião até a venda', (x) => media(x.tg), dd, -1, 'n'], ...(!E.c ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
   $('vs').replaceChildren(...L.map(([t, k, f, bom, tipo]) => {
     const v = typeof k === 'function' ? k : (x) => x[k], x = v(A), y = v(Z), d = el('div'), m = el('span', t), s = el('small'); let w = '';
     if (x == null || y == null) s.textContent = 'Sem dados para comparar';
@@ -579,7 +600,7 @@ const compara = () => {
     s.className = w; m.append(s); d.append(el('b', f(x)), m, el('b', f(y))); return d;
   }));
   $('cn').textContent = (da === db ? 'Os dois períodos têm ' + plural(da, 'dia', 'dias') + '.' : 'Atenção: o período 1 tem ' + plural(da, 'dia', 'dias') + ' e o período 2 tem ' + plural(db, 'dia', 'dias') + '. Para comparar com justiça, olhe os percentuais, o ticket e os tempos.') + ' Reuniões recentes ainda podem virar venda, então a conversão do período mais novo tende a crescer.' + (Math.min(E.a[0], E.b[0]) < n('2026-11-19') ? ' As colunas Quente e Morna começaram a ser usadas em novembro (no Clube H&R, por volta do dia 19), então os percentuais de antes disso ficam mais baixos.' : '');
-  tabela('cc', ['Closer', 'Reuniões', 'Conversão', 'Vendas', 'Valor'], [...(E.c < 0 ? B.closers.map((_, i) => i) : [E.c]), ...(SO ? [] : [-1])].map((i) => { const x = calc(i, ...E.a), y = calc(i, ...E.b), j = (f, k) => f(x[k]) + ' → ' + f(y[k]); return [[i < 0 ? (TUDO ? 'Time' : 'Total') : B.closers[i], j(q, 're'), j(pc, 'conv'), j(q, 'vendas'), j(rsc, 'valor')], i < 0 ? 't' : null]; }));
+  tabela('cc', ['Closer', 'Reuniões', 'Conversão', 'Vendas', 'Valor'], [...linhasC(), ...(VAR() ? [-2] : []), ...(SO ? [] : [-1])].map((i) => { const x = calc(i, ...E.a), y = calc(i, ...E.b), j = (f, k) => f(x[k]) + ' → ' + f(y[k]); return [[i === -2 ? 'Marcados' : i < 0 ? (TUDO ? 'Time' : 'Total') : B.closers[i], j(q, 're'), j(pc, 'conv'), j(q, 'vendas'), j(rsc, 'valor')], i < 0 ? 't' : null]; }));
 };
 const datasC = () => {
   const v = ['a1', 'a2', 'b1', 'b2'].map((i) => $(i).value), er = $('erc'); if (v.some((x) => !x || x < '2000')) return;
@@ -598,8 +619,8 @@ $('menu').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.
 addEventListener('hashchange', abre);
 const limpar = el('button', 'Mostrar todos os produtos'); limpar.type = 'button'; limpar.onclick = () => { E.p = 0; $('pd').open = false; pinta(); };
 $('lista').append(limpar, ...B.prod.map((x, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.onchange = () => { E.p ^= 1 << i; pinta(); }; l.append(c, el('span', x)); return l; }));
-addEventListener('pointerdown', (e) => { if (!$('pd').contains(e.target)) $('pd').open = false; });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('pd').open) { $('pd').open = false; $('ps').focus(); } });
+addEventListener('pointerdown', (e) => { document.querySelectorAll('.prod details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+addEventListener('keydown', (e) => { const d = e.key === 'Escape' && document.querySelector('.prod details[open]'); if (d) { d.open = false; d.querySelector('summary').focus(); } });
 ['de', 'ate'].forEach((i) => { $(i).min = B.min; $(i).max = B.hoje; $(i).onchange = datas; });
 $('leg').append(...ROT.map((r, i) => { const s = el('span'), b = el('i'); b.style.background = COR[i]; s.append(b, r); return s; }));
 $('lido').textContent = 'Números do Clint em ' + B.lido.slice(8, 10) + '/' + B.lido.slice(5, 7) + '/' + B.lido.slice(0, 4) + ' às ' + B.lido.slice(11);
