@@ -92,7 +92,7 @@ dialog[open]{display:flex;flex-direction:column}.dt0{padding:18px 18px 14px;bord
 .or::after{content:"";width:8px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor);opacity:.45;clip-path:polygon(50% 0,100% 40%,0 40%,0 60%,100% 60%,50% 100%,0 60%,0 40%)}
 [aria-sort] .or::after{opacity:1}[aria-sort=ascending] .or::after{clip-path:polygon(50% 15%,100% 75%,0 75%)}[aria-sort=descending] .or::after{clip-path:polygon(0 25%,100% 25%,50% 85%)}
 @media (min-width:641px){#placar th,#placar td{padding-left:5px;padding-right:7px}#placar tr>:first-child{padding-left:18px}#placar tr>:last-child{padding-right:18px}#placar .or{gap:4px}}
-.dicao{margin:-4px 0 10px;font-size:14px}.so{display:none}
+#vel .mta td{color:var(--au2);background:#1c1810}#vel td small{display:block;font-size:12px;line-height:1.3}#vel .mok{color:#a5d6a7}#vel .mno{color:#f3a995}.dicao{margin:-4px 0 10px;font-size:14px}.so{display:none}
 [hidden]{display:none!important}
 .menu{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
 .menu a{display:grid;align-content:space-between;gap:14px;min-height:112px;padding:14px 13px;border-radius:14px;background:var(--p1);border:1px solid var(--ln);color:var(--tx);text-decoration:none;font-size:14px;line-height:1.2}
@@ -231,7 +231,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <section style="margin-top:32px"><h2>PIB por closer</h2><p class="m dicao">Toque no título de uma coluna para ordenar. Toque nas vendas para ver os clientes.</p><div class="cx rol" style="padding:4px 0"><table id="pbt"></table></div><p class="m nota">Conta como PIB a venda que tem só esse produto no Clint, em qualquer funil, ou a venda sem produto preenchido abaixo de R$ 500. Leads, Quente, Morna e perdidos são os do funil PIB.</p></section>
 </div>
 <div class="vista" id="v-velocidade" hidden>
-<section><h2>Tempo do lead até virar venda ou perdido</h2><p class="m dicao">Toque no título de uma coluna para ordenar.</p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
+<section><h2>Tempo do lead até virar venda ou perdido</h2><p class="m dicao">Meta de tempo: Quente, até 4 dias. Morna, até 7 dias. Toque no título de uma coluna para ordenar.</p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
 <p class="m nota"><b>Quente:</b> de quando o lead entrou na coluna Quente até virar venda ou perdido.<br><b>Morna:</b> de quando entrou na coluna Morna até virar venda ou perdido.<br><b>Geral:</b> da reunião realizada até virar venda ou perdido, tenha passado ou não por essas colunas.<br><b>Venda:</b> da reunião realizada até a venda, só de quem comprou.</p><p class="m nota">Média de tempo, com a quantidade de leads entre parênteses. Quem ainda está em Quente ou Morna também conta, com o tempo até a última leitura do Clint. <span id="va"></span></p></section>
 </div>
 <div class="vista" id="v-evolucao" hidden>
@@ -348,12 +348,12 @@ const valor = (t) => {
   const m = t.replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); if (!m) return null;
   return +m[0] * (/ mil$/.test(t) ? 1e3 : / mi$/.test(t) ? 1e6 : / h$/.test(t) ? 1 / 24 : / min$/.test(t) ? 1 / 1440 : 1);
 };
-const tabela = (id, cab, lin, ac) => {
+const tabela = (id, cab, lin, ac, pos) => {
   const t = $(id), h = el('thead'), b = el('tbody'), tr = el('tr'), o = ORD[id];
   if (o) { const cmp = (x, y) => { if (!o.c) return o.d * x[0][0].localeCompare(y[0][0], 'pt-BR'); const p = valor(x[0][o.c]), q = valor(y[0][o.c]); return p == null || q == null ? (p == null) - (q == null) : o.d * (p - q); }; lin = [...lin.filter((l) => l[1] !== 't').sort(cmp), ...lin.filter((l) => l[1] === 't')]; }
   tr.append(...cab.map((c, i) => { const e = el('th'), k = el('button', c, 'or'); e.scope = 'col'; k.type = 'button'; const at = o && o.c === i; if (at) e.setAttribute('aria-sort', o.d > 0 ? 'ascending' : 'descending');
-    k.onclick = () => { ORD[id] = {c: i, d: at ? -o.d : i ? -1 : 1}; tabela(id, cab, lin, ac); t.querySelectorAll('.or')[i].focus({preventScroll: true}); }; e.append(k); return e; }));
-  h.append(tr); lin.forEach(([x, cl]) => { const r = el('tr', null, cl); r.append(...x.map((v, i) => { const f = ac && ac(x, i); if (!f) return el('td', v); const d = el('td'), k = el('button', v, 'lk'); k.type = 'button'; k.onclick = f; d.append(k); return d; })); b.append(r); }); t.replaceChildren(h, b);
+    k.onclick = () => { ORD[id] = {c: i, d: at ? -o.d : i ? -1 : 1}; tabela(id, cab, lin, ac, pos); t.querySelectorAll('.or')[i].focus({preventScroll: true}); }; e.append(k); return e; }));
+  h.append(tr); lin.forEach(([x, cl]) => { const r = el('tr', null, cl); r.append(...x.map((v, i) => { const f = ac && ac(x, i); if (!f) return el('td', v); const d = el('td'), k = el('button', v, 'lk'); k.type = 'button'; k.onclick = f; d.append(k); return d; })); b.append(r); }); t.replaceChildren(h, b); if (pos) pos(b, lin);
 };
 const ATA = [['7 dias', () => [HOJE - 6, HOJE]], ['15 dias', () => [HOJE - 14, HOJE]], ['30 dias', () => [HOJE - 29, HOJE]], ['60 dias', () => [Math.max(0, HOJE - 59), HOJE]], ['Este mês', () => [n(B.hoje.slice(0, 8) + '01'), HOJE]], ['Mês passado', () => { const f = n(B.hoje.slice(0, 8) + '01') - 1; return [Math.max(0, n(iso(f).slice(0, 8) + '01')), f]; }]];
 // pagamentos: o administrador grava direto; o closer só envia um pedido, que vale depois de aprovado (quem garante isso são as regras do banco)
@@ -598,8 +598,11 @@ const pinta = () => {
   const somaS = VAR() ? [['Marcados', g, 't']] : [], time = SO ? [] : [...somaS, [TUDO ? 'Time' : 'Total', calc(-1, E.de, E.ate), 't']], T = [...L, ...time];
   tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[0] === 'Marcados' ? quem : q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
   const ab = [7, 12, 6].map((i) => g.R.filter((r) => r[i] != null && (r[10] === 1 || r[10] === 2)).length); $('va').textContent = 'Ainda em aberto: ' + ab[0] + ' dos ' + g.tq.length + ' da visão Quente, ' + ab[1] + ' dos ' + g.tm.length + ' da Morna e ' + ab[2] + ' dos ' + g.td.length + ' do Geral.';
-  tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral', 'Venda'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td, r.tg].map((z) => dd(media(z), z.length).replace(' (', '\n('))], c]));
   const META = [7, 4]; // dias, no máximo: Morna e Quente (objetivo do Marcel, 28/12)
+  const TV = new Map(T.map(([x, r]) => [x, [media(r.tq), media(r.tm)]]));
+  tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral', 'Venda'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td, r.tg].map((z) => dd(media(z), z.length).replace(' (', '\n('))], c]), null, (b, lin) => {
+    lin.forEach(([x], i) => TV.get(x[0]).forEach((v, k) => { if (v == null) return; const d = b.rows[i].cells[k + 1], a = v > META[1 - k]; d.classList.add(a ? 'mno' : 'mok'); d.append(el('small', a ? 'Acima' : 'Na meta')); }));
+    const m = el('tr', null, 'mta'); m.append(...['Meta', 'Até ' + META[1] + ' dias', 'Até ' + META[0] + ' dias', '—', '—'].map((v) => el('td', v))); b.prepend(m); });
   const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), mt = META[k], md = z.length ? media(z.map((a) => a[5])) : 0, v = z.filter((a) => a[5] > mt).length, fora = md > mt; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Média: ' + dd(md) : 'Nenhum lead')); p.append(el('span', 'Meta: até ' + mt + ' dias')); if (z.length) { const o = el('em', fora ? 'Acima da meta' : 'Dentro da meta', fora ? 'mt no' : 'mt ok'); p.append(o, el('span', v ? plural(v, 'passou da meta', 'passaram da meta') : 'Nenhum passou')); } l.append(p); }); w.append(el('h3', x), l); return w; };
   $('qm').replaceChildren(...[...(E.c ? somaS : time), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
   tabela('oq', ['Closer', 'Marcadas', 'Realizadas', 'No-show', 'Reagendadas', 'Canceladas antes', 'Sem resultado'], T.map(([x, r, c]) => { const h = [0, 1, 2].map((k) => r.G.filter((z) => z[3] === k).length); return [[x, r.re + r.faltas + r.G.length, r.re, r.faltas, ...h], c]; }));
