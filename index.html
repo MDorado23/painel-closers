@@ -92,7 +92,7 @@ dialog[open]{display:flex;flex-direction:column}.dt0{padding:18px 18px 14px;bord
 .or::after{content:"";width:8px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor);opacity:.45;clip-path:polygon(50% 0,100% 40%,0 40%,0 60%,100% 60%,50% 100%,0 60%,0 40%)}
 [aria-sort] .or::after{opacity:1}[aria-sort=ascending] .or::after{clip-path:polygon(50% 15%,100% 75%,0 75%)}[aria-sort=descending] .or::after{clip-path:polygon(0 25%,100% 25%,50% 85%)}
 @media (min-width:641px){#placar th,#placar td{padding-left:5px;padding-right:7px}#placar tr>:first-child{padding-left:18px}#placar tr>:last-child{padding-right:18px}#placar .or{gap:4px}}
-#vel .mta td{color:var(--au2);background:#1c1810}#vel td small{display:block;font-size:12px;line-height:1.3}#vel .mok{color:#a5d6a7}#vel .mno{color:#f3a995}.dicao{margin:-4px 0 10px;font-size:14px}.so{display:none}
+#v-perdas.cv2{display:block}#v-perdas.cv2[hidden]{display:none}#v-perdas.cv2>section,#cvv section+section{margin-top:32px}#motivo .lista label{line-height:1.3;padding-block:4px}.cvl{padding:4px 16px}.cvl details+details{border-top:1px solid var(--ln)}.cvl summary{list-style:none;color:var(--tx);display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px 6px;padding:14px 0;font-size:15px;line-height:1.35}.cvl summary::-webkit-details-marker{display:none}.cvl summary span:first-child{color:var(--au2)}.cvl summary b{font-weight:500;font-size:20px;color:var(--au2)}.cvl summary i{grid-column:2/-1;height:6px;border-radius:3px;background:var(--p2);overflow:hidden}.cvl summary u{display:block;height:100%;background:var(--au);border-radius:3px}.cvl summary:focus-visible{outline:2px solid var(--au);outline-offset:2px;border-radius:6px}.cvl ul{list-style:none;margin:0 0 14px 34px;padding:0;display:grid;gap:10px;font-size:14px}.cvl li{display:grid;gap:2px}#vel .mta td{color:var(--au2);background:#1c1810}#vel td small{display:block;font-size:12px;line-height:1.3}#vel .mok{color:#a5d6a7}#vel .mno{color:#f3a995}.dicao{margin:-4px 0 10px;font-size:14px}.so{display:none}
 [hidden]{display:none!important}
 .menu{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
 .menu a{display:grid;align-content:space-between;gap:14px;min-height:112px;padding:14px 13px;border-radius:14px;background:var(--p1);border:1px solid var(--ln);color:var(--tx);text-decoration:none;font-size:14px;line-height:1.2}
@@ -239,7 +239,12 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <section><h2 id="hv"></h2><div class="cx"><div class="cols" id="colv"></div></div><p class="m nota">Vendas com ou sem reunião, pela data em que entraram na coluna Venda Ganha.</p></section>
 </div>
 <div class="vista" id="v-perdas" hidden>
-<section><h2>Motivos de perda</h2><div class="cx"><div class="mo" id="mo"></div></div><p class="m nota">Todos os leads perdidos no período, com ou sem reunião. O filtro de produto não se aplica aqui.</p></section>
+<div id="cvv" hidden><section><h2>Motivos nas conversas</h2><p class="m dicao" id="cvr"></p><div class="campos" style="margin-bottom:18px"><div class="prod"><span id="motivo-r">Motivo</span><details id="motivo"><summary aria-describedby="motivo-r"></summary><div class="lista" role="group" aria-label="Motivo"></div></details></div></div></section>
+<section id="cvs1"><h2>Por que não fecham</h2><div class="cx cvl" id="cvp"></div></section>
+<section id="cvs2"><h2>Por que fecham</h2><div class="cx cvl" id="cvg"></div></section>
+<section id="cvs3"><h2>Por closer</h2><p class="m dicao">Toque no título de uma coluna para ordenar.</p><div class="cx rol" style="padding:4px 0"><table id="cvt"></table></div></section>
+<p class="m nota">Vem só do que foi dito nas conversas transcritas, sem usar o motivo marcado no Clint. Um cliente pode ter mais de um motivo. "Preço de verdade" é quem quis comprar e pediu condição; quem falou de preço sem negociar fica em "Interesse baixo / preço". O total é acumulado: valem os filtros de Closer e de Motivo, e os outros não mudam estes números.</p></div>
+<section><h2 id="moh">Motivos de perda</h2><div class="cx"><div class="mo" id="mo"></div></div><p class="m nota">Todos os leads perdidos no período, com ou sem reunião. O filtro de produto não se aplica aqui.</p></section>
 </div>
 <div class="vista" id="v-carteira" hidden>
 <section><h2>Quentes e mornos por closer, agora</h2><p class="m dicao">Meta de tempo na coluna para não perder a venda: Quente, até 4 dias. Morna, até 7 dias.</p><div class="qm" id="qm"></div><p class="m nota">Mostra quem está em cada coluna na data da leitura, sem considerar o período. O tempo conta desde a última entrada do cartão na coluna.</p></section>
@@ -550,6 +555,19 @@ const ranking = () => {
   $('rkl').replaceChildren(...w.l.map(([nome, p]) => { const eu = B.closers.includes(nome), l = el('li', null, eu ? 'eu' : null); l.append(el('i', p + 'º'), el('b', nome + (eu && meus.length === 1 ? ' (você)' : '')));
     if (eu) { const x = num(nome), d = el('dl'); [['Valor vendido', rs(x.valor)], ['Vendas', nf.format(x.vendas)], ['Reuniões', nf.format(x.re)], ['Conversão', pc(x.conv)]].forEach(([t, v]) => { const y = el('div'); y.append(el('dt', t), el('dd', v)); d.append(y); }); l.append(d); } return l; }));
 };
+// motivos tirados das transcrições: cada um recebe do banco só as conversas dos closers liberados para ele
+const CK = B.conv ? [...Object.entries(B.conv.perde).map(([k, t]) => [k, t, 3]), ...Object.entries(B.conv.vende).map(([k, t]) => [k, t, 4])] : []; let MV = 0;
+const conversas = () => {
+  if (!CK.length) return; $('cvv').hidden = false; $('v-perdas').classList.add('cv2'); $('moh').textContent = 'Motivo marcado no Clint';
+  const esc = CK.filter((_, i) => MV & 1 << i), tem = (x, [k, , n]) => x[n].includes(k), Q0 = B.k.filter((x) => !E.c || x[0] >= 0 && E.c & 1 << x[0]), L = Q0.filter((x) => !MV || esc.some((z) => tem(x, z)));
+  const nL = L.filter((x) => x[3].length).length, nG = L.filter((x) => x[4].length).length;
+  $('cvr').textContent = !L.length ? 'Nenhuma conversa transcrita com esse filtro.' : MV ? plural(L.length, 'cliente', 'clientes') + (esc.length > 1 ? ' com algum dos motivos marcados.' : ' com esse motivo.') : plural(L.length, 'cliente ouvido', 'clientes ouvidos') + ': ' + nL + ' com motivo para não fechar e ' + plural(nG, 'venda', 'vendas') + '. Toque em um motivo para ver os clientes.';
+  const ordem = (n) => CK.filter((z, i) => z[2] === n && (!MV || MV & 1 << i)).map((z) => [z[1], L.filter((x) => tem(x, z))]).filter((z) => z[1].length).sort((a, b) => b[1].length - a[1].length).slice(0, 10);
+  const lista = (id, sec, n) => { const Z = ordem(n), m = Z.length ? Z[0][1].length : 1; $(sec).hidden = !Z.length;
+    $(id).replaceChildren(...Z.map(([t, l], i) => { const d = el('details'), s = el('summary'), b = el('i'), u = el('u'), o = el('ul'); d.open = esc.length === 1; u.style.width = l.length / m * 100 + '%'; b.append(u); s.append(el('span', i + 1 + 'º'), el('span', t), el('b', nf.format(l.length)), b); l.slice().sort((x, y) => x[2] < y[2] ? 1 : -1).forEach((x) => { const li = el('li'); li.append(el('span', x[1]), el('span', (SO ? '' : B.closers[x[0]] + ', ') + x[2].slice(8) + '/' + x[2].slice(5, 7), 'm')); o.append(li); }); d.append(s, o); return d; })); };
+  lista('cvp', 'cvs1', 3); lista('cvg', 'cvs2', 4);
+  $('cvs3').hidden = SO; if (!SO) tabela('cvt', ['Closer', MV ? 'Com o motivo' : 'Ouvidos', 'Não fecharam', 'Vendas'], linhasC().map((i) => { const y = L.filter((x) => x[0] === i); return [[B.closers[i], y.length, y.filter((x) => x[3].length).length, y.filter((x) => x[4].length).length]]; }));
+};
 // aba do PIB, só para o administrador
 const pib = () => {
   if (!ADM) return; const G = {...E}, C = E.c; Object.assign(E, {e: 0, f: 0, p: 0}); soPib = true; let T, K;
@@ -616,7 +634,7 @@ const pinta = () => {
   $('vp').replaceChildren(...(Z.length ? Z.map(([x, q, v]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = v / mz * 100 + '%'; b.append(u); d.append(el('span', x), el('span', rs(v) + ' em ' + plural(q, 'venda', 'vendas')), b); return d; }) : [el('p', 'Nenhuma venda com esses filtros.', 'm')]));
   const sel = B.prod.filter((_, i) => E.p & 1 << i); $('nt').hidden = !TUDO; $('ps').textContent = !sel.length ? 'Todos os produtos' : sel.length === 1 ? sel[0] : sel.length + ' produtos'; $('np').hidden = !E.p;
   $('lista').querySelectorAll('input').forEach((c) => { c.checked = !!(E.p & 1 << c.value); });
-  compara(); ranking(); pib();
+  compara(); ranking(); pib(); conversas();
   const P = {}; B.p.forEach((p) => { if ((!E.c || p[0] >= 0 && E.c & 1 << p[0]) && p[1] !== PF && (!E.f || E.f & 1 << p[1]) && p[2] >= E.de && p[2] <= E.ate) P[p[3]] = (P[p[3]] || 0) + p[4]; });
   const Q = Object.entries(P).sort((x, y) => y[1] - x[1]).slice(0, 8);
   $('mo').replaceChildren(...(Q.length ? Q.map(([i, q]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = q / Q[0][1] * 100 + '%'; b.append(u); d.append(el('span', B.motivos[i]), el('span', nf.format(q)), b); return d; }) : [el('p', 'Nenhuma perda registrada nesse período.', 'm')]));
@@ -624,6 +642,7 @@ const pinta = () => {
 FILTROS.push(marcar('closer', TUDO ? 'Todos os closers' : 'Todos os liberados', B.closers, 'closers', () => E.c, (m) => { E.c = m; pinta(); }));
 FILTROS.push(marcar('funil', 'Todos os funis', B.funis, 'funis', () => E.f, (m) => { E.f = m; if (m) EVS.forEach((x, i) => { if (!(m & 1 << x.funil)) E.e &= ~(1 << i); }); pinta(); }, PF));
 $('le').hidden = !EVS.length;
+if (CK.length) FILTROS.push(marcar('motivo', 'Todos os motivos', CK.map((x) => x[1]), 'motivos', () => MV, (m) => { MV = m; pinta(); }));
 FILTROS.push(marcar('evento', 'Todos os eventos', EVS.map((x) => x.menu || x.nome), 'eventos', () => E.e, (m) => {
   const novos = bits(m & ~E.e, EVS.length), L = bits(m, EVS.length).map((i) => EVS[i]), antes = E.e; E.e = m; $('erro').hidden = true;
   if (L.length) { if (!antes) E.f = 0; if (!antes || E.f) novos.forEach((i) => { E.f |= 1 << EVS[i].funil; }); E.de = Math.max(0, Math.min(...L.map((x) => n(x.de)))); E.ate = Math.min(HOJE, Math.max(...L.map((x) => n(x.ate)))); }
@@ -752,8 +771,8 @@ const segue = async () => {
 };
 const monta = async (base, ids, tudo, comNomes, pag) => {
   const D = await Promise.all(ids.map(async (id) => [id, JSON.parse(((pag && pag.docs || {})[id] || await ler('dados/' + id)).j), comNomes ? JSON.parse((await ler('nomes/' + id)).j) : null]));
-  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = []; B.vi = []; B.regra = (n) => ler('base/regra' + n);
-  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; if (pag && c >= 0) pag.cid[c] = id; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => { N.push(n ? n[i] : null); if (pag) B.vi.push(pag.ids[id][i]); }); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); });
+  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = []; B.vi = []; B.k = []; B.regra = (n) => ler('base/regra' + n);
+  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; if (pag && c >= 0) pag.cid[c] = id; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => { N.push(n ? n[i] : null); if (pag) B.vi.push(pag.ids[id][i]); }); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); (o.k || []).forEach((x, i) => B.k.push([c, n && n[o.v.length + o.r.length + i] || 'Nome não liberado', ...x])); });
   painel(B, N, tudo, pag); $('ent').hidden = true; $('pg').hidden = false;
 };
 const b64 = (x) => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
