@@ -148,6 +148,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 #v-pib{display:block}#v-pib[hidden]{display:none}#v-pib .kp{margin-top:14px}
 @media (min-width:1101px){.menu.dez{grid-template-columns:repeat(7,minmax(0,1fr))}.menu.dez a{padding-left:14px;padding-right:12px}}
 @media (max-width:640px){.menu.dez a:last-child{grid-column:1/-1;min-height:0;display:flex;align-items:center;justify-content:start}}
+.qc .mt{justify-self:start;font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:99px;margin:6px 0 4px;white-space:nowrap}.qc .mt.no{background:#3a1c17;color:#f3a995}.qc .mt.ok{background:#1b2e1f;color:#a5d6a7}
 </style>
 </head>
 <body>
@@ -241,7 +242,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <section><h2>Motivos de perda</h2><div class="cx"><div class="mo" id="mo"></div></div><p class="m nota">Todos os leads perdidos no período, com ou sem reunião. O filtro de produto não se aplica aqui.</p></section>
 </div>
 <div class="vista" id="v-carteira" hidden>
-<section><h2>Quentes e mornos por closer, agora</h2><div class="qm" id="qm"></div><p class="m nota">Mostra quem está em cada coluna na data da leitura, sem considerar o período. O tempo conta desde a última entrada do cartão na coluna.</p></section>
+<section><h2>Quentes e mornos por closer, agora</h2><p class="m dicao">Meta de tempo na coluna para não perder a venda: Quente, até 4 dias. Morna, até 7 dias.</p><div class="qm" id="qm"></div><p class="m nota">Mostra quem está em cada coluna na data da leitura, sem considerar o período. O tempo conta desde a última entrada do cartão na coluna.</p></section>
 </div>
 <details><summary>Como os números são calculados</summary>
 <p>Reunião realizada é a que tem o campo Data Reunião preenchido, já passou da data e não foi marcada como no-show (coluna Não Compareceu) nem reagendada. Cada negócio conta uma vez, na data da reunião.</p>
@@ -598,7 +599,8 @@ const pinta = () => {
   tabela('placar', ['Closer', 'Leads', 'Reuniões', 'No-show', 'Compareceu', 'Foi p/ Quente', 'Foi p/ Morna', 'Perdido', 'Conversão', 'Vendas', 'Valor', EA && !E.p ? 'Leads em venda' : 'Ticket médio'], T.map(([x, r, c]) => [[x, E.p ? '—' : nf.format(r.leads), r.re, E.p ? '—' : r.faltas, E.p ? '—' : pc(r.comp), pc(div(r.fq, r.re)), pc(div(r.fm, r.re)), pc(r.perd), pc(r.conv), r.vendas, rs(r.valor), EA && !E.p ? pl(r) : rs(r.ticket)], c]), (x, i) => { if (i !== 9 && i !== 10) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => abreVendas(q[1].V, q[0] === 'Marcados' ? quem : q[2] ? (TUDO ? 'do time' : 'dos closers liberados') : 'de ' + q[0]) : null; });
   const ab = [7, 12, 6].map((i) => g.R.filter((r) => r[i] != null && (r[10] === 1 || r[10] === 2)).length); $('va').textContent = 'Ainda em aberto: ' + ab[0] + ' dos ' + g.tq.length + ' da visão Quente, ' + ab[1] + ' dos ' + g.tm.length + ' da Morna e ' + ab[2] + ' dos ' + g.td.length + ' do Geral.';
   tabela('vel', ['Closer', 'Quente', 'Morna', 'Geral', 'Venda'], T.map(([x, r, c]) => [[x, ...[r.tq, r.tm, r.td, r.tg].map((z) => dd(media(z), z.length).replace(' (', '\n('))], c]));
-  const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), v = z.filter((a) => a[3]).length; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Em média há ' + dd(media(z.map((a) => a[5]))) : 'Nenhum lead')); if (v) p.append(el('span', nf.format(v) + ' há mais de 7 dias')); l.append(p); }); w.append(el('h3', x), l); return w; };
+  const META = [7, 4]; // dias, no máximo: Morna e Quente (objetivo do Marcel, 28/12)
+  const quadro = ([x, r, c]) => { const w = el('div', null, 'qc' + (c ? ' t' : '')), l = el('div'); [['Quente', 1, COR[1]], ['Morna', 0, COR[2]]].forEach(([t, k, cor]) => { const z = r.A.filter((a) => a[2] === k), p = el('p'), h = el('span'), i = el('i'), mt = META[k], md = z.length ? media(z.map((a) => a[5])) : 0, v = z.filter((a) => a[5] > mt).length, fora = md > mt; i.style.background = cor; h.append(i, t); p.append(h, el('b', nf.format(z.length)), el('span', z.length ? 'Média: ' + dd(md) : 'Nenhum lead')); p.append(el('span', 'Meta: até ' + mt + ' dias')); if (z.length) { const o = el('em', fora ? 'Acima da meta' : 'Dentro da meta', fora ? 'mt no' : 'mt ok'); p.append(o, el('span', v ? plural(v, 'passou da meta', 'passaram da meta') : 'Nenhum passou')); } l.append(p); }); w.append(el('h3', x), l); return w; };
   $('qm').replaceChildren(...[...(E.c ? somaS : time), ...L.slice().sort((x, y) => y[1].A.length - x[1].A.length)].map(quadro));
   tabela('oq', ['Closer', 'Marcadas', 'Realizadas', 'No-show', 'Reagendadas', 'Canceladas antes', 'Sem resultado'], T.map(([x, r, c]) => { const h = [0, 1, 2].map((k) => r.G.filter((z) => z[3] === k).length); return [[x, r.re + r.faltas + r.G.length, r.re, r.faltas, ...h], c]; }));
   const porDia = dias <= 16, ini = porDia ? E.de : E.de - ((new Date(D0 + E.de * 864e5).getUTCDay() + 6) % 7), passo = porDia ? 1 : 7, G = [];
