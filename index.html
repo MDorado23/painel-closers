@@ -138,6 +138,8 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 @media (max-width:640px){.dt0>.tot3{grid-template-columns:repeat(2,minmax(0,1fr))}.tot3 .tge{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}.tot3 .tge b{grid-row:1/3;grid-column:2}.tot3 b{font-size:18px}}
 .mfl .lista label{display:flex;align-items:center;gap:11px;padding:0 9px;min-height:42px;font-size:15px;color:var(--tx);border-radius:8px;cursor:pointer}.lista label:has(input:checked){color:var(--au2)}@media (max-width:640px){.mfg #lme{grid-column:1/-1}}
 .par2 .dv{border-left:1px solid var(--ln);padding-left:12px}.par2 .dv,.par2 .dv~*{min-width:0}
+.rkc{background:linear-gradient(120deg,#f0d694,#a77f2c);color:#1a1304;border-radius:18px;padding:20px 22px;display:grid;gap:4px;margin-bottom:14px}.rkc b{font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.03em}.rkc span{font-size:15px;color:#3a2c0c}.rkl{list-style:none;margin:0;padding:0;border:1px solid var(--ln);border-radius:16px;background:var(--p1);overflow:hidden}.rkl li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 10px;align-items:center;padding:14px 18px;border-top:1px solid #26231b}.rkl li:first-child{border-top:0}.rkl i{font-style:normal;font-size:18px;color:var(--mu)}.rkl b{font-weight:400;font-size:17px;overflow-wrap:anywhere}.rkl .eu{background:#2a2416}.rkl .eu i,.rkl .eu b{color:var(--au2);font-weight:500}.rkl dl{grid-column:1/-1;margin:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rkl dl div{display:grid;gap:2px}.rkl dt{font-size:13px;color:var(--mu)}.rkl dd{margin:0;font-size:17px;color:var(--tx)}
+@media (max-width:640px){.rkl dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -203,6 +205,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <section><h2>Por closer, período 1 e período 2</h2><p class="m dicao">Toque no título de uma coluna para ordenar. A ordem segue o período 2.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="cc"></table></div></section>
 </div>
 <div class="vista" id="v-placar" hidden>
+<section id="rk" hidden><h2>Sua posição</h2><div class="atalhos pgs" id="rkv" role="group" aria-label="Período do ranking"></div><div class="rkc" id="rkm" aria-live="polite"></div><ol class="rkl" id="rkl"></ol><p class="m nota">A posição segue o valor vendido. Em caso de empate, vale quem tem mais vendas e depois mais reuniões realizadas. Você vê os nomes de todos, mas só os seus números. Os filtros da tela não mudam o ranking.</p></section>
 <section><h2>Placar por closer</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="placar"></table></div>
 <p class="m nota">Vendas e valor contam o negócio com status Ganho ou que está na coluna Venda Ganha, inclusive compras sem reunião, comuns no PIB. A conversão é o total de vendas do período, com ou sem reunião registrada, dividido pelas reuniões realizadas. PIB e mentoria ficam fora da conversão. <span id="nt">A linha Time inclui também o que está com Marcel, Leonardo ou sem dono.</span></p><p class="m nota" id="np" hidden>Com o filtro de produto, entram só os negócios com esse produto marcado. Como nem toda reunião tem o campo preenchido, a conversão tende a parecer maior. Leads e no-shows não têm produto.</p></section>
 </div>
@@ -519,6 +522,16 @@ const evSel = () => { const L = bits(E.e, EVS.length).map((i) => EVS[i]); return
 const evOutros = () => { const fe = FE(); return junta(B.funis.filter((_, i) => !(fe & 1 << i) && (!E.f || E.f & 1 << i))); };
 const quemC = () => { const L = bits(E.c, B.closers.length).map((i) => B.closers[i]); return !L.length ? (TUDO ? 'do time' : 'dos closers liberados') : L.length < 3 ? 'de ' + junta(L) : 'de ' + L.length + ' closers'; };
 const linhasC = () => E.c ? bits(E.c, B.closers.length) : B.closers.map((_, i) => i), VAR = () => bits(E.c, B.closers.length).length > 1;
+// ranking da visão do closer: a ordem já vem pronta, só com nomes; os números mostrados são calculados com os dados dele
+let RKV = 0;
+const ranking = () => {
+  const L = B.rank || [], on = !TUDO && L.length && B.closers.length > 0; $('rk').hidden = !on; if (!on) return;
+  const w = L[RKV], G = {...E}; $('rkv').replaceChildren(...L.map((x, i) => { const b = el('button', x.n); b.type = 'button'; b.setAttribute('aria-pressed', i === RKV); b.onclick = () => { RKV = i; ranking(); }; return b; }));
+  const num = (nome) => { Object.assign(E, {e: w.e < 0 ? 0 : 1 << w.e, f: w.e < 0 ? 0 : 1 << EVS[w.e].funil, p: 0}); try { return calc(B.closers.indexOf(nome), w.de, w.ate); } finally { Object.assign(E, G); } };
+  const meus = w.l.filter((x) => B.closers.includes(x[0])); $('rkm').replaceChildren(...meus.flatMap(([nome, p]) => [el('b', p + 'º lugar'), el('span', (meus.length > 1 ? nome + ', ' : '') + 'entre ' + w.l.length + ' closers · ' + w.n + ', ' + br(w.de) + ' a ' + br(w.ate))]));
+  $('rkl').replaceChildren(...w.l.map(([nome, p]) => { const eu = B.closers.includes(nome), l = el('li', null, eu ? 'eu' : null); l.append(el('i', p + 'º'), el('b', nome + (eu && meus.length === 1 ? ' (você)' : '')));
+    if (eu) { const x = num(nome), d = el('dl'); [['Valor vendido', rs(x.valor)], ['Vendas', nf.format(x.vendas)], ['Reuniões', nf.format(x.re)], ['Conversão', pc(x.conv)]].forEach(([t, v]) => { const y = el('div'); y.append(el('dt', t), el('dd', v)); d.append(y); }); l.append(d); } return l; }));
+};
 const pinta = () => {
   const g = calc(SEL(), E.de, E.ate), dias = E.ate - E.de + 1;
   $('de').value = iso(E.de); $('ate').value = iso(E.ate); FILTROS.forEach((f) => f());
@@ -573,7 +586,7 @@ const pinta = () => {
   $('vp').replaceChildren(...(Z.length ? Z.map(([x, q, v]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = v / mz * 100 + '%'; b.append(u); d.append(el('span', x), el('span', rs(v) + ' em ' + plural(q, 'venda', 'vendas')), b); return d; }) : [el('p', 'Nenhuma venda com esses filtros.', 'm')]));
   const sel = B.prod.filter((_, i) => E.p & 1 << i); $('nt').hidden = !TUDO; $('ps').textContent = !sel.length ? 'Todos os produtos' : sel.length === 1 ? sel[0] : sel.length + ' produtos'; $('np').hidden = !E.p;
   $('lista').querySelectorAll('input').forEach((c, i) => { c.checked = !!(E.p & 1 << i); });
-  compara();
+  compara(); ranking();
   const P = {}; B.p.forEach((p) => { if ((!E.c || p[0] >= 0 && E.c & 1 << p[0]) && (!E.f || E.f & 1 << p[1]) && p[2] >= E.de && p[2] <= E.ate) P[p[3]] = (P[p[3]] || 0) + p[4]; });
   const Q = Object.entries(P).sort((x, y) => y[1] - x[1]).slice(0, 8);
   $('mo').replaceChildren(...(Q.length ? Q.map(([i, q]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = q / Q[0][1] * 100 + '%'; b.append(u); d.append(el('span', B.motivos[i]), el('span', nf.format(q)), b); return d; }) : [el('p', 'Nenhuma perda registrada nesse período.', 'm')]));
