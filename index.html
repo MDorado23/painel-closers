@@ -533,7 +533,7 @@ const pinta = () => {
     ['Reuniões realizadas', nf.format(g.re), 'De ' + br(E.de) + ' a ' + br(E.ate)],
     ['Em Quente agora', nf.format(g.q), 'total da coluna no Clint', 1],
     ['Em Morna agora', nf.format(g.m), 'total da coluna no Clint', 2],
-    ['Reuniões sem sucesso', pc(g.perd), plural(g.s[5], 'perdida', 'perdidas')],
+    ['Reunião realizada sem sucesso na negociação', pc(g.perd), plural(g.s[5], 'perdida', 'perdidas')],
     vd ? ['Conversão de reunião', pc(g.conv), plural(g.s[0], 'venda', 'vendas') + ' em ' + plural(g.re, 'reunião', 'reuniões')] : ['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')],
     ...(EA && !E.p ? [['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')], ['Leads que viraram venda', pl(g), plural(g.vendas, 'venda', 'vendas') + ' em ' + plural(g.leads, 'lead', 'leads')]] : []),
     ['Valor vendido', rsc(g.valor), plural(g.vendas, 'venda', 'vendas') + (g.col ? ', ' + g.col + ' sem o status Ganho' : '')],
@@ -598,7 +598,7 @@ const compara = () => {
   ['a', 'b'].forEach((k) => { $(k + '1').value = iso(E[k][0]); $(k + '2').value = iso(E[k][1]); });
   [...$('atc').children].forEach((b, i) => b.setAttribute('aria-pressed', JSON.stringify(NC[i][1]()) === JSON.stringify([E.a, E.b])));
   $('ct').textContent = br(E.a[0]) + ' a ' + br(E.a[1]) + ' e ' + br(E.b[0]) + ' a ' + br(E.b[1]) + (E.c ? ', ' + junta(linhasC().map((i) => B.closers[i])) : '');
-  const q = (v) => v == null ? '—' : nf.format(v), L = [['Reuniões realizadas', 're', q, 1, 'n'], ['Conversão de reunião', 'conv', pc, 1, 'p'], ['Vendas', 'vendas', q, 1, 'n'], ['Valor vendido', 'valor', rsc, 1, 'n'], ['Ticket médio', 'ticket', rsc, 1, 'n'], ['Foram para Quente', (x) => div(x.fq, x.re), pc, 1, 'p'], ['Foram para Morna', (x) => div(x.fm, x.re), pc, 0, 'p'], ['Reuniões sem sucesso', 'perd', pc, -1, 'p'],
+  const q = (v) => v == null ? '—' : nf.format(v), L = [['Reuniões realizadas', 're', q, 1, 'n'], ['Conversão de reunião', 'conv', pc, 1, 'p'], ['Vendas', 'vendas', q, 1, 'n'], ['Valor vendido', 'valor', rsc, 1, 'n'], ['Ticket médio', 'ticket', rsc, 1, 'n'], ['Foram para Quente', (x) => div(x.fq, x.re), pc, 1, 'p'], ['Foram para Morna', (x) => div(x.fm, x.re), pc, 0, 'p'], ['Reunião realizada sem sucesso na negociação', 'perd', pc, -1, 'p'],
     ...(E.p ? [] : [['Comparecimento', 'comp', pc, 1, 'p'], ['Leads recebidos', 'leads', q, 1, 'n']]), ['De Quente até venda ou perda', (x) => media(x.tq), dd, 0, 'n'], ['De Morna até venda ou perda', (x) => media(x.tm), dd, 0, 'n'], ['Da reunião até venda ou perda', (x) => media(x.td), dd, 0, 'n'], ['Da reunião até a venda', (x) => media(x.tg), dd, -1, 'n'], ...(!E.c ? [] : [['Resposta no WhatsApp', 'resp', mi, -1, 'n']])];
   $('vs').replaceChildren(...L.map(([t, k, f, bom, tipo]) => {
     const v = typeof k === 'function' ? k : (x) => x[k], x = v(A), y = v(Z), d = el('div'), m = el('span', t), s = el('small'); let w = '';
