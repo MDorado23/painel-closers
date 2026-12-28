@@ -140,6 +140,9 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 .par2 .dv{border-left:1px solid var(--ln);padding-left:12px}.par2 .dv,.par2 .dv~*{min-width:0}
 .rkc{background:linear-gradient(120deg,#f0d694,#a77f2c);color:#1a1304;border-radius:18px;padding:20px 22px;display:grid;gap:4px;margin-bottom:14px}.rkc b{font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.03em}.rkc span{font-size:15px;color:#3a2c0c}.rkl{list-style:none;margin:0;padding:0;border:1px solid var(--ln);border-radius:16px;background:var(--p1);overflow:hidden}.rkl li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 10px;align-items:center;padding:14px 18px;border-top:1px solid #26231b}.rkl li:first-child{border-top:0}.rkl i{font-style:normal;font-size:18px;color:var(--mu)}.rkl b{font-weight:400;font-size:17px;overflow-wrap:anywhere}.rkl .eu{background:#2a2416}.rkl .eu i,.rkl .eu b{color:var(--au2);font-weight:500}.rkl dl{grid-column:1/-1;margin:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rkl dl div{display:grid;gap:2px}.rkl dt{font-size:13px;color:var(--mu)}.rkl dd{margin:0;font-size:17px;color:var(--tx)}
 @media (max-width:640px){.rkl dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#v-pib{display:block}#v-pib[hidden]{display:none}#v-pib .kp{margin-top:14px}
+@media (min-width:1101px){.menu.dez{grid-template-columns:repeat(7,minmax(0,1fr))}.menu.dez a{padding-left:14px;padding-right:12px}}
+@media (max-width:640px){.menu.dez a:last-child{grid-column:1/-1;min-height:0;display:flex;align-items:center;justify-content:start}}
 </style>
 </head>
 <body>
@@ -153,6 +156,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <a href="#placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h5v6M9.5 20V6h5v14M15 20v-9h5v9"/></svg>Placar dos closers</a>
 <a href="#destino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>Destino das reuniões</a>
 <a href="#produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Vendas por produto</a>
+<a href="#pib" id="mpb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v2M14 11v2M14 15v2"/></svg>PIB</a>
 <a href="#velocidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l3 2M10 2h4"/></svg>Velocidade</a>
 <a href="#evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Evolução</a>
 <a href="#perdas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9 9l6 6M15 9l-6 6"/></svg>Motivos de perda</a>
@@ -207,14 +211,18 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <div class="vista" id="v-placar" hidden>
 <section id="rk" hidden><h2>Sua posição</h2><div class="atalhos pgs" id="rkv" role="group" aria-label="Período do ranking"></div><div class="rkc" id="rkm" aria-live="polite"></div><ol class="rkl" id="rkl"></ol><p class="m nota">A posição segue o valor vendido. Em caso de empate, vale quem tem mais vendas e depois mais reuniões realizadas. Você vê os nomes de todos, mas só os seus números. Os filtros da tela não mudam o ranking.</p></section>
 <section><h2>Placar por closer</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="placar"></table></div>
-<p class="m nota">Vendas e valor contam o negócio com status Ganho ou que está na coluna Venda Ganha, inclusive compras sem reunião, comuns no PIB. A conversão é o total de vendas do período, com ou sem reunião registrada, dividido pelas reuniões realizadas. PIB e mentoria ficam fora da conversão. <span id="nt">A linha Time inclui também o que está com Marcel, Leonardo ou sem dono.</span></p><p class="m nota" id="np" hidden>Com o filtro de produto, entram só os negócios com esse produto marcado. Como nem toda reunião tem o campo preenchido, a conversão tende a parecer maior. Leads e no-shows não têm produto.</p></section>
+<p class="m nota">Vendas e valor contam o negócio com status Ganho ou que está na coluna Venda Ganha, inclusive compras sem reunião. A conversão é o total de vendas do período, com ou sem reunião registrada, dividido pelas reuniões realizadas. Mentoria fica fora da conversão. As vendas do PIB não entram aqui. <span id="nt">A linha Time inclui também o que está com Marcel, Leonardo ou sem dono.</span></p><p class="m nota" id="np" hidden>Com o filtro de produto, entram só os negócios com esse produto marcado. Como nem toda reunião tem o campo preenchido, a conversão tende a parecer maior. Leads e no-shows não têm produto.</p></section>
 </div>
 <div class="vista" id="v-destino" hidden>
 <section><h2>O que aconteceu com as reuniões marcadas</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="oq"></table></div><p class="m nota">Reagendadas são as que voltaram para a agenda sem uma nova data preenchida. Com data nova, a reunião conta só no dia novo. Sem resultado são as que já passaram da data e continuam em Reunião Agendada.</p></section>
 <section><h2>Onde está hoje cada reunião realizada</h2><div class="cx"><div class="leg" id="leg"></div><div id="barras"></div></div></section>
 </div>
 <div class="vista" id="v-produtos" hidden>
-<section><h2>Vendas por produto</h2><div class="cx"><div class="mo" id="vp"></div></div><p class="m nota">Usa o campo Produto do negócio no Clint. Venda sem produto preenchido conta como PIB se for abaixo de R$ 500 e como Clube H&amp;R a partir de R$ 500. Uma venda com mais de um produto aparece em cada um deles, com o valor cheio.</p></section>
+<section><h2>Vendas por produto</h2><div class="cx"><div class="mo" id="vp"></div></div><p class="m nota">Usa o campo Produto do negócio no Clint. Venda sem produto preenchido, a partir de R$ 500, conta como Clube H&amp;R. Uma venda com mais de um produto aparece em cada um deles, com o valor cheio.</p></section>
+</div>
+<div class="vista" id="v-pib" hidden>
+<section><h2>Vendas do PIB</h2><p class="m dicao">Tudo o que é PIB fica só aqui e não entra em nenhuma outra aba. Valem os filtros de Closer e de período; Evento, Funil e Produto não mudam estes números.</p><div class="kp" id="pbk" aria-live="polite"></div></section>
+<section style="margin-top:32px"><h2>PIB por closer</h2><p class="m dicao">Toque no título de uma coluna para ordenar. Toque nas vendas para ver os clientes.</p><div class="cx rol" style="padding:4px 0"><table id="pbt"></table></div><p class="m nota">Conta como PIB a venda que tem só esse produto no Clint, em qualquer funil, ou a venda sem produto preenchido abaixo de R$ 500. Leads, Quente, Morna e perdidos são os do funil PIB.</p></section>
 </div>
 <div class="vista" id="v-velocidade" hidden>
 <section><h2>Tempo do lead até virar venda ou perdido</h2><p class="m dicao">Toque no título de uma coluna para ordenar.</p><div class="cx rol" style="padding:4px 0"><table id="vel"></table></div>
@@ -241,7 +249,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <p>Em Quente agora e Em Morna agora são o total de cartões abertos em cada coluna do Clint na hora da leitura. Não mudam com o período; mudam com closer, funil e produto.</p>
 <p>Na Velocidade entram as reuniões realizadas do período que viraram venda, viraram lead perdido ou continuam em Quente ou Morna. Quem está em aberto em outra coluna, como Repescagem ou Em contato, não entra. Perda é a entrada definitiva em Desqualificado ou o status Perdido, o que veio primeiro. Se o lead entrou na coluna mais de uma vez, vale a primeira.</p>
 <p>Mudanças feitas em massa (dez ou mais no mesmo minuto) ficam fora das médias de tempo.</p>
-<p>Entram os funis Clube H&amp;R, PIB, Diagnóstico e Viabiliza. Negócios arquivados ficam fora.</p>
+<p>Entram os funis Clube H&amp;R, Diagnóstico e Viabiliza. O PIB fica fora de todas as contas. Negócios arquivados ficam fora.</p>
 </details>
 </main>
 <dialog id="dl" aria-labelledby="dlt"><div class="dt0"><div><span><h2 id="dlt"></h2><p class="m" id="dls"></p></span><button class="fe" id="dlf" type="button" aria-label="Fechar">×</button></div>
@@ -275,15 +283,17 @@ const SEL = () => E.c ? -2 : -1, FE = () => EVS.reduce((a, x, i) => E.e & 1 << i
 const diaEv = (v) => { const L = bits(E.e & v[6], EVS.length); return L.length ? Math.max(v[2], Math.min(...L.map((i) => n(EVS[i].de)))) : v[2]; };
 // a conversão de reunião conta toda venda do período, com ou sem reunião registrada, menos PIB e mentoria
 const FORA = B.prod.reduce((a, x, i) => /^PIB$|Lobby Club|mentoria/i.test(x) ? a | 1 << i : a, 0), contaC = (m) => (m & ~FORA) !== 0;
+// PIB fica separado: fora de todas as contas, menos quando soPib está ligado (aba PIB). Vale o produto na venda e o funil no resto
+const PF = B.funis.indexOf('PIB'), PI = B.prod.indexOf('PIB'), PB = 1 << PI, vPib = (v) => v[5] === PB; let soPib = false;
 const calc = (c, de, ate) => {
-  const doC = (x) => c === -1 || (c === -2 ? x[0] >= 0 && E.c & 1 << x[0] : x[0] === c), doF = (x) => !E.f || E.f & 1 << x[1], fe = FE();
+  const doC = (x) => c === -1 || (c === -2 ? x[0] >= 0 && E.c & 1 << x[0] : x[0] === c), doF = (x) => soPib ? x[1] === PF : x[1] !== PF && (!E.f || E.f & 1 << x[1]), fe = FE();
   const ok = (x) => doC(x) && doF(x) && x[2] >= de && x[2] <= ate;
   const pd = (i) => (x) => ok(x) && (!E.p || x[i] & E.p);
   // o evento limita só as vendas do funil dele; os outros funis marcados entram com todas as vendas do período
   const ev = (m, f) => !E.e || m & E.e || !(fe & 1 << f);
-  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter((v) => { const x = diaEv(v); return pd(5)(x === v[2] ? v : [v[0], v[1], x, v[3], v[4], v[5]]); }).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
+  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter((v) => { const x = diaEv(v); return vPib(v) === soPib && doC(v) && (soPib || !E.f || E.f & 1 << v[1]) && x >= de && x <= ate && (!E.p || v[5] & E.p); }).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
   const VC = V.filter((v) => contaC(v[5])); s[0] = VC.length;
-  const [tq, tm, td] = [7, 12, 6].map((i) => R.filter((r) => r[i] != null).map((r) => r[i])), tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]);
+  const RT = R.filter((r) => soPib || r[3] !== 0 || r[8] !== PB), [tq, tm, td] = [7, 12, 6].map((i) => RT.filter((r) => r[i] != null).map((r) => r[i])), tg = RT.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]);
   const W = B.w.filter((w) => c !== -1 && doC(w) && w[1] >= de && w[1] <= ate).map((w) => w[2]);
   const A = B.a.filter((a) => doC(a) && doF(a) && (!E.p || a[4] & E.p));
   const G = B.g.filter(pd(4));
@@ -302,15 +312,16 @@ const TEMN = NOMES.some(Boolean) || (B.nr || []).some(Boolean), SO = !TUDO && B.
 const DNOME = ['Virou venda', 'Negociação Quente', 'Negociação Morna', 'Repescagem', 'Voltou para Em contato', 'Outra coluna', 'Perdido no Clint', 'Desqualificado, ainda sem o status Perdido'];
 const nmL = (v) => (MR ? (B.nr || [])[B.r.indexOf(v)] : NOMES[B.v.indexOf(v)]) || 'Nome não liberado', clL = (v) => B.closers[v[0]] || 'Sem closer do time', C2 = (a, b) => a.localeCompare(b, 'pt-BR');
 const ORL = [['Maior valor', (a, b) => b[3] - a[3], 0], ['Menor valor', (a, b) => a[3] - b[3], 0], ['Mais recente', (a, b) => b[2] - a[2], 2], ['Mais antiga', (a, b) => a[2] - b[2], 1], ['Closer', (a, b) => C2(clL(a), clL(b)) || b[2] - a[2], 2], ['Nome do cliente', (a, b) => C2(nmL(a), nmL(b)), 2]];
+let LP = false; const nomeP = (v) => B.prod.filter((_, i) => v[5] & 1 << i && (i !== PI || vPib(v))).join(', ');
 const lista = () => {
   $('sl').hidden = TEMN;
   $('lv').replaceChildren(...LISTA.slice().sort(ORL[+$('so').value][1]).map((v) => { const l = el('li'), mt = MR && B.motivos[v[11]];
-    l.append(el('b', nmL(v)), el('b', MR ? br(v[2]) : rs(v[3])), el('span', MR ? clL(v) + ' · ' + B.funis[v[1]] + (v[10] === 6 || v[10] === 7 ? ' · ' + (mt || 'Sem motivo informado') : '') : B.prod.filter((_, i) => v[5] & 1 << i).join(', ') + ' · ' + clL(v) + ' · ' + br(v[2])));
-    if (!MR && PAG) { const p = pgDe(v).p; l.append(el('span', v[5] & 64 ? 'Pagamento na aba Mentorias' : p >= v[3] ? 'Quitado' : 'Pago ' + rc(p) + ' · a pagar ' + rc(v[3] - p), 'pgl2')); } return l; }));
+    l.append(el('b', nmL(v)), el('b', MR ? br(v[2]) : rs(v[3])), el('span', MR ? clL(v) + ' · ' + B.funis[v[1]] + (v[10] === 6 || v[10] === 7 ? ' · ' + (mt || 'Sem motivo informado') : '') : nomeP(v) + ' · ' + clL(v) + ' · ' + br(v[2])));
+    if (!MR && PAG && !LP) { const p = pgDe(v).p; l.append(el('span', v[5] & 64 ? 'Pagamento na aba Mentorias' : p >= v[3] ? 'Quitado' : 'Pago ' + rc(p) + ' · a pagar ' + rc(v[3] - p), 'pgl2')); } return l; }));
 };
 // total, pago e a pagar das vendas da lista; as mentorias têm controle próprio e ficam fora do pago e do a pagar
 const totais = () => {
-  const on = !MR && PAG && LISTA.length; $('lt').hidden = !on; $('ltn').hidden = true; if (!on) return;
+  const on = !MR && !LP && PAG && LISTA.length; $('lt').hidden = !on; $('ltn').hidden = true; if (!on) return;
   const X = LISTA.filter((v) => !(v[5] & 64)), tg = soma(LISTA, 3), tt = soma(X, 3), pago = X.reduce((a, v) => a + Math.min(v[3], pgDe(v).p), 0), mt = LISTA.length - X.length, p1 = (x) => tt ? n1.format(x / tt * 100) + '%' : '—';
   $('lt').replaceChildren(...[['Valor total', tg, plural(LISTA.length, 'venda', 'vendas'), 1, 'tge'], ['Valor pago', pago, p1(pago) + ' do total', div(pago, tt) || 0, 'pgo'], ['Valor a pagar', tt - pago, p1(tt - pago) + ' do total', div(tt - pago, tt) || 0, 'apg']].map(([t, v, x, w, c]) => { const d = el('div', null, c), i = el('i'), u = el('u'); u.style.width = w * 100 + '%'; i.append(u); d.append(el('span', t), el('b', rc(v)), el('span', x), i); return d; }));
   if (mt) { $('ltn').textContent = 'Pago e a pagar não incluem ' + plural(mt, 'mentoria', 'mentorias') + ' (' + rc(tg - tt) + '), que ' + (mt === 1 ? 'tem' : 'têm') + ' controle na aba Mentorias. Os percentuais são sobre ' + rc(tt) + '.'; $('ltn').hidden = false; }
@@ -318,12 +329,12 @@ const totais = () => {
 const abreLista = (V, r, tit, sub) => {
   LISTA = V; const mudou = r !== MR || !$('so').options.length; MR = r;
   if (mudou) $('so').replaceChildren(...ORL.map(([t, , q], i) => [t, q, i]).filter(([, q, i]) => (r ? q > 0 : q !== 1) && (i !== 5 || TEMN)).map(([t, , i]) => new Option(t, i)));
-  $('dlt').textContent = tit; $('dls').textContent = (evSel() ? evSel().curto + (evOutros() ? ' + ' + evOutros() : '') + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + sub;
-  lista(); totais(); $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
+  $('dlt').textContent = tit; $('dls').textContent = (evSel() && !LP ? evSel().curto + (evOutros() ? ' + ' + evOutros() : '') + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + sub;
+  lista(); totais(); LP = false; $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
 };
 const abreVendas = (V, quem) => abreLista(V, false, 'Vendas ' + quem, plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3)));
 const abreReunioes = (V, tit, quem) => abreLista(V, true, tit, plural(V.length, 'reunião', 'reuniões') + ' ' + quem);
-$('so').onchange = lista; $('dlf').onclick = () => $('dl').close(); $('dl').onclick = (e) => { if (e.target === $('dl')) $('dl').close(); };
+$('so').onchange = () => { LP = LISTA.length > 0 && !MR && vPib(LISTA[0]); lista(); LP = false; }; $('dlf').onclick = () => $('dl').close(); $('dl').onclick = (e) => { if (e.target === $('dl')) $('dl').close(); };
 // clique no título ordena: números começam do maior, nomes de A a Z; a linha Time fica sempre no fim
 const ORD = {};
 const valor = (t) => {
@@ -362,7 +373,7 @@ const pgResumo = () => {
   kc.append(el('span', 'Comissão dos vendedores', 'm'), el('b', rc(tc)), li, el('span', sm ? plural(sm, 'ingresso ainda sem medalha', 'ingressos ainda sem medalha') : 'Nenhum ingresso sem medalha', 'm')); $('pgk').append(kc);
 };
 const nomeV = (v) => NOMES[B.v.indexOf(v)] || (ADM ? 'Sem nome no Clint' : 'Nome não liberado');
-const prodV = (v) => B.prod.filter((_, i) => v[5] & 1 << i).join(', '), vendaDe = (id) => B.v[B.vi.indexOf(id)];
+const prodV = nomeP, vendaDe = (id) => B.v[B.vi.indexOf(id)];
 const ficha = (v) => {
   const id = B.vi[B.v.indexOf(v)]; if (FICHA.has(id)) return FICHA.get(id);
   const x = pgDe(v), dt0 = el('details', null, 'mt'), sm0 = el('summary'), w = el('form', null, 'pg1'), top = el('div', null, 'pgt'), q = el('div'), qv = el('div', null, 'mtv'), sit = el('span', null, 'sit'), fs = el('fieldset'), falta = el('b'), er = el('p', null, 'erro'), ok = el('p', 'Salvo.', 'ok'), RB = ADM ? 'Salvar' : 'Enviar para aprovação', bt = el('button', RB, 'bo'); if (!ADM) ok.textContent = 'Enviado. O número só muda depois da aprovação.'; w.noValidate = true; er.hidden = ok.hidden = true; er.setAttribute('role', 'alert'); ok.setAttribute('role', 'status');
@@ -491,10 +502,10 @@ const mentLista = () => {
 const C3 = (a, b) => (a || '').localeCompare(b || '', 'pt-BR');
 // lista de marcar vários: fica aberta enquanto a pessoa escolhe; devolve a função que atualiza o texto e as marcas
 const FILTROS = [];
-const marcar = (id, tudo, itens, varios, pega, muda) => {
+const marcar = (id, tudo, itens, varios, pega, muda, fora = -1) => {
   const d = $(id), t = d.querySelector('summary'), li = d.querySelector('.lista'), z = el('button', tudo); z.type = 'button'; z.onclick = () => { d.open = false; muda(0); };
-  const cs = itens.map((x, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.onchange = () => muda(pega() ^ 1 << i); l.append(c, el('span', x)); return [l, c]; }); li.append(z, ...cs.map((c) => c[0]));
-  return () => { const m = pega(), L = itens.filter((_, i) => m & 1 << i); cs.forEach((c, i) => { c[1].checked = !!(m & 1 << i); }); t.textContent = !L.length ? tudo : L.length === 1 ? L[0] : L.length === itens.length && L.length > 2 ? tudo : L.length === 2 && L.join().length < 24 ? L.join(' e ') : L.length + ' ' + varios; t.title = L.join(', '); };
+  const cs = itens.map((x, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.onchange = () => muda(pega() ^ 1 << i); l.append(c, el('span', x)); return [l, c]; }); li.append(z, ...cs.map((c) => c[0]).filter((_, i) => i !== fora));
+  return () => { const m = pega(), L = itens.filter((_, i) => m & 1 << i); cs.forEach((c, i) => { c[1].checked = !!(m & 1 << i); }); t.textContent = !L.length ? tudo : L.length === 1 ? L[0] : L.length === itens.length - (fora >= 0) && L.length > 2 ? tudo : L.length === 2 && L.join().length < 24 ? L.join(' e ') : L.length + ' ' + varios; t.title = L.join(', '); };
 };
 if (PAG && PAG.ment) {
   const dl0 = el('datalist'); dl0.id = 'mcl'; dl0.append(...[...B.closers, 'Marcel Dorado', 'Leonardo Michel'].map((n) => new Option(n))); $('v-mentorias').append(dl0);
@@ -510,7 +521,7 @@ if (PAG && PAG.ment) {
   mentFiltra();
   $('mn').onclick = () => { MF.e = 0; MF.de = MF.ate = ''; mentFiltra(); const id = 'm' + Date.now(); PAG.mentS[id] = {n: '', c: '', d: hojeL(), v: 0, l: [], o: ''}; const f = mentFicha(id); $('ml').prepend(f); f.open = true; f.querySelector('input').focus(); };
 } else $('mmt').remove();
-if (PAG) { $('menu').classList.add(ADM ? 'dez' : 'onze'); $('pgx').textContent = (ADM ? 'O que você salva aqui vale na hora. O que os closers mudam só vale depois que você aprova; eles não veem a medalha, a comissão nem a sua observação. ' : 'Você pode mudar o tipo do ingresso, o valor pago e a data do próximo pagamento. A mudança só vale depois da aprovação do Marcel. ') + 'O valor da venda vem do Clint. As mentorias ficam fora desta lista.'; pedidos(); setInterval(() => { if (!document.hidden) pedidos(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pedidos(); }); } else $('mpg').remove();
+if (PAG) { $('menu').classList.add(ADM ? 'dez' : 'onze'); $('pgx').textContent = (ADM ? 'O que você salva aqui vale na hora. O que os closers mudam só vale depois que você aprova; eles não veem a medalha, a comissão nem a sua observação. ' : 'Você pode mudar o tipo do ingresso, o valor pago e a data do próximo pagamento. A mudança só vale depois da aprovação do Marcel. ') + 'O valor da venda vem do Clint. As mentorias ficam fora desta lista.'; pedidos(); setInterval(() => { if (!document.hidden) pedidos(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pedidos(); }); } else $('mpg').remove(); if (!ADM) $('mpb').remove();
 $('pcs').replaceChildren(...[['b', 'Bronze', '1 ou mais Premium', 'Tabela 1 ou superior'], ['p', 'Prata', '2 ou mais Premium', 'Tabela 2 ou superior'], ['o', 'Ouro', '4 ou mais Premium', 'Tabela 3 ou superior'], ['d', 'Diamante (Platinum)', '6 ou mais Premium', 'Tabela 4']].map(([k, t, q, tb]) => { const c = el('div', null, 'k pc'), i = el('span', null, 'mdi'), d = el('div'); i.innerHTML = medalha(k, 'regras' + k); d.append(el('span', t), el('b', pctM(k) + '%'), el('span', q, 'm'), el('span', tb, 'm')); c.append(i, d); return c; }));
 let JOK = false;
 const regras = async () => {
@@ -520,7 +531,7 @@ const regras = async () => {
   } catch (e) { JOK = false; $('rgs').replaceChildren(el('p', 'As imagens não carregaram. Abra esta tela de novo.', 'm')); }
 };
 const evSel = () => { const L = bits(E.e, EVS.length).map((i) => EVS[i]); return !L.length ? null : L.length === 1 ? L[0] : {curto: junta(L.map((x) => x.curto))}; };
-const evOutros = () => { const fe = FE(); return junta(B.funis.filter((_, i) => !(fe & 1 << i) && (!E.f || E.f & 1 << i))); };
+const evOutros = () => { const fe = FE(); return junta(B.funis.filter((_, i) => i !== PF && !(fe & 1 << i) && (!E.f || E.f & 1 << i))); };
 const quemC = () => { const L = bits(E.c, B.closers.length).map((i) => B.closers[i]); return !L.length ? (TUDO ? 'do time' : 'dos closers liberados') : L.length < 3 ? 'de ' + junta(L) : 'de ' + L.length + ' closers'; };
 const linhasC = () => E.c ? bits(E.c, B.closers.length) : B.closers.map((_, i) => i), VAR = () => bits(E.c, B.closers.length).length > 1;
 // ranking da visão do closer: a ordem já vem pronta, só com nomes; os números mostrados são calculados com os dados dele
@@ -532,6 +543,14 @@ const ranking = () => {
   const meus = w.l.filter((x) => B.closers.includes(x[0])); $('rkm').replaceChildren(...meus.flatMap(([nome, p]) => [el('b', p + 'º lugar'), el('span', (meus.length > 1 ? nome + ', ' : '') + 'entre ' + w.l.length + ' closers · ' + w.n + ', ' + br(w.de) + ' a ' + br(w.ate))]));
   $('rkl').replaceChildren(...w.l.map(([nome, p]) => { const eu = B.closers.includes(nome), l = el('li', null, eu ? 'eu' : null); l.append(el('i', p + 'º'), el('b', nome + (eu && meus.length === 1 ? ' (você)' : '')));
     if (eu) { const x = num(nome), d = el('dl'); [['Valor vendido', rs(x.valor)], ['Vendas', nf.format(x.vendas)], ['Reuniões', nf.format(x.re)], ['Conversão', pc(x.conv)]].forEach(([t, v]) => { const y = el('div'); y.append(el('dt', t), el('dd', v)); d.append(y); }); l.append(d); } return l; }));
+};
+// aba do PIB, só para o administrador
+const pib = () => {
+  if (!ADM) return; const G = {...E}, C = E.c; Object.assign(E, {e: 0, f: 0, p: 0}); soPib = true; let T, K;
+  try { K = calc(SEL(), E.de, E.ate); T = [...linhasC().map((i) => [B.closers[i], calc(i, E.de, E.ate)]), ...(VAR() ? [['Marcados', K, 't']] : []), ['Time', calc(-1, E.de, E.ate), 't']]; } finally { soPib = false; Object.assign(E, G); }
+  const per = br(E.de) + ' a ' + br(E.ate), pd = B.p.filter((p) => p[1] === PF && (!C || p[0] >= 0 && C & 1 << p[0]) && p[2] >= E.de && p[2] <= E.ate).reduce((a, p) => a + p[4], 0), ab = (V, q) => { LP = true; abreLista(V, false, 'Vendas do PIB ' + q, plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3))); };
+  $('pbk').replaceChildren(...[['Vendas', nf.format(K.vendas), 'De ' + per, 1], ['Valor vendido', rs(K.valor), 'Ticket médio de ' + rs(K.ticket || 0)], ['Leads recebidos', nf.format(K.leads), 'De ' + per], ['Vendas por lead', K.leads ? pl(K) : '—', plural(K.vendas, 'venda', 'vendas') + ' em ' + plural(K.leads, 'lead', 'leads')], ['Em negociação agora', nf.format(K.q + K.m), K.q + ' em Quente e ' + K.m + ' em Morna'], ['Leads perdidos', nf.format(pd), 'De ' + per]].map(([t, v, x, b]) => { const on = b && K.vendas, k = el(on ? 'button' : 'div', null, on ? 'k ab' : 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', x, 'm')); if (on) { k.type = 'button'; k.append(el('u', 'Ver clientes')); k.onclick = () => ab(K.V, quemC()); } return k; }));
+  tabela('pbt', ['Closer', 'Leads', 'Vendas', 'Valor', 'Ticket médio', 'Vendas por lead', 'Quente', 'Morna'], T.map(([x, r, c]) => [[x, nf.format(r.leads), r.vendas, rs(r.valor), rs(r.ticket), r.leads ? pl(r) : '—', r.q, r.m], c]), (x, i) => { if (i !== 2 && i !== 3) return null; const q = T.find((z) => z[0] === x[0]); return q[1].vendas ? () => ab(q[1].V, q[0] === 'Marcados' ? quemC() : q[2] ? 'do time' : 'de ' + q[0]) : null; });
 };
 const pinta = () => {
   const g = calc(SEL(), E.de, E.ate), dias = E.ate - E.de + 1;
@@ -556,9 +575,9 @@ const pinta = () => {
     if (t === 'Comparecimento' && g.comp != null) { const c = el('div', null, 'k'), w = el('div', null, 'par2'); [[pc(g.comp), plural(g.re, 'veio', 'vieram')], [pc(1 - g.comp), plural(g.faltas, 'faltou', 'faltaram')]].forEach(([p, r], i) => { const x = el('div', null, i ? 'dv' : null); x.append(el('b', p), el('span', r, 'm')); w.append(x); }); c.append(el('span', 'Presença e no-show', 'm'), w); return c; }
     const ok = t === 'Valor vendido' && g.vendas, k = el(ok ? 'button' : 'div', null, ok ? 'k ab' : 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', s, 'm')); if (ok) { k.type = 'button'; k.append(el('u', 'Ver clientes')); k.onclick = () => abreVendas(g.V, quem); } return k; }));
   $('sd').hidden = !g.re; $('dh').textContent = 'Onde estão hoje as ' + nf.format(g.re) + ' reuniões realizadas';
-  // vendas vindas destas reuniões: as que contam na conversão, as de PIB ou mentoria e as que caíram fora do período
+  // vendas vindas destas reuniões: as que contam na conversão, as de outro produto e as que caíram fora do período
   const ga = g.R.filter((r) => r[10] === 0), gp = ga.filter((r) => !contaC(r[8])), gf = ga.filter((r) => contaC(r[8]) && r[13] != null && (r[13] < E.de && !(E.e & r[9]) || r[13] > E.ate)), gd = ga.length - gp.length - gf.length, sr = Math.max(0, g.s[0] - gd);
-  const DN = [['Virou venda', g.s[0], 0, () => abreVendas(g.VC, quem)], ['Virou venda de PIB ou mentoria', gp.length, 0, () => abreReunioes(gp, 'Virou venda de PIB ou mentoria', quem)], ['Virou venda fora do período', gf.length, 0, () => abreReunioes(gf, 'Virou venda fora do período', quem)], ...DNOME.map((t, k) => [t, g.ds[k], k]).slice(1)].filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
+  const DN = [['Virou venda', g.s[0], 0, () => abreVendas(g.VC, quem)], ['Comprou outro produto, sem ingresso', gp.length, 0, () => abreReunioes(gp, 'Comprou outro produto, sem ingresso', quem)], ['Virou venda fora do período', gf.length, 0, () => abreReunioes(gf, 'Virou venda fora do período', quem)], ...DNOME.map((t, k) => [t, g.ds[k], k]).slice(1)].filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
   const linha = ([t, q, k, abre]) => { const d = el('button', null, 'li'), b = el('i'), u = el('u'); d.type = 'button'; u.style.width = Math.min(100, q / g.re * 100) + '%'; b.append(u); d.append(el('span', t), el('span', nf.format(q) + ' (' + pc(q / g.re) + ') ›'), b); d.onclick = abre || (() => abreReunioes(g.R.filter((r) => r[10] === k), t, quem)); return d; };
   const tot = el('div', null, 'tt'); tot.append(el('b', 'Reuniões realizadas'), el('b', nf.format(g.re)));
   $('dm').replaceChildren(...DN.map(linha), tot);
@@ -583,17 +602,17 @@ const pinta = () => {
   const grafico = (id, val, txt) => { const m = Math.max(1, ...G.map((x) => x[val])); $(id).replaceChildren(...G.map((x, i) => { const c = el('div'), b = el('i'); b.style.height = x[val] / m * 165 + 'px'; c.append(el('span', x[val] || ''), b, el('small', i % pula ? '' : br(x[0]))); comDica(c, (porDia ? '' : 'Semana de ') + br(x[0]) + ': ' + txt(x)); return c; })); };
   grafico('cols', 1, (x) => plural(x[1], 'reunião', 'reuniões') + ', ' + plural(x[2], 'venda', 'vendas') + ' na conversão'); grafico('colv', 3, (x) => plural(x[3], 'venda', 'vendas') + ', ' + rs(x[4]));
   $('hv').textContent = porDia ? 'Vendas por dia' : 'Vendas por semana';
-  const Z = B.prod.map((x, i) => { const v = g.V.filter((q) => q[5] & 1 << i); return [x, v.length, soma(v, 3), i]; }).filter((x) => x[1] && (!E.p || E.p & 1 << x[3])).sort((x, y) => y[2] - x[2]), mz = Z.length ? Math.max(1, Z[0][2]) : 1;
+  const Z = B.prod.map((x, i) => { const v = g.V.filter((q) => q[5] & 1 << i); return [x, v.length, soma(v, 3), i]; }).filter((x) => x[1] && x[3] !== PI && (!E.p || E.p & 1 << x[3])).sort((x, y) => y[2] - x[2]), mz = Z.length ? Math.max(1, Z[0][2]) : 1;
   $('vp').replaceChildren(...(Z.length ? Z.map(([x, q, v]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = v / mz * 100 + '%'; b.append(u); d.append(el('span', x), el('span', rs(v) + ' em ' + plural(q, 'venda', 'vendas')), b); return d; }) : [el('p', 'Nenhuma venda com esses filtros.', 'm')]));
   const sel = B.prod.filter((_, i) => E.p & 1 << i); $('nt').hidden = !TUDO; $('ps').textContent = !sel.length ? 'Todos os produtos' : sel.length === 1 ? sel[0] : sel.length + ' produtos'; $('np').hidden = !E.p;
-  $('lista').querySelectorAll('input').forEach((c, i) => { c.checked = !!(E.p & 1 << i); });
-  compara(); ranking();
-  const P = {}; B.p.forEach((p) => { if ((!E.c || p[0] >= 0 && E.c & 1 << p[0]) && (!E.f || E.f & 1 << p[1]) && p[2] >= E.de && p[2] <= E.ate) P[p[3]] = (P[p[3]] || 0) + p[4]; });
+  $('lista').querySelectorAll('input').forEach((c) => { c.checked = !!(E.p & 1 << c.value); });
+  compara(); ranking(); pib();
+  const P = {}; B.p.forEach((p) => { if ((!E.c || p[0] >= 0 && E.c & 1 << p[0]) && p[1] !== PF && (!E.f || E.f & 1 << p[1]) && p[2] >= E.de && p[2] <= E.ate) P[p[3]] = (P[p[3]] || 0) + p[4]; });
   const Q = Object.entries(P).sort((x, y) => y[1] - x[1]).slice(0, 8);
   $('mo').replaceChildren(...(Q.length ? Q.map(([i, q]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = q / Q[0][1] * 100 + '%'; b.append(u); d.append(el('span', B.motivos[i]), el('span', nf.format(q)), b); return d; }) : [el('p', 'Nenhuma perda registrada nesse período.', 'm')]));
 };
 FILTROS.push(marcar('closer', TUDO ? 'Todos os closers' : 'Todos os liberados', B.closers, 'closers', () => E.c, (m) => { E.c = m; pinta(); }));
-FILTROS.push(marcar('funil', 'Todos os funis', B.funis, 'funis', () => E.f, (m) => { E.f = m; if (m) EVS.forEach((x, i) => { if (!(m & 1 << x.funil)) E.e &= ~(1 << i); }); pinta(); }));
+FILTROS.push(marcar('funil', 'Todos os funis', B.funis, 'funis', () => E.f, (m) => { E.f = m; if (m) EVS.forEach((x, i) => { if (!(m & 1 << x.funil)) E.e &= ~(1 << i); }); pinta(); }, PF));
 $('le').hidden = !EVS.length;
 FILTROS.push(marcar('evento', 'Todos os eventos', EVS.map((x) => x.menu || x.nome), 'eventos', () => E.e, (m) => {
   const novos = bits(m & ~E.e, EVS.length), L = bits(m, EVS.length).map((i) => EVS[i]), antes = E.e; E.e = m; $('erro').hidden = true;
@@ -641,7 +660,7 @@ const abre = () => {
 $('menu').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); history.replaceState(null, '', a.hash); abre(); };
 addEventListener('hashchange', abre);
 const limpar = el('button', 'Mostrar todos os produtos'); limpar.type = 'button'; limpar.onclick = () => { E.p = 0; $('pd').open = false; pinta(); };
-$('lista').append(limpar, ...B.prod.map((x, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.onchange = () => { E.p ^= 1 << i; pinta(); }; l.append(c, el('span', x)); return l; }));
+$('lista').append(limpar, ...B.prod.map((x, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.value = i; c.onchange = () => { E.p ^= 1 << i; pinta(); }; l.append(c, el('span', x)); return l; }).filter((_, i) => i !== PI));
 addEventListener('pointerdown', (e) => { document.querySelectorAll('.prod details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
 addEventListener('keydown', (e) => { const d = e.key === 'Escape' && document.querySelector('.prod details[open]'); if (d) { d.open = false; d.querySelector('summary').focus(); } });
 ['de', 'ate'].forEach((i) => { $(i).min = B.min; $(i).max = B.hoje; $(i).onchange = datas; });
