@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0a09">
-<title>Desempenho dos closers</title>
+<title>Dashboard Closers</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Dashboard Closers">
+<meta property="og:title" content="Dashboard Closers"><meta property="og:description" content="Acesso restrito ao time.">
+<meta property="og:url" content="https://mdorado23.github.io/painel-closers/"><meta property="og:image" content="https://mdorado23.github.io/painel-closers/capa.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="apple-mobile-web-app-title" content="Dashboard Closers">
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -444,7 +449,7 @@ const pedidos = async (forca) => {
       $('pap').hidden = !M.length; $('pah').textContent = ADM ? plural(P.length, 'alteração para aprovar', 'alterações para aprovar') : 'Seus pedidos'; $('pad').textContent = ADM ? 'O valor riscado é o de hoje. O número só muda se você aprovar.' : 'O número só muda depois que o Marcel aprovar. Toque no botão do WhatsApp para avisar que o pedido chegou.';
       $('pal').replaceChildren(...M.map(cartaoP)); FICHA.forEach((f) => { if (f.open && ADM) f.marca(); else f.atualiza(); }); pgResumo();
       const mn = $('mpg'); mn.querySelectorAll('.cta').forEach((e) => e.remove()); if (ADM && P.length) { const b = el('span', String(P.length), 'cta'); b.setAttribute('aria-label', plural(P.length, 'pedido para aprovar', 'pedidos para aprovar')); mn.querySelector('span').append(b); }
-      if (ADM) document.title = (P.length ? '(' + P.length + ') ' : '') + 'Desempenho dos closers';
+      if (ADM) document.title = (P.length ? '(' + P.length + ') ' : '') + 'Dashboard Closers';
     }
   } catch (e) { if (e.c !== 'REDE') { $('pap').hidden = false; $('pah').textContent = ADM ? 'Alterações para aprovar' : 'Seus pedidos'; $('pae').textContent = 'Não foi possível carregar os pedidos. ' + e.message; $('pae').hidden = false; } }
   POC = false;
