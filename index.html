@@ -203,7 +203,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 </div>
 <div class="vista" id="v-placar" hidden>
 <section><h2>Placar por closer</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="placar"></table></div>
-<p class="m nota">Vendas e valor contam o negócio com status Ganho ou que está na coluna Venda Ganha, inclusive compras sem reunião, comuns no PIB. A conversão conta só quem passou por reunião. <span id="nt">A linha Time inclui também o que está com Marcel, Leonardo ou sem dono.</span></p><p class="m nota" id="np" hidden>Com o filtro de produto, entram só os negócios com esse produto marcado. Como nem toda reunião tem o campo preenchido, a conversão tende a parecer maior. Leads e no-shows não têm produto.</p></section>
+<p class="m nota">Vendas e valor contam o negócio com status Ganho ou que está na coluna Venda Ganha, inclusive compras sem reunião, comuns no PIB. A conversão é o total de vendas do período, com ou sem reunião registrada, dividido pelas reuniões realizadas. PIB e mentoria ficam fora da conversão. <span id="nt">A linha Time inclui também o que está com Marcel, Leonardo ou sem dono.</span></p><p class="m nota" id="np" hidden>Com o filtro de produto, entram só os negócios com esse produto marcado. Como nem toda reunião tem o campo preenchido, a conversão tende a parecer maior. Leads e no-shows não têm produto.</p></section>
 </div>
 <div class="vista" id="v-destino" hidden>
 <section><h2>O que aconteceu com as reuniões marcadas</h2><p class="m dicao">Toque no título de uma coluna para ordenar.<span class="so"> Arraste a tabela para o lado para ver todas.</span></p><div class="cx rol" style="padding:4px 0"><table id="oq"></table></div><p class="m nota">Reagendadas são as que voltaram para a agenda sem uma nova data preenchida. Com data nova, a reunião conta só no dia novo. Sem resultado são as que já passaram da data e continuam em Reunião Agendada.</p></section>
@@ -269,6 +269,8 @@ const bits = (m, q) => Array.from({length: q}, (_, i) => i).filter((i) => m & 1 
 const SEL = () => E.c ? -2 : -1, FE = () => EVS.reduce((a, x, i) => E.e & 1 << i ? a | 1 << x.funil : a, 0);
 // venda feita antes, mas indicada para o evento: com o filtro do evento ligado, conta a partir do primeiro dia dele
 const diaEv = (v) => { const L = bits(E.e & v[6], EVS.length); return L.length ? Math.max(v[2], Math.min(...L.map((i) => n(EVS[i].de)))) : v[2]; };
+// a conversão de reunião conta toda venda do período, com ou sem reunião registrada, menos PIB e mentoria
+const FORA = B.prod.reduce((a, x, i) => /^PIB$|Lobby Club|mentoria/i.test(x) ? a | 1 << i : a, 0), contaC = (m) => (m & ~FORA) !== 0;
 const calc = (c, de, ate) => {
   const doC = (x) => c === -1 || (c === -2 ? x[0] >= 0 && E.c & 1 << x[0] : x[0] === c), doF = (x) => !E.f || E.f & 1 << x[1], fe = FE();
   const ok = (x) => doC(x) && doF(x) && x[2] >= de && x[2] <= ate;
@@ -276,19 +278,20 @@ const calc = (c, de, ate) => {
   // o evento limita só as vendas do funil dele; os outros funis marcados entram com todas as vendas do período
   const ev = (m, f) => !E.e || m & E.e || !(fe & 1 << f);
   const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter((v) => { const x = diaEv(v); return pd(5)(x === v[2] ? v : [v[0], v[1], x, v[3], v[4], v[5]]); }).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
+  const VC = V.filter((v) => contaC(v[5])); s[0] = VC.length;
   const [tq, tm, td] = [7, 12, 6].map((i) => R.filter((r) => r[i] != null).map((r) => r[i])), tg = R.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]);
   const W = B.w.filter((w) => c !== -1 && doC(w) && w[1] >= de && w[1] <= ate).map((w) => w[2]);
   const A = B.a.filter((a) => doC(a) && doF(a) && (!E.p || a[4] & E.p));
   const G = B.g.filter(pd(4));
   const ds = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => R.filter((r) => r[10] === k).length);
-  return {ds, R, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
+  return {ds, R, VC, A, G, leads: soma(B.l.filter(ok), 3), re: R.length, faltas: F, comp: div(R.length, R.length + F), s, V, fq: soma(R, 4), fm: soma(R, 5), conv: div(s[0], R.length), perd: div(s[5], R.length),
     vendas: V.length, valor: soma(V, 3), col: soma(V, 4), ticket: div(soma(V, 3), V.length), tq, tm, td, tg, resp: med(W), q: A.filter((a) => a[2]).length, m: A.filter((a) => !a[2]).length, par: soma(A, 3)};
 };
 const dica = $('dica');
 const comDica = (e, t) => { const f = (ev) => { dica.textContent = t; dica.hidden = false; dica.style.left = Math.max(8, Math.min(ev.clientX + 12, innerWidth - dica.offsetWidth - 8)) + 'px'; dica.style.top = Math.min(ev.clientY + 14, innerHeight - dica.offsetHeight - 8) + 'px'; }; e.onpointermove = f; e.onpointerdown = f; e.onpointerleave = () => { dica.hidden = true; }; };
 addEventListener('scroll', () => { dica.hidden = true; }, {passive: true});
 const COR = ['#f0d694', '#dd6f3f', '#94743a', '#6d8fa6', '#4c4a46', '#96404a'], TXT = ['#1a1304', '#1d0a02', '#fff', '#08121a', '#f4efe3', '#fff'];
-const ROT = ['Ganho', 'Quente', 'Morna', 'Sem classificar', 'Voltou para contato ou repescagem', 'Perdido'];
+const ROT = ['Virou venda', 'Quente', 'Morna', 'Sem classificar', 'Voltou para contato ou repescagem', 'Perdido'];
 // lista de vendas; os nomes dos clientes vêm criptografados e só abrem com a senha
 let LISTA = [], MR = false;
 const TEMN = NOMES.some(Boolean) || (B.nr || []).some(Boolean), SO = !TUDO && B.closers.length === 1;
@@ -537,11 +540,13 @@ const pinta = () => {
   ].map(([t, v, s, dk]) => { if (dk) { const c = el('div', null, 'k'), w = el('div', null, 'par2'), a = el('div'), n2 = g.ds[dk], z = el(n2 ? 'button' : 'div', null, 'dq'); a.append(el('b', v), el('span', s, 'm')); z.append(el('b', nf.format(n2)), el('span', (n2 === 1 ? 'veio das ' : 'vieram das ') + plural(g.re, 'reunião', 'reuniões'), 'm')); if (n2) { z.type = 'button'; z.onclick = () => abreReunioes(g.R.filter((r) => r[10] === dk), DNOME[dk], quem); } w.append(a, z); c.append(el('span', t, 'm'), w); return c; }
     const ok = t === 'Valor vendido' && g.vendas, k = el(ok ? 'button' : 'div', null, ok ? 'k ab' : 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', s, 'm')); if (ok) { k.type = 'button'; k.append(el('u', 'Ver clientes')); k.onclick = () => abreVendas(g.V, quem); } return k; }));
   $('sd').hidden = !g.re; $('dh').textContent = 'Onde estão hoje as ' + nf.format(g.re) + ' reuniões realizadas';
-  const DN = DNOME.map((t, k) => [t, g.ds[k], k]).filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
-  const linha = ([t, q, k]) => { const d = el('button', null, 'li'), b = el('i'), u = el('u'); d.type = 'button'; u.style.width = q / g.re * 100 + '%'; b.append(u); d.append(el('span', t), el('span', nf.format(q) + ' (' + pc(q / g.re) + ') ›'), b); d.onclick = () => abreReunioes(g.R.filter((r) => r[10] === k), t, quem); return d; };
-  const tot = el('div', null, 'tt'); tot.append(el('b', 'Total'), el('b', nf.format(g.re)));
+  // vendas vindas destas reuniões: as que contam na conversão, as de PIB ou mentoria e as que caíram fora do período
+  const ga = g.R.filter((r) => r[10] === 0), gp = ga.filter((r) => !contaC(r[8])), gf = ga.filter((r) => contaC(r[8]) && r[13] != null && (r[13] < E.de && !(E.e & r[9]) || r[13] > E.ate)), gd = ga.length - gp.length - gf.length, sr = Math.max(0, g.s[0] - gd);
+  const DN = [['Virou venda', g.s[0], 0, () => abreVendas(g.VC, quem)], ['Virou venda de PIB ou mentoria', gp.length, 0, () => abreReunioes(gp, 'Virou venda de PIB ou mentoria', quem)], ['Virou venda fora do período', gf.length, 0, () => abreReunioes(gf, 'Virou venda fora do período', quem)], ...DNOME.map((t, k) => [t, g.ds[k], k]).slice(1)].filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
+  const linha = ([t, q, k, abre]) => { const d = el('button', null, 'li'), b = el('i'), u = el('u'); d.type = 'button'; u.style.width = Math.min(100, q / g.re * 100) + '%'; b.append(u); d.append(el('span', t), el('span', nf.format(q) + ' (' + pc(q / g.re) + ') ›'), b); d.onclick = abre || (() => abreReunioes(g.R.filter((r) => r[10] === k), t, quem)); return d; };
+  const tot = el('div', null, 'tt'); tot.append(el('b', 'Reuniões realizadas'), el('b', nf.format(g.re)));
   $('dm').replaceChildren(...DN.map(linha), tot);
-  $('dn').textContent = 'Toque em uma linha para ver os clientes. Cada reunião aparece uma vez, na coluna em que o lead está hoje. As colunas Quente e Morna têm mais gente no Clint (' + g.q + ' e ' + g.m + ') porque também guardam leads sem reunião realizada nesse período.';
+  $('dn').textContent = 'Toque em uma linha para ver os clientes. ' + (sr ? 'Virou venda inclui ' + plural(sr, 'venda', 'vendas') + ' sem reunião realizada neste período, por isso a soma das linhas passa de ' + nf.format(g.re) + '. ' : '') + 'Cada reunião aparece uma vez, na coluna em que o lead está hoje. As colunas Quente e Morna têm mais gente no Clint (' + g.q + ' e ' + g.m + ') porque também guardam leads sem reunião realizada nesse período.';
   if (PAG) pagamentos(g.V);
   const L = linhasC().map((i) => [B.closers[i], calc(i, E.de, E.ate)]).sort((x, y) => y[1].re - x[1].re), mx = Math.max(1, ...L.map((l) => l[1].re));
   $('barras').replaceChildren(...L.map(([nome, r]) => {
@@ -560,7 +565,7 @@ const pinta = () => {
   for (let k = ini; k <= E.ate; k += passo) { const r = calc(SEL(), Math.max(k, E.de), Math.min(k + passo - 1, E.ate)); G.push([Math.max(k, E.de), r.re, r.s[0], r.vendas, r.valor]); }
   $('ht').textContent = porDia ? 'Reuniões por dia' : 'Reuniões por semana'; const pula = Math.ceil(G.length / 8);
   const grafico = (id, val, txt) => { const m = Math.max(1, ...G.map((x) => x[val])); $(id).replaceChildren(...G.map((x, i) => { const c = el('div'), b = el('i'); b.style.height = x[val] / m * 165 + 'px'; c.append(el('span', x[val] || ''), b, el('small', i % pula ? '' : br(x[0]))); comDica(c, (porDia ? '' : 'Semana de ') + br(x[0]) + ': ' + txt(x)); return c; })); };
-  grafico('cols', 1, (x) => plural(x[1], 'reunião', 'reuniões') + ', ' + plural(x[2], 'virou venda', 'viraram venda')); grafico('colv', 3, (x) => plural(x[3], 'venda', 'vendas') + ', ' + rs(x[4]));
+  grafico('cols', 1, (x) => plural(x[1], 'reunião', 'reuniões') + ', ' + plural(x[2], 'venda', 'vendas') + ' na conversão'); grafico('colv', 3, (x) => plural(x[3], 'venda', 'vendas') + ', ' + rs(x[4]));
   $('hv').textContent = porDia ? 'Vendas por dia' : 'Vendas por semana';
   const Z = B.prod.map((x, i) => { const v = g.V.filter((q) => q[5] & 1 << i); return [x, v.length, soma(v, 3), i]; }).filter((x) => x[1] && (!E.p || E.p & 1 << x[3])).sort((x, y) => y[2] - x[2]), mz = Z.length ? Math.max(1, Z[0][2]) : 1;
   $('vp').replaceChildren(...(Z.length ? Z.map(([x, q, v]) => { const d = el('div'), b = el('i'), u = el('u'); u.style.width = v / mz * 100 + '%'; b.append(u); d.append(el('span', x), el('span', rs(v) + ' em ' + plural(q, 'venda', 'vendas')), b); return d; }) : [el('p', 'Nenhuma venda com esses filtros.', 'm')]));
