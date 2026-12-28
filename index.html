@@ -149,6 +149,8 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 @media (min-width:1101px){.menu.dez{grid-template-columns:repeat(7,minmax(0,1fr))}.menu.dez a{padding-left:14px;padding-right:12px}}
 @media (max-width:640px){.menu.dez a:last-child{grid-column:1/-1;min-height:0;display:flex;align-items:center;justify-content:start}}
 .qc .mt{justify-self:start;font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:99px;margin:6px 0 4px;white-space:nowrap}.qc .mt.no{background:#3a1c17;color:#f3a995}.qc .mt.ok{background:#1b2e1f;color:#a5d6a7}
+.cmo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin-top:14px}.cmk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cmk .k b{font-size:30px}.cmk .k:first-child{border-color:var(--au)}.cma{margin:0;border:1px solid var(--au);border-left-width:5px;border-radius:16px;background:#231c0d;padding:16px 18px;display:grid;gap:6px;align-content:center;font-size:15px}.cma b{color:var(--au2);font-weight:600;font-size:18px}.cmd{margin-top:14px}.cml1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--ln)}.cml1 b{font-weight:500}.cml1 span{color:var(--mu);font-size:14px}.cml1>:nth-child(even){text-align:right}
+@media (max-width:760px){.cmo{grid-template-columns:minmax(0,1fr)}.cmk{gap:10px}.cmk .k b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -188,6 +190,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <div class="hero"><p id="hq"></p><div><b id="hn"></b></div><p class="m" id="hs"></p></div>
 <div class="kp" id="kp"></div>
 </section>
+<section id="scm" hidden><h2 id="cmh">Comissões</h2><div class="cmo"><div class="cmk" id="cmk" aria-live="polite"></div><p class="cma"><b>Valores previstos e brutos</b><span>A comissão acompanha o pagamento dos clientes: o que eles já pagaram entra como já paga, e o que falta pagar fica a receber.</span></p></div><div class="cx rol" id="cmw" style="padding:4px 0;margin-top:12px"><table id="cmt"></table></div><details class="cmd"><summary>Ver venda por venda</summary><div id="cml"></div></details><p class="m nota">Conta todas as vendas da campanha, desde 01/12/2026, seja qual for o período escolhido no filtro. Vale a medalha marcada pelo administrador. Sem ela, o painel calcula pela regra: Bronze 5%, Prata 10%, Ouro 15% e Diamante 20%.</p></section>
 <section id="sd"><h2 id="dh"></h2><div class="cx"><div class="mo" id="dm"></div></div><p class="m nota" id="dn"></p></section>
 </div>
 <div class="vista" id="v-regras" hidden>
@@ -360,7 +363,7 @@ const ATA = [['7 dias', () => [HOJE - 6, HOJE]], ['15 dias', () => [HOJE - 14, H
 const rc = (v) => 'R$ ' + new Intl.NumberFormat('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}).format(v);
 const emReais = (t) => { t = String(t).replace(/[R$\s]/g, ''); if (!t) return 0; if (!/^\d[\d.,]*$/.test(t)) return NaN; t = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : /\.\d{1,2}$/.test(t) ? t.replace(/\.(?=.*\.)/g, '') : t.replace(/\./g, ''); return Math.round(+t * 100) / 100; };
 const hojeL = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }, dBR = (x) => x.slice(8) + '/' + x.slice(5, 7) + '/' + x.slice(0, 4);
-const MED = [['b', 'Bronze', '#c07f4a', 5], ['p', 'Prata', '#c3c8ce', 10], ['o', 'Ouro', '#e6b93d', 15], ['d', 'Diamante', '#8fdcf0', 20], ['', 'Sem medalha', '', 0]];
+const MED = [['b', 'Bronze', '#c07f4a', 5], ['p', 'Prata', '#c3c8ce', 10], ['o', 'Ouro', '#e6b93d', 15], ['d', 'Diamante', '#8fdcf0', 20], ['', 'Pela regra', '', 0]];
 // comissão do vendedor: percentual da medalha sobre o valor da venda
 const pctM = (k) => MED.find((x) => x[0] === k)[3], comis = (v, k) => Math.round(v[3] * pctM(k)) / 100;
 // medalhas desenhadas em SVG: fita, disco e estrela; a de diamante leva a pedra no centro
@@ -373,10 +376,22 @@ const pgSit = (v) => { const x = pgDe(v), f = Math.max(0, v[3] - x.p); return !f
 const pgResumo = () => {
   const X = PGV.map(pgDe), val = soma(PGV, 3), pago = X.reduce((a, x) => a + x.p, 0), falta = PGV.reduce((a, v, i) => a + Math.max(0, v[3] - X[i].p), 0), du = X.filter((x) => x.t === 'd').length, si = X.filter((x) => x.t === 's').length, ni = PGV.filter(ING).length, sem = ni - du - si, at = PGV.filter((v) => pgSit(v)[1] === 'ruim').length;
   const prox = PGV.map((v, i) => [X[i].d, v]).filter(([d, v]) => d && d >= hojeL() && pgSit(v)[2] === 1).sort((a, b) => a[0] < b[0] ? -1 : 1)[0];
+  comis2();
   $('pgk').replaceChildren(...[['Vendas', nf.format(X.length), plural(ni, 'ingresso', 'ingressos') + ' e ' + plural(X.length - ni, 'de outro produto', 'de outros produtos')], ...(ni ? [['Pessoas no evento', nf.format(ni + du), plural(si, 'simples', 'simples') + ' e ' + plural(du, 'duplo', 'duplos') + (sem ? ', ' + sem + ' sem tipo, que conta como 1' : '')]] : []), ['Valor vendido', rc(val), 'Soma das vendas'], ['Já pago', rc(pago), pc(div(pago, val)) + ' do valor vendido'], ['Falta pagar', rc(falta), plural(PGV.filter((v) => pgSit(v)[2] < 3).length, 'venda em aberto', 'vendas em aberto')], ['Próximo pagamento', prox ? dBR(prox[0]).slice(0, 5) : '—', at ? plural(at, 'pagamento atrasado', 'pagamentos atrasados') : prox ? nomeV(prox[1]) : 'Nenhuma data marcada']].map(([t, v, x]) => { const k = el('div', null, 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', x, 'm')); return k; }));
-  if (!ADM) return; const PC = {}; let tc = 0; PGV.forEach((v, i) => { const c = comis(v, X[i].m), nv = B.closers[v[0]] || 'Sem closer do time'; if (c) { PC[nv] = (PC[nv] || 0) + c; tc += c; } }); const sm = X.filter((x, i) => !x.m && ING(PGV[i])).length;
+  if (!ADM) return; const PC = {}; let tc = 0; PGV.forEach((v) => { const z = COMV.get(B.vi[B.v.indexOf(v)]), c = z ? z.g + z.f : 0, nv = B.closers[v[0]] || 'Sem closer do time'; if (c) { PC[nv] = (PC[nv] || 0) + c; tc += c; } }); const sm = PGV.filter((v) => ING(v) && !COMV.has(B.vi[B.v.indexOf(v)])).length;
   const kc = el('div', null, 'k kc'), li = el('div', null, 'kcl'); Object.entries(PC).sort((a, b) => b[1] - a[1]).forEach(([a, b]) => { const p = el('p'); p.append(el('span', a), el('span', rc(b))); li.append(p); });
-  kc.append(el('span', 'Comissão dos vendedores', 'm'), el('b', rc(tc)), li, el('span', sm ? plural(sm, 'ingresso ainda sem medalha', 'ingressos ainda sem medalha') : 'Nenhum ingresso sem medalha', 'm')); $('pgk').append(kc);
+  kc.append(el('span', 'Comissão dos vendedores', 'm'), el('b', rc(tc)), li, el('span', sm ? plural(sm, 'ingresso de antes de 01/12 sem medalha', 'ingressos de antes de 01/12 sem medalha') : 'Nenhum ingresso sem medalha', 'm')); $('pgk').append(kc);
+};
+// comissões previstas: o administrador vê todos; o closer, só as dele
+let COMV = new Map();
+const comis2 = () => {
+  const C = PAG && PAG.com && PAG.com(); COMV = new Map(); $('scm').hidden = !C; if (!C) return;
+  Object.values(C).forEach((L) => L.forEach((x) => { if (x.v) COMV.set(x.v, x); }));
+  const G = PAG.cid.map((id, i) => [i, C[id] || []]).filter(([i, L]) => (!E.c || E.c & 1 << i)), T = G.flatMap(([i, L]) => L.map((x) => [i, x])), g = (L) => L.reduce((a, x) => a + x.g, 0), f = (L) => L.reduce((a, x) => a + x.f, 0), X = T.map((t) => t[1]);
+  $('cmh').textContent = ADM ? 'Comissões ' + (E.c ? quemC() : 'do time') : 'Sua comissão';
+  $('cmk').replaceChildren(...[['Comissão já paga', g(X), 'Sobre o que os clientes já pagaram'], ['Comissão a receber', f(X), 'Sobre o que os clientes ainda vão pagar']].map(([t, v, z]) => { const k = el('div', null, 'k'); k.append(el('span', t, 'm'), el('b', rc(Math.round(v * 100) / 100)), el('span', z, 'm')); return k; }));
+  $('cmw').hidden = G.length < 2; if (G.length > 1) { const l = ([n, L, c]) => [[n, rc(Math.round(g(L) * 100) / 100), rc(Math.round(f(L) * 100) / 100), rc(Math.round((g(L) + f(L)) * 100) / 100), String(L.length)], c]; tabela('cmt', ['Closer', 'Já paga', 'A receber', 'Total', 'Vendas'], [...G.filter(([i, L]) => L.length || B.closers[i] !== 'Closer desativado').map(([i, L]) => l([B.closers[i], L])), l([E.c ? 'Marcados' : 'Time', X, 't'])]); }
+  $('cml').replaceChildren(...(T.length ? T.map(([i, x]) => { const v = x.v && vendaDe(x.v), d = el('div', null, 'cml1'), md = MED.find((m) => m[0] === x.m); d.append(el('b', x.v ? v ? nomeV(v) : 'Venda fora do painel' : ADM && x.n || 'Mentoria'), el('b', rc(Math.round((x.g + x.f) * 100) / 100)), el('span', (x.v ? v ? prodV(v) + ', ' + rc(x.b) : '' : 'Mentoria, base de ' + rc(x.b)) + (G.length > 1 ? ' · ' + B.closers[i] : '')), el('span', md[1] + ' ' + md[3] + '%' + (x.a ? ', pela regra' : ', marcada')), el('span', 'Já paga: ' + rc(x.g)), el('span', 'A receber: ' + rc(x.f))); return d; }) : [el('p', 'Nenhuma venda com comissão ainda.', 'm')]));
 };
 const nomeV = (v) => NOMES[B.v.indexOf(v)] || (ADM ? 'Sem nome no Clint' : 'Nome não liberado');
 const prodV = nomeP, vendaDe = (id) => B.v[B.vi.indexOf(id)];
@@ -386,7 +401,7 @@ const ficha = (v) => {
   const campo = (t, c) => { const l = el('label', t); l.append(c); return l; }, inp = (tp, val) => { const i = el('input'); i.type = tp; i.value = val; return i; };
   const pg = inp('text', x.p ? rc(x.p).slice(3) : ''), dt = inp('date', x.d), ob = el('textarea', ADM ? x.o : ''); pg.inputMode = 'decimal'; pg.placeholder = '0,00'; pg.autocomplete = 'off'; ob.rows = 2; ob.maxLength = ADM ? 2000 : 400; ob.placeholder = ADM ? 'Escreva o que quiser' : 'Opcional';
   const tipos = [['s', 'Simples (1 pessoa)'], ['d', 'Duplo (2 pessoas)']].map(([k, t]) => { const l = el('label', null, 'tp'), i = inp('radio', k); i.name = 't' + id; i.checked = x.t === k; l.append(i, t); return [l, i]; });
-  q.append(el('b', nomeV(v)), el('span', prodV(v) + ' · ' + (B.closers[v[0]] || 'Sem closer do time') + ' · venda em ' + br(v[2]), 'm')); qv.append(el('b', rc(v[3])), sit); sm0.append(q, qv); const med = el('span', null, 'mdi'), poeMed = () => { const k = meds.find((t) => t[1].checked)[1].value; med.innerHTML = k ? medalha(k, id) : ''; med.hidden = !k; cm.replaceChildren(...(k ? [el('span', 'Comissão do vendedor, ' + pctM(k) + '%', 'm'), el('b', rc(comis(v, k)))] : [el('span', 'Marque uma medalha para calcular a comissão.', 'm')])); }; top.append(med); fs.append(el('legend', 'Tipo do ingresso'), ...tipos.map((t) => t[0]));
+  q.append(el('b', nomeV(v)), el('span', prodV(v) + ' · ' + (B.closers[v[0]] || 'Sem closer do time') + ' · venda em ' + br(v[2]), 'm')); qv.append(el('b', rc(v[3])), sit); sm0.append(q, qv); const med = el('span', null, 'mdi'), poeMed = () => { const k = meds.find((t) => t[1].checked)[1].value; med.innerHTML = k ? medalha(k, id) : ''; med.hidden = !k; cm.replaceChildren(...(k ? [el('span', 'Comissão do vendedor, ' + pctM(k) + '%', 'm'), el('b', rc(comis(v, k)))] : (() => { const z = COMV.get(id); return z && z.a ? [el('span', 'Prevista pela regra, ' + MED.find((t) => t[0] === z.m)[1] + ' ' + pctM(z.m) + '%', 'm'), el('b', rc(Math.round((z.g + z.f) * 100) / 100))] : [el('span', 'Marque uma medalha para calcular a comissão.', 'm')]; })())); }; top.append(med); fs.append(el('legend', 'Tipo do ingresso'), ...tipos.map((t) => t[0]));
   const mf = el('fieldset', null, 'mds'), meds = MED.map(([k, t, cor, pt]) => { const l = el('label', null, 'tp md'), i = inp('radio', k); i.name = 'm' + id; i.checked = x.m === k; l.append(i); if (cor) { const b = el('i'); b.style.background = cor; l.append(b); } l.append(pt ? t + ' ' + pt + '%' : t); return [l, i]; });
   const cm = el('p', null, 'cms'); mf.append(el('legend', 'Medalha de comissionamento'), ...meds.map((t) => t[0]), cm);
   const vals = el('div', null, 'pgn'), c1 = el('div'), c2 = el('div'); c1.append(el('span', 'Valor da venda', 'm'), el('b', rc(v[3]))); c2.append(el('span', 'Falta pagar', 'm'), falta); vals.append(c1, c2);
@@ -527,7 +542,7 @@ if (PAG && PAG.ment) {
   mentFiltra();
   $('mn').onclick = () => { MF.e = 0; MF.de = MF.ate = ''; mentFiltra(); const id = 'm' + Date.now(); PAG.mentS[id] = {n: '', c: '', d: hojeL(), v: 0, l: [], o: ''}; const f = mentFicha(id); $('ml').prepend(f); f.open = true; f.querySelector('input').focus(); };
 } else $('mmt').remove();
-if (PAG) { $('menu').classList.add(ADM ? 'dez' : 'onze'); $('pgx').textContent = (ADM ? 'O que você salva aqui vale na hora. O que os closers mudam só vale depois que você aprova; eles não veem a medalha, a comissão nem a sua observação. ' : 'Você pode mudar o tipo do ingresso, o valor pago e a data do próximo pagamento. A mudança só vale depois da aprovação do Marcel. ') + 'O valor da venda vem do Clint. As mentorias ficam fora desta lista.'; pedidos(); setInterval(() => { if (!document.hidden) pedidos(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pedidos(); }); } else $('mpg').remove(); if (!ADM) $('mpb').remove();
+if (PAG) { $('menu').classList.add(ADM ? 'dez' : 'onze'); $('pgx').textContent = (ADM ? 'O que você salva aqui vale na hora. O que os closers mudam só vale depois que você aprova; eles veem só a própria comissão, na Visão geral, e não veem a sua observação. ' : 'Você pode mudar o tipo do ingresso, o valor pago e a data do próximo pagamento. A mudança só vale depois da aprovação do Marcel. ') + 'O valor da venda vem do Clint. As mentorias ficam fora desta lista.'; pedidos(); setInterval(() => { if (!document.hidden) pedidos(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pedidos(); }); } else $('mpg').remove(); if (!ADM) $('mpb').remove();
 $('pcs').replaceChildren(...[['b', 'Bronze', '1 ou mais Premium', 'Tabela 1 ou superior'], ['p', 'Prata', '2 ou mais Premium', 'Tabela 2 ou superior'], ['o', 'Ouro', '4 ou mais Premium', 'Tabela 3 ou superior'], ['d', 'Diamante (Platinum)', '6 ou mais Premium', 'Tabela 4']].map(([k, t, q, tb]) => { const c = el('div', null, 'k pc'), i = el('span', null, 'mdi'), d = el('div'); i.innerHTML = medalha(k, 'regras' + k); d.append(el('span', t), el('b', pctM(k) + '%'), el('span', q, 'm'), el('span', tb, 'm')); c.append(i, d); return c; }));
 let JOK = false;
 const regras = async () => {
@@ -739,7 +754,7 @@ const segue = async () => {
   if (eu.estado !== 'aprovado' || !eu.tudo && !eu.closers.length) return espera('Aguardando aprovação', 'Seu cadastro foi recebido. Assim que for aprovado, o painel aparece aqui.');
   const base = JSON.parse((await ler('base/painel')).j);
   const meus = eu.tudo ? base.ids : eu.closers, DD = Object.fromEntries(await Promise.all(meus.map(async (i) => [i, await ler('dados/' + i)]))), pag = {adm: false, ids: {}, dados: {}, pend: {}, cid: []};
-  const junta = () => meus.forEach((i) => { pag.ids[i] = JSON.parse(DD[i].ids || '[]'); Object.assign(pag.dados, JSON.parse(DD[i].pg || '{}')); }); junta();
+  const junta = () => meus.forEach((i) => { pag.ids[i] = JSON.parse(DD[i].ids || '[]'); Object.assign(pag.dados, JSON.parse(DD[i].pg || '{}')); }); junta(); pag.com = () => eu.tudo ? null : Object.fromEntries(meus.map((i) => [i, JSON.parse(DD[i].com || '[]')]));
   pag.relê = async () => { for (const i of meus) DD[i] = await ler('dados/' + i); junta(); };
   pag.lista = () => consulta('uid', S.uid);
   pag.envia = (venda, para, recado, closer) => grava([{...doc('pedidos/' + crypto.randomUUID(), {uid: S.uid, nome: eu.nome, closer, venda, para: JSON.stringify(para), recado, resposta: '', estado: 'pendente'}), updateTransforms: [{fieldPath: 'criado', setToServerValue: 'REQUEST_TIME'}], currentDocument: {exists: false}}]);
@@ -761,6 +776,34 @@ const importa = async (cfg) => {
   const {nomes, ...base} = q.base;
   await grava([doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i]), ids: JSON.stringify(q.vendas[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/vendas', {j: JSON.stringify(q.vendas)}), doc('config/mentbase', {j: JSON.stringify(q.ment)}), ...(q.quitar ? [doc('config/quitar', {j: JSON.stringify(q.quitar)})] : []), doc('config/jogo', {j: '[]'}), ...q.regras.map((j, i) => doc('base/regra' + (i + 1), {j})), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
 };
+// comissão prevista de cada closer. Vale a medalha marcada; sem ela, a regra da campanha (01/12/2026 a 25/02/2027):
+// a posição da pessoa Premium no mês dá o nível, o preço limita a tabela, e só sobe quem já tem 10% de entrada paga
+const PCT = {b: 5, p: 10, o: 15, d: 20}, CAMP = ['2026-12-01', '2027-02-25'];
+const comissoes = (base, docs, ids, dados, ment) => {
+  const R = {}, cent = (x) => Math.round(x * 100) / 100, dia = (n) => new Date(Date.parse(base.min + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10), nomeI = {};
+  const faixa = (v, L) => v >= L[2] ? 4 : v >= L[1] ? 3 : v >= L[0] ? 2 : 1;
+  base.ids.forEach((i) => {
+    if (i === 'x') return; const o = docs[i].lido || (docs[i].lido = JSON.parse(docs[i].j)), L = []; nomeI[o.nome] = i; let mes = '', n = 0;
+    o.v.map((v, k) => [v, ids[i][k], dia(v[1])]).filter(([v]) => v[4] !== 16 && !(v[4] & 64)).sort((a, b) => a[0][1] - b[0][1]).forEach(([v, id, d]) => {
+      const x = dados[id] || {}, camp = d >= CAMP[0] && d <= CAMP[1], pr = v[4], val = v[2], pago = Math.min(val, x.p || 0); let k = '', pes = 0;
+      if (camp) {
+        if (d.slice(0, 7) !== mes) { mes = d.slice(0, 7); n = 0; }
+        const pos = n + 1, nv = pos >= 6 ? 4 : pos >= 4 ? 3 : pos >= 2 ? 2 : 1; let tb = 0;
+        if (pr & 2) { pes = x.t === 'd' ? 2 : 1; tb = x.t === 's' ? faixa(val, [9500, 10970, 14300]) : faixa(val, [15800, 18490, 22900]); }
+        else if (pr & 32) { const pre = val >= 24000; pes = pre ? 2 : 1; tb = faixa(val, pre ? [26000, 28000, 30000] : [14000, 16000, 18000]); }
+        else if (pr & 256) { pes = val >= 9000 ? 1 : .5; tb = 1; }
+        else if (pr & 13) tb = 1;
+        if (tb) k = ' bpod'[Math.min(nv, tb)];
+        if (pago >= val * .1) n += pes;
+      }
+      if (x.m) k = x.m; if (k) L.push({v: id, m: k, a: x.m ? 0 : 1, b: val, g: cent(pago * PCT[k] / 100), f: cent((val - pago) * PCT[k] / 100)});
+    });
+    R[i] = L;
+  });
+  // mentoria: sempre Bronze, sobre no máximo R$ 160.000
+  ment.forEach((x) => { if (x.x || !x.v || !x.d || x.d < CAMP[0] || x.d > CAMP[1]) return; const c = x.c === 'Matheus Fogaça' && x.d < '2026-12-15' || x.c === 'Mauricio Grassi' && x.d < '2026-12-10' ? 'Closer desativado' : x.c, i = nomeI[c]; if (!i) return; const b = Math.min(160000, x.v), pg = Math.min(1, x.l.reduce((a, z) => a + (z.k || 0) * z.v, 0) / x.v), t = b * .05; R[i].push({v: '', n: x.n, d: x.d, m: 'b', a: 1, b, g: cent(t * pg), f: cent(t - t * pg)}); });
+  return R;
+};
 const administra = async (cfg) => {
   await importa(cfg); const b = await ler('base/painel');
   if (!b) return espera('Falta ativar o painel', 'Você entrou como administrador, mas os dados ainda não foram carregados. Abra o link de ativação completo.');
@@ -768,8 +811,8 @@ const administra = async (cfg) => {
   const [vd, pd, mb, ms] = await Promise.all(['config/vendas', 'config/pagamentos', 'config/mentbase', 'config/mentorias'].map(ler)), parte = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, JSON.parse(v)]));
   const mescla = (c, id, x) => grava([{...doc(c, {[id]: JSON.stringify(x)}), updateMask: {fieldPaths: ['`' + id + '`']}}]);
   const ids = vd && JSON.parse(vd.j), dados = parte(pd), onde = (id) => Object.keys(ids).find((i) => ids[i].includes(id));
-  // cópia que cada closer lê: só tipo, valor pago e data; medalha, comissão e observação ficam com o administrador
-  const copia = (i, D) => JSON.stringify(Object.fromEntries(ids[i].filter((k) => D[k]).map((k) => [k, {t: D[k].t, p: D[k].p, d: D[k].d}]))), docPg = (i, D) => ({...doc('dados/' + i, {pg: copia(i, D), ids: JSON.stringify(ids[i])}), updateMask: {fieldPaths: ['pg', 'ids']}, currentDocument: {exists: true}});
+  // cópia que cada closer lê: tipo, valor pago, data e a comissão dele; a observação fica com o administrador
+  const copia = (i, D) => JSON.stringify(Object.fromEntries(ids[i].filter((k) => D[k]).map((k) => [k, {t: D[k].t, p: D[k].p, d: D[k].d}]))), mentT = () => { const bm = mb ? JSON.parse(mb.j) : []; return [...new Set([...bm.map((x) => x.id), ...Object.keys(mentS).filter((k) => k[0] !== '_')])].map((k) => mentS[k] || bm.find((x) => x.id === k)).filter((x) => x && x.l); }, comT = (D) => comissoes(base, docs, ids, D, mentT()), comI = (i, C) => JSON.stringify((C[i] || []).map((x) => { const {n, ...y} = x; return y; })), docPg = (i, D, C) => ({...doc('dados/' + i, {pg: copia(i, D), ids: JSON.stringify(ids[i]), com: comI(i, C || comT(D))}), updateMask: {fieldPaths: ['pg', 'ids', 'com']}, currentDocument: {exists: true}});
   const grv = (id, x, mais) => { const i = onde(id), D = {...dados, [id]: x}; return grava([{...doc('config/pagamentos', {[id]: JSON.stringify(x)}), updateMask: {fieldPaths: ['`' + id + '`']}}, ...(i ? [docPg(i, D)] : []), ...(mais || [])]); };
   const resolve = (x, estado, resposta) => ({...doc('pedidos/' + x.id, {estado, resposta}), updateMask: {fieldPaths: ['estado', 'resposta']}, currentDocument: {updateTime: x.versao}});
   const docs = Object.fromEntries(await Promise.all(base.ids.map(async (i) => [i, await ler('dados/' + i)])));
@@ -785,8 +828,8 @@ const administra = async (cfg) => {
     await grava([...(Object.keys(nv).length ? [junto('config/pagamentos', nv)] : []), ...(Object.keys(nm).length ? [junto('config/mentorias', nm)] : []), doc('config/quitado', {id: Q.id, ...(so2 ? {antes: qf.antes || ''} : {}), [so2 ? 'antes2' : 'antes']: JSON.stringify({pagamentos: so(dados, nv), mentorias: so(mentS, nm)})})]);
     Object.assign(dados, nv); Object.assign(mentS, nm);
   }
-  if (ids) { const w = base.ids.filter((i) => docs[i].ids !== JSON.stringify(ids[i]) || (docs[i].pg || '{}') !== copia(i, dados)).map((i) => docPg(i, dados)); if (w.length) await grava(w); }
-  const pag = vd && {adm: true, docs, cid: [], pend: {}, ids, dados, salva: grv, lista: () => consulta('estado', 'pendente'), aprova: (x, novo) => grv(x.venda, novo, [resolve(x, 'aprovado', '')]), recusa: (x, m) => grava([resolve(x, 'recusado', m)]), ment: mb && JSON.parse(mb.j), mentS, salvaM: (id, x) => mescla('config/mentorias', id, x)};
+  if (ids) { const C = comT(dados), w = base.ids.filter((i) => docs[i].ids !== JSON.stringify(ids[i]) || (docs[i].pg || '{}') !== copia(i, dados) || (docs[i].com || '[]') !== comI(i, C)).map((i) => docPg(i, dados, C)); if (w.length) await grava(w); }
+  let comV = ids ? comT(dados) : {}; const pag = vd && {adm: true, docs, cid: [], pend: {}, ids, dados, salva: grv, lista: () => consulta('estado', 'pendente'), aprova: (x, novo) => grv(x.venda, novo, [resolve(x, 'aprovado', '')]), recusa: (x, m) => grava([resolve(x, 'recusado', m)]), ment: mb && JSON.parse(mb.j), mentS, com: () => comT(dados), salvaM: async (id, x) => { await mescla('config/mentorias', id, x); if (id[0] === '_' || !ids) return; const a = mentS[id]; mentS[id] = x; const C = comT(dados), w = base.ids.filter((i) => comI(i, C) !== comI(i, comV)); comV = C; try { if (w.length) await grava(w.map((i) => docPg(i, dados, C))); } catch (e) { mentS[id] = a; throw e; } }};
   await monta(base, base.ids, true, true, pag); $('bac').hidden = false; $('bac').onclick = () => { $('da').showModal(); acessos(nomes); }; acessos(nomes).catch(() => {});
 };
 const EST = {pendente: 'Aguardando sua aprovação', aprovado: 'Acesso liberado', recusado: 'Sem acesso'};
