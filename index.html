@@ -306,7 +306,7 @@ const calc = (c, de, ate) => {
   const pd = (i) => (x) => ok(x) && (!E.p || x[i] & E.p);
   // o evento limita só as vendas do funil dele; os outros funis marcados entram com todas as vendas do período
   const ev = (m, f) => !E.e || m & E.e || !(fe & 1 << f);
-  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter((v) => { const x = diaEv(v); return vPib(v) === soPib && doC(v) && (soPib || !E.f || E.f & 1 << v[1]) && x >= de && x <= ate && (!E.p || v[5] & E.p); }).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
+  const R = B.r.filter(pd(8)).filter((r) => r[3] !== 0 || ev(r[9], r[1])), F = B.f.filter(ok).length, V = B.v.filter((v) => { const x = diaEv(v); return vPib(v) === soPib && doC(v) && (soPib || !E.f || E.f & 1 << v[1] || v[6] & E.e) && x >= de && x <= ate && (!E.p || v[5] & E.p); }).filter((v) => ev(v[6], v[1])), s = B.sit.map((_, i) => R.filter((r) => r[3] === i).length);
   const VC = V.filter((v) => contaC(v[5])); s[0] = VC.length;
   const RT = R.filter((r) => soPib || r[3] !== 0 || r[8] !== PB), [tq, tm, td] = [7, 12, 6].map((i) => RT.filter((r) => r[i] != null).map((r) => r[i])), tg = RT.filter((r) => r[3] === 0 && r[6] != null).map((r) => r[6]);
   const W = B.w.filter((w) => c !== -1 && doC(w) && w[1] >= de && w[1] <= ate).map((w) => w[2]);
@@ -619,7 +619,7 @@ const pib = () => {
 const pinta = () => {
   const g = calc(SEL(), E.de, E.ate), dias = E.ate - E.de + 1;
   $('de').value = iso(E.de); $('ate').value = iso(E.ate); FILTROS.forEach((f) => f());
-  const EA = evSel(), EO = evOutros(), vd = E.p || EA; $('ne').hidden = !EA; if (EA) $('ne').textContent = bits(E.e, EVS.length).map((i) => EVS[i]).map((x) => x.nome + ': ingressos vendidos no funil ' + B.funis[x.funil] + ', com vendas de ' + br(n(x.de)) + ' a ' + br(n(x.ate)) + (B.v.some((v) => v[6] & 1 << EVS.indexOf(x) && v[2] < n(x.de)) ? ', mais as compras anteriores de quem vai neste evento' : '') + '. Leads e reuniões contam a partir de ' + br(n(x.de)) + '. As vendas de outros eventos ficam de fora.').join(' ') + (EO ? ' Em ' + EO + ' entram todas as vendas, leads e reuniões do período.' : '');
+  const EA = evSel(), EO = evOutros(), vd = E.p || EA; $('ne').hidden = !EA; if (EA) $('ne').textContent = bits(E.e, EVS.length).map((i) => EVS[i]).map((x) => x.nome + ': ingressos vendidos no funil ' + B.funis[x.funil] + (B.v.some((v) => v[6] & 1 << EVS.indexOf(x) && v[1] !== x.funil) ? ', mais os deste evento lançados em outro funil' : '') + ', com vendas de ' + br(n(x.de)) + ' a ' + br(n(x.ate)) + (B.v.some((v) => v[6] & 1 << EVS.indexOf(x) && v[2] < n(x.de)) ? ', mais as compras anteriores de quem vai neste evento' : '') + '. Leads e reuniões contam a partir de ' + br(n(x.de)) + '. As vendas de outros eventos ficam de fora.').join(' ') + (EO ? ' Em ' + EO + ' entram todas as vendas, leads e reuniões do período.' : '');
   [...$('atalhos').children].forEach((b, i) => { const [x, y] = ATA[i][1](); b.setAttribute('aria-pressed', x === E.de && y === E.ate); });
   const quem = quemC(), quando = br(E.de) + ' a ' + br(E.ate), es = B.prod.filter((_, i) => E.p & 1 << i);
   $('hq').textContent = vd ? 'Vendas ' + quem + (EA ? ' para o ' + EA.curto + (EO ? ', mais ' + EO : '') : '') + ', ' + quando + (!E.p ? '' : ': ' + (es.length === 1 ? es[0] : es.length + ' produtos')) : 'Conversão ' + quem + ', ' + quando;
