@@ -246,7 +246,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <p class="m nota"><b>Quente:</b> de quando o lead entrou na coluna Quente até virar venda ou perdido.<br><b>Morna:</b> de quando entrou na coluna Morna até virar venda ou perdido.<br><b>Geral:</b> da reunião realizada até virar venda ou perdido, tenha passado ou não por essas colunas.<br><b>Venda:</b> da reunião realizada até a venda, só de quem comprou.</p><p class="m nota">Média de tempo, com a quantidade de leads entre parênteses. Quem ainda está em Quente ou Morna também conta, com o tempo até a última leitura do Clint. <span id="va"></span></p></section>
 </div>
 <div class="vista" id="v-evolucao" hidden>
-<section><h2 id="ht"></h2><div class="cx"><div class="cols" id="cols"></div></div></section>
+<section><h2 id="ht"></h2><div class="cx"><div class="cols" id="cols"></div></div><p class="m nota">Mesmo critério da tela inicial: a data da reunião realizada ou, sem ela, a de entrada em Quente ou Morna.</p></section>
 <section><h2 id="hv"></h2><div class="cx"><div class="cols" id="colv"></div></div><p class="m nota">Vendas com ou sem reunião, pela data em que entraram na coluna Venda Ganha.</p></section>
 </div>
 <div class="vista" id="v-perdas" hidden>
@@ -261,12 +261,12 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <section><h2>Quentes e mornos por closer, agora</h2><p class="m dicao">Meta de tempo na coluna para não perder a venda: Quente, até 4 dias. Morna, até 7 dias.</p><div class="qm" id="qm"></div><p class="m nota">Mostra quem está em cada coluna na data da leitura, sem considerar o período. O tempo conta desde a última entrada do cartão na coluna.</p></section>
 </div>
 <details><summary>Como os números são calculados</summary>
-<p>Reunião realizada é a que tem o campo Data Reunião preenchido, já passou da data e não foi marcada como no-show (coluna Não Compareceu) nem reagendada. Cada negócio conta uma vez, na data da reunião.</p>
-<p>Não entram as que continuam em Reunião Agendada depois da data, as canceladas antes da hora e os negócios sem Data Reunião.</p>
+<p>Reunião realizada é a que tem o campo Data Reunião preenchido, já passou da data e não foi marcada como no-show (coluna Não Compareceu) nem reagendada. Também conta o negócio que entrou em Negociação Quente ou Negociação Morna sem reunião realizada registrada: nesse caso vale a data da primeira entrada na coluna. Cada negócio conta uma vez.</p>
+<p>Não entram as que continuam em Reunião Agendada depois da data, as canceladas antes da hora e os negócios sem Data Reunião que foram direto para perdido ou para outra coluna. Também não contam os cartões movidos em massa (vinte ou mais no mesmo minuto), os que voltaram de Venda Ganha e os cartões repetidos de quem já tem a reunião em outro cartão.</p>
 <p>A reunião é do closer que moveu o cartão depois dela. Se quem moveu não é um dos seis closers, ela vai para o dono atual do negócio.</p>
 <p>A data da venda é a do dia em que o cartão entrou na coluna Venda Ganha. Se saiu e voltou, vale a primeira entrada. Só quando não há registro da coluna vale a data do status Ganho.</p>
 <p>No filtro Evento, o 8º Clube de Negócios Hotéis e Resorts conta os ingressos vendidos no funil Clube H&amp;R de 26/11 a 24/02: as vendas indicadas pelo administrador e todas as novas desde 23/12. Uma compra feita antes de 26/11 por quem vai neste evento também conta, desde o primeiro dia dele. Leads contam pela data de entrada e reuniões pela data em que aconteceram, sempre a partir de 26/11. Reuniões que viraram venda de outro evento não entram.</p>
-<p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Nas listas de reuniões, a data é a da reunião. Os nomes só aparecem para quem tem esse acesso liberado.</p>
+<p>A lista de clientes mostra o valor e o produto registrados no negócio do Clint. Nas listas de reuniões, a data é a da reunião ou, sem ela, a de entrada em Quente ou Morna. Os nomes só aparecem para quem tem esse acesso liberado.</p>
 <p>O período escolhe as reuniões pela data em que aconteceram. A situação de cada uma é a da data da leitura.</p>
 <p>Em Quente agora e Em Morna agora são o total de cartões abertos em cada coluna do Clint na hora da leitura. Não mudam com o período; mudam com closer, funil e produto.</p>
 <p>Na Velocidade entram as reuniões realizadas do período que viraram venda, viraram lead perdido ou continuam em Quente ou Morna. Quem está em aberto em outra coluna, como Repescagem ou Em contato, não entra. Perda é a entrada definitiva em Desqualificado ou o status Perdido, o que veio primeiro. Se o lead entrou na coluna mais de uma vez, vale a primeira.</p>
