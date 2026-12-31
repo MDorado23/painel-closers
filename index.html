@@ -150,12 +150,17 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 @media (min-width:1101px){.menu.dez{grid-template-columns:repeat(7,minmax(0,1fr))}.menu.dez a{padding-left:14px;padding-right:12px}}
 @media (max-width:640px){.menu.dez a:last-child{grid-column:1/-1;min-height:0;display:flex;align-items:center;justify-content:start}}
 .qc .mt{justify-self:start;font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:99px;margin:6px 0 4px;white-space:nowrap}.qc .mt.no{background:#3a1c17;color:#f3a995}.qc .mt.ok{background:#1b2e1f;color:#a5d6a7}
+.topE{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-width:0}.tpm{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 16px 12px 12px;border:1px solid #6b5628;border-radius:20px;background:radial-gradient(120% 160% at 100% 50%,rgba(216,178,90,.2),transparent 58%),var(--p1)}.tpm[hidden],.tpm.fora{display:none}.avl{position:relative;flex:none;width:112px;height:112px;display:grid;place-items:center}.lou{position:absolute;inset:0;width:100%;height:100%;fill:var(--au)}.tpm .av{width:80px;height:80px;border-radius:50%;padding:3px;background:linear-gradient(150deg,#f0d694,#cfa348 62%,#a97e2c)}.tpm .av img,.tpm .av span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--bg);background:var(--p2)}.tpm .av span{display:grid;place-items:center;font-size:25px;color:var(--au2)}.tpt{display:grid;gap:2px;min-width:0;flex:1}.tpt b{font-weight:500;font-size:20px;line-height:1.2;overflow-wrap:anywhere}.tpt .tl{color:var(--au2);font-size:14px;font-weight:500}.tro{flex:none;width:70px;height:74px;overflow:visible}.est{transform-box:fill-box;transform-origin:center}
+@media (max-width:640px){.topE,.tpm{width:100%}.tpm{gap:10px;padding:10px 12px 10px 8px}.avl{width:100px;height:100px}.tpm .av{width:71px;height:71px}.tpt b{font-size:18px}.tro{width:58px;height:62px}}
+@media (prefers-reduced-motion:no-preference){.bri{animation:bri 4.5s ease-in-out infinite}.est{animation:est 2.6s ease-in-out infinite}.e2{animation-delay:.8s}.e3{animation-delay:1.6s}@keyframes bri{0%,55%{transform:translateX(0)}85%,100%{transform:translateX(74px)}}@keyframes est{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}}
+.ft{display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 14px;align-items:center}.us>.ft{display:grid}.ft img{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block}.ft>div{display:grid;gap:8px;min-width:0}.ft label{display:grid;gap:6px;font-size:13px;color:var(--mu)}.ft .lk{justify-self:start;font-size:14px}
+.aj{justify-items:center}.pal{width:260px;height:260px;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:var(--p2);border:2px solid var(--au)}.pal img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}.aj label{display:grid;gap:6px;font-size:13px;color:var(--mu);width:100%}.aj input[type=range]{width:100%;height:32px;accent-color:var(--au)}.aj .ln{width:100%}
 </style>
 </head>
 <body>
 <section class="ent" id="ent" aria-live="polite"><div id="entc"><h1>Desempenho dos closers</h1><p class="m">Carregando.</p></div></section>
 <main class="pg" id="pg" hidden>
-<header class="topo"><div><h1>Desempenho dos closers</h1></div><div class="quem"><p class="m" id="lido"></p><button class="bo s" type="button" id="bac" hidden>Acessos</button><button class="bo s" type="button" id="bsa">Sair</button></div></header>
+<header class="topo"><div class="topE"><div class="tpm" id="tp" hidden><div class="avl"><svg class="lou" viewBox="0 0 120 120" aria-hidden="true"><g><ellipse cx="35.1" cy="106.8" rx="8.2" ry="3.3" transform="rotate(180 35.1 106.8)"/><ellipse cx="21.2" cy="96.1" rx="8.2" ry="3.3" transform="rotate(199 21.2 96.1)"/><ellipse cx="11.6" cy="81.6" rx="8.2" ry="3.3" transform="rotate(218 11.6 81.6)"/><ellipse cx="7.2" cy="64.6" rx="8.2" ry="3.3" transform="rotate(237 7.2 64.6)"/><ellipse cx="8.6" cy="47.2" rx="8.2" ry="3.3" transform="rotate(256 8.6 47.2)"/><ellipse cx="15.6" cy="31.1" rx="8.2" ry="3.3" transform="rotate(275 15.6 31.1)"/><ellipse cx="27.4" cy="18.2" rx="8.2" ry="3.3" transform="rotate(294 27.4 18.2)"/></g><g transform="matrix(-1 0 0 1 120 0)"><ellipse cx="35.1" cy="106.8" rx="8.2" ry="3.3" transform="rotate(180 35.1 106.8)"/><ellipse cx="21.2" cy="96.1" rx="8.2" ry="3.3" transform="rotate(199 21.2 96.1)"/><ellipse cx="11.6" cy="81.6" rx="8.2" ry="3.3" transform="rotate(218 11.6 81.6)"/><ellipse cx="7.2" cy="64.6" rx="8.2" ry="3.3" transform="rotate(237 7.2 64.6)"/><ellipse cx="8.6" cy="47.2" rx="8.2" ry="3.3" transform="rotate(256 8.6 47.2)"/><ellipse cx="15.6" cy="31.1" rx="8.2" ry="3.3" transform="rotate(275 15.6 31.1)"/><ellipse cx="27.4" cy="18.2" rx="8.2" ry="3.3" transform="rotate(294 27.4 18.2)"/></g></svg><div class="av" id="tpa"></div></div><div class="tpt" id="tpt"></div><svg class="tro" viewBox="0 0 80 84" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e6b0"/><stop offset=".5" stop-color="#d8a944"/><stop offset="1" stop-color="#94691d"/></linearGradient><clipPath id="ct"><path d="M20 12h40v16c0 14-8 24-20 24S20 42 20 28z"/></clipPath></defs><path d="M20 18H8c0 15 5 23 15 25M60 18h12c0 15-5 23-15 25" fill="none" stroke="url(#gt)" stroke-width="4.500" stroke-linecap="round"/><path d="M36 50h8v13h-8z" fill="#a97e2c"/><path d="M28 62h24l3 8H25z" fill="url(#gt)"/><rect x="20" y="70" width="40" height="9" rx="2.500" fill="#5b4316"/><path d="M20 12h40v16c0 14-8 24-20 24S20 42 20 28z" fill="url(#gt)"/><rect x="17" y="8" width="46" height="6" rx="3" fill="#f8e6b0"/><g clip-path="url(#ct)"><path class="bri" d="M8 6h9L5 56h-9z" fill="#fff" opacity=".6"/></g><path d="M40 19l3.200 6.500 7.200 1-5.200 5 1.200 7.200-6.400-3.400-6.400 3.400 1.200-7.200-5.200-5 7.200-1z" fill="#6b4a10"/><g fill="#f8e6b0"><path class="est" d="M71 1l1.500 4.500L77 7l-4.500 1.500L71 13l-1.500-4.500L65 7l4.500-1.500z"/><path class="est e2" d="M8 3l1.100 3.400L12.500 7.500 9.100 8.600 8 12 6.900 8.600 3.500 7.500l3.400-1.100z"/><path class="est e3" d="M72 50l1.100 3.400 3.400 1.100-3.400 1.100L72 59l-1.100-3.400-3.400-1.100 3.400-1.100z"/></g></svg></div><h1>Desempenho dos closers</h1></div><div class="quem"><p class="m" id="lido"></p><button class="bo s" type="button" id="bac" hidden>Acessos</button><button class="bo s" type="button" id="bft" hidden>Fotos</button><button class="bo s" type="button" id="bsa">Sair</button></div></header>
 <nav class="menu" id="menu" aria-label="Tipos de análise">
 <a href="#geral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Visão geral</a>
 <a href="#comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h5M4 12h5M4 16h5M15 8h5M15 12h5M15 16h5"/></svg>Comparar períodos</a>
@@ -270,6 +275,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 <dialog id="dl" aria-labelledby="dlt"><div class="dt0"><div><span><h2 id="dlt"></h2><p class="m" id="dls"></p></span><button class="fe" id="dlf" type="button" aria-label="Fechar">×</button></div>
 <p class="sn" id="sl" hidden>Os nomes dos clientes não estão liberados para o seu acesso.</p>
 <div class="tot3" id="lt" hidden></div><p class="m tnt" id="ltn" hidden></p><label>Ordenar por<select id="so"></select></label></div><ul class="lv" id="lv"></ul></dialog>
+<dialog id="df" aria-labelledby="dft"><div class="dt0"><div><span><h2 id="dft">Fotos dos closers</h2><p class="m">Escolha de quem é cada foto. A do primeiro lugar em valor vendido no mês anterior aparece na tela inicial durante o mês todo.</p></span><button class="fe" id="dff" type="button" aria-label="Fechar">×</button></div></div><div class="us" id="fl"></div></dialog>
 <dialog id="da" aria-labelledby="dat"><div class="dt0"><div><span><h2 id="dat">Acessos ao painel</h2><p class="m" id="das"></p></span><button class="fe" id="daf" type="button" aria-label="Fechar">×</button></div></div><div class="us" id="us"></div></dialog>
 <div id="dica" hidden></div>
 <script>
@@ -726,7 +732,7 @@ const datasC = () => {
 $('atc').append(...NC.map(([t, f]) => { const b = el('button', t); b.type = 'button'; b.onclick = () => { [E.a, E.b] = f(); $('erc').hidden = true; compara(); }; return b; }));
 const abre = () => {
   const ks = [...$('menu').children].map((a) => a.hash.slice(1)), k = ks.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'geral'; E.v = k;
-  ks.forEach((x, i) => { $('v-' + x).hidden = x !== k; if (x === k) $('menu').children[i].setAttribute('aria-current', 'page'); else $('menu').children[i].removeAttribute('aria-current'); });
+  ks.forEach((x, i) => { $('v-' + x).hidden = x !== k; if (x === 'geral') $('tp').classList.toggle('fora', x !== k); if (x === k) $('menu').children[i].setAttribute('aria-current', 'page'); else $('menu').children[i].removeAttribute('aria-current'); });
   const semData = k === 'comparar' || k === 'carteira'; document.querySelectorAll('.dt').forEach((e) => { e.hidden = semData; }); $('atalhos').hidden = semData; if (semData) $('erro').hidden = true; document.querySelector('.filtros').hidden = k === 'regras' || k === 'mentorias'; if (k === 'regras') regras();
 };
 $('menu').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); history.replaceState(null, '', a.hash); abre(); };
@@ -815,7 +821,7 @@ const segue = async () => {
 };
 const monta = async (base, ids, tudo, comNomes, pag) => {
   const D = await Promise.all(ids.map(async (id) => [id, JSON.parse(((pag && pag.docs || {})[id] || await ler('dados/' + id)).j), comNomes ? JSON.parse((await ler('nomes/' + id)).j) : null]));
-  const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = []; B.vi = []; B.k = []; B.regra = (n) => ler('base/regra' + n);
+  topo(base).catch(() => {}); const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = []; B.vi = []; B.k = []; B.regra = (n) => ler('base/regra' + n);
   D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; if (pag && c >= 0) pag.cid[c] = id; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => { N.push(n ? n[i] : null); if (pag) B.vi.push(pag.ids[id][i]); }); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); (o.k || []).forEach((x, i) => B.k.push([c, n && n[o.v.length + o.r.length + i] || 'Nome não liberado', ...x])); });
   painel(B, N, tudo, pag); $('ent').hidden = true; $('pg').hidden = false;
 };
@@ -825,7 +831,8 @@ const importa = async (cfg) => {
   if (!a || !chave || cfg && cfg.versao === a.v && !CHAVE) return;
   let q; try { const k = await crypto.subtle.importKey('raw', b64(chave), 'AES-GCM', false, ['decrypt']); q = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(a.i)}, k, b64(a.c)))); } catch (e) { if (cfg) return; throw new Error('O link de ativação não confere. Abra o link completo que você recebeu.'); }
   const {nomes, ...base} = q.base;
-  await grava([doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i]), ids: JSON.stringify(q.vendas[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/vendas', {j: JSON.stringify(q.vendas)}), doc('config/mentbase', {j: JSON.stringify(q.ment)}), ...(q.quitar ? [doc('config/quitar', {j: JSON.stringify(q.quitar)})] : []), doc('config/medalha', {j: JSON.stringify(q.med || {})}), doc('config/jogo', {j: '[]'}), ...q.regras.map((j, i) => doc('base/regra' + (i + 1), {j})), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
+  const semF = q.fotos && !(await ler('config/fotos'));
+  await grava([...(semF ? [doc('config/fotos', {j: JSON.stringify(q.fotos)})] : []), doc('base/painel', {j: JSON.stringify(base)}), ...base.ids.flatMap((i) => [doc('dados/' + i, {j: JSON.stringify(q.dados[i]), ids: JSON.stringify(q.vendas[i])}), doc('nomes/' + i, {j: JSON.stringify(q.nomes[i])})]), doc('config/closers', {j: JSON.stringify(nomes)}), doc('config/vendas', {j: JSON.stringify(q.vendas)}), doc('config/mentbase', {j: JSON.stringify(q.ment)}), ...(q.quitar ? [doc('config/quitar', {j: JSON.stringify(q.quitar)})] : []), doc('config/medalha', {j: JSON.stringify(q.med || {})}), doc('config/jogo', {j: '[]'}), ...q.regras.map((j, i) => doc('base/regra' + (i + 1), {j})), doc('config/importacao', {chave, versao: a.v})]); guarda('ativa', null); CHAVE = '';
 };
 // so = visão igual à do administrador, sem gravar nada: as regras do banco também recusam qualquer escrita
 const administra = async (cfg, so) => {
@@ -854,7 +861,47 @@ const administra = async (cfg, so) => {
   }
   if (ids && !so) { const w = base.ids.filter((i) => docs[i].ids !== JSON.stringify(ids[i]) || (docs[i].pg || '{}') !== copia(i, dados)).map((i) => docPg(i, dados)); if (w.length) await grava(w); }
   const pag = vd && {adm: true, so: !!so, med: mdd ? JSON.parse(mdd.j) : {}, docs, cid: [], pend: {}, ids, dados, salva: grv, lista: () => consulta('estado', 'pendente'), aprova: (x, novo) => grv(x.venda, novo, [resolve(x, 'aprovado', '')]), recusa: (x, m) => grava([resolve(x, 'recusado', m)]), ment: mb && JSON.parse(mb.j), mentS, salvaM: (id, x) => mescla('config/mentorias', id, x)};
-  await monta(base, base.ids, true, true, pag); if (so) return; $('bac').hidden = false; $('bac').onclick = () => { $('da').showModal(); acessos(nomes); }; acessos(nomes).catch(() => {});
+  await monta(base, base.ids, true, true, pag); if (so) return; $('bft').hidden = false; $('bft').onclick = () => { $('df').showModal(); fotos(base, nomes).catch((e) => { $('fl').replaceChildren(p(e.message, 'erro')); }); }; $('bac').hidden = false; $('bac').onclick = () => { $('da').showModal(); acessos(nomes); }; acessos(nomes).catch(() => {});
+};
+// Top do mês: quem ficou em 1º em valor vendido no mês anterior. O gerador manda só o nome por mês; a virada acontece sozinha no dia 1º
+const MESN = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const docF = (nome) => 'base/foto-' + nome.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+const topo = async (base) => {
+  const [a, m] = new Date().toLocaleDateString('en-CA', {timeZone: 'America/Sao_Paulo'}).split('-').map(Number), am = m === 1 ? a - 1 : a, mm = m === 1 ? 12 : m - 1, nome = (base.top || {})[am + '-' + String(mm).padStart(2, '0')], c = $('tp');
+  c.hidden = !nome; if (!nome) return; let f = null; try { f = await ler(docF(nome)); } catch (e) {}
+  const av = el('div', null, 'av'), t = el('div'); if (f && /^data:image\/jpeg;base64,/.test(f.j)) { const i = el('img'); i.src = f.j; i.alt = 'Foto de ' + nome; av.append(i); } else av.append(el('span', nome.split(' ').map((x) => x[0]).slice(0, 2).join('')));
+  t.append(el('p', 'Top do mês', 'tl'), el('b', nome), p('Maior valor vendido em ' + MESN[mm - 1])); $('tpa').replaceWith(av); av.id = 'tpa'; $('tpt').replaceChildren(...t.childNodes);
+};
+const fotos = async (base, todos) => {
+  const d = await ler('config/fotos'), cl = todos.filter((n) => n !== 'Closer desativado'); let L = d ? JSON.parse(d.j) : [];
+  // grava a lista e a cópia que os usuários aprovados leem (uma por closer com foto)
+  const salva = async (N) => {
+    const j = JSON.stringify(N); if (j.length > 950000) throw new Error('Há fotos demais guardadas. Exclua alguma antes de incluir outra.');
+    const antes = new Set(L.map((x) => x.nome).filter(Boolean)), com = N.filter((x) => x.nome), dep = new Set(com.map((x) => x.nome));
+    await grava([doc('config/fotos', {j}), ...com.map((x) => doc(docF(x.nome), {j: x.img})), ...[...antes].filter((n) => !dep.has(n)).map((n) => ({delete: DOCS + '/' + docF(n)}))]); L = N; await topo(base); lista();
+  };
+  const ajusta = (img, url) => {
+    const w = el('div', null, 'aj'), pal = el('div', null, 'pal'), z = el('input'), lz = el('label', 'Aproximar'), er = aviso(), bs = el('div', null, 'ln'), T = 256, k0 = T / Math.min(img.naturalWidth, img.naturalHeight); let k = k0, x = (T - img.naturalWidth * k) / 2, y = 0, dr = null;
+    const poe = () => { x = Math.min(0, Math.max(T - img.naturalWidth * k, x)); y = Math.min(0, Math.max(T - img.naturalHeight * k, y)); img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')'; };
+    img.alt = 'Foto escolhida'; Object.assign(z, {type: 'range', min: 1, max: 4, step: .02, value: 1}); z.oninput = () => { const n = k0 * z.value; x = T / 2 - (T / 2 - x) * n / k; y = T / 2 - (T / 2 - y) * n / k; k = n; poe(); };
+    pal.onpointerdown = (e) => { dr = [e.clientX - x, e.clientY - y]; pal.setPointerCapture(e.pointerId); }; pal.onpointermove = (e) => { if (dr) { x = e.clientX - dr[0]; y = e.clientY - dr[1]; poe(); } }; pal.onpointerup = pal.onpointercancel = () => { dr = null; };
+    const fim = () => { URL.revokeObjectURL(url); lista(); }, b = botao('Usar esta foto', () => roda(b, er, async () => { const c = el('canvas'); c.width = c.height = 360; const g = c.getContext('2d'); g.fillStyle = '#141311'; g.fillRect(0, 0, 360, 360); g.drawImage(img, -x / k, -y / k, T / k, T / k, 0, 0, 360, 360); await salva([{id: crypto.randomUUID(), img: c.toDataURL('image/jpeg', .84), nome: ''}, ...L]); URL.revokeObjectURL(url); }));
+    lz.append(z); pal.append(img); bs.append(b, botao('Cancelar', fim, 'bo s')); w.append(p('Arraste a foto para centralizar o rosto.'), pal, lz, er, bs); $('fl').replaceChildren(w); poe();
+  };
+  const lista = () => {
+    const nova = el('div'), inp = el('input'), er = aviso(), b = botao('Adicionar foto', () => inp.click()); Object.assign(inp, {type: 'file', accept: 'image/*', hidden: true});
+    inp.onchange = () => { const f = inp.files[0]; if (!f) return; er.hidden = true; const url = URL.createObjectURL(f), i = new Image(); i.onload = () => ajusta(i, url); i.onerror = () => { URL.revokeObjectURL(url); er.textContent = 'Não consegui abrir esta foto. Tente uma em JPG ou PNG.'; er.hidden = false; }; i.src = url; };
+    nova.append(b, inp, er);
+    $('fl').replaceChildren(nova, ...L.map((x) => {
+      const w = el('div', null, 'ft'), i = el('img'), t = el('div'), l = el('label', 'De quem é esta foto'), s = el('select'), e2 = aviso(); i.src = x.img; i.alt = x.nome ? 'Foto de ' + x.nome : 'Foto sem closer';
+      s.append(new Option('Escolha o closer', ''), ...[...new Set([...cl, ...(x.nome ? [x.nome] : [])])].map((n) => new Option(n, n))); s.value = x.nome;
+      const faz = async (N) => { s.disabled = true; e2.hidden = true; try { await salva(N); } catch (e) { e2.textContent = e.message; e2.hidden = false; s.value = x.nome; s.disabled = false; } };
+      s.onchange = () => faz(L.map((y) => y.id === x.id ? {...y, nome: s.value} : s.value && y.nome === s.value ? {...y, nome: ''} : y));
+      let certo = false; const ex = botao('Excluir foto', () => { if (!certo) { certo = true; ex.textContent = 'Toque de novo para excluir'; return; } faz(L.filter((y) => y.id !== x.id)); }, 'lk');
+      l.append(s); t.append(l, ex, e2); w.append(i, t); return w;
+    }));
+  };
+  lista();
 };
 const EST = {pendente: 'Aguardando sua aprovação', aprovado: 'Acesso liberado', recusado: 'Sem acesso'};
 const acessos = async (nomes) => {
@@ -878,7 +925,7 @@ const acessos = async (nomes) => {
     w.append(t, fs, er, ok, bs); return w;
   }));
 };
-$('daf').onclick = () => $('da').close(); $('bsa').onclick = sair;
+$('daf').onclick = () => $('da').close(); $('dff').onclick = () => $('df').close(); $('bsa').onclick = sair;
 (async () => { const t = pega('sessao'); if (!t) return entrar(CHAVE ? 'Você abriu o link de ativação. Se for seu primeiro acesso, toque em "Criar cadastro".' : ''); try { await renova(t); await segue(); } catch (e) { if (e.c === 'REDE') return tela('Sem conexão', p(e.message), botao('Tentar de novo', () => location.reload())); if (e.c === 'SESSAO') { guarda('sessao', null); return entrar(); } tela('Não foi possível abrir', p(e.message), botao('Tentar de novo', () => location.reload()), botao('Sair', sair, 'lk')); } })();
 })();
 </script>
