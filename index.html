@@ -155,6 +155,7 @@ a.bo{display:inline-flex;align-items:center;justify-content:center;text-decorati
 @media (prefers-reduced-motion:no-preference){.bri{animation:bri 4.5s ease-in-out infinite}.est{animation:est 2.6s ease-in-out infinite}.e2{animation-delay:.8s}.e3{animation-delay:1.6s}@keyframes bri{0%,55%{transform:translateX(0)}85%,100%{transform:translateX(74px)}}@keyframes est{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}}
 .ft{display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 14px;align-items:center}.us>.ft{display:grid}.ft img{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block}.ft>div{display:grid;gap:8px;min-width:0}.ft label{display:grid;gap:6px;font-size:13px;color:var(--mu)}.ft .lk{justify-self:start;font-size:14px}
 .aj{justify-items:center}.pal{width:260px;height:260px;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:var(--p2);border:2px solid var(--au)}.pal img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}.aj label{display:grid;gap:6px;font-size:13px;color:var(--mu);width:100%}.aj input[type=range]{width:100%;height:32px;accent-color:var(--au)}.aj .ln{width:100%}
+.dq.pq{border-left:0;padding-left:0}.lv .avr{color:#f3c27a}
 </style>
 </head>
 <body>
@@ -337,7 +338,7 @@ let LP = false; const nomeP = (v) => B.prod.filter((_, i) => v[5] & 1 << i && (i
 const lista = () => {
   $('sl').hidden = TEMN;
   $('lv').replaceChildren(...LISTA.slice().sort(ORL[+$('so').value][1]).map((v) => { const l = el('li'), mt = MR && B.motivos[v[11]];
-    l.append(el('b', nmL(v)), el('b', MR ? br(v[2]) : rs(v[3])), el('span', MR ? clL(v) + ' · ' + B.funis[v[1]] + (v[10] === 6 || v[10] === 7 ? ' · ' + (mt || 'Sem motivo informado') : '') : nomeP(v) + ' · ' + clL(v) + ' · ' + br(v[2])));
+    l.append(el('b', nmL(v)), el('b', MR ? 'Reunião ' + br(v[2]) : rs(v[3])), el('span', MR ? clL(v) + ' · ' + B.funis[v[1]] + (v[10] === 6 || v[10] === 7 ? ' · ' + (mt || 'Sem motivo informado') : '') : nomeP(v) + ' · ' + clL(v) + ' · ' + br(v[2])));
     if (!MR && PAG && !LP) { const p = pgDe(v).p; l.append(el('span', v[5] & 64 ? 'Pagamento na aba Mentorias' : p >= v[3] ? 'Quitado' : 'Pago ' + rc(p) + ' · a pagar ' + rc(v[3] - p), 'pgl2')); } return l; }));
 };
 // total, pago e a pagar das vendas da lista; as mentorias têm controle próprio e ficam fora do pago e do a pagar
@@ -348,14 +349,24 @@ const totais = () => {
   if (mt) { $('ltn').textContent = 'Pago e a pagar não incluem ' + plural(mt, 'mentoria', 'mentorias') + ' (' + rc(tg - tt) + '), que ' + (mt === 1 ? 'tem' : 'têm') + ' controle na aba Mentorias. Os percentuais são sobre ' + rc(tt) + '.'; $('ltn').hidden = false; }
 };
 const abreLista = (V, r, tit, sub) => {
-  LISTA = V; const mudou = r !== MR || !$('so').options.length; MR = r;
+  COLA = null; LISTA = V; const mudou = r !== MR || !$('so').options.length; MR = r;
   if (mudou) $('so').replaceChildren(...ORL.map(([t, , q], i) => [t, q, i]).filter(([, q, i]) => (r ? q > 0 : q !== 1) && (i !== 5 || TEMN)).map(([t, , i]) => new Option(t, i)));
   $('dlt').textContent = tit; $('dls').textContent = (evSel() && !LP ? evSel().curto + (evOutros() ? ' + ' + evOutros() : '') + ' · ' : '') + br(E.de) + ' a ' + br(E.ate) + ' · ' + sub;
   lista(); totais(); LP = false; $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
 };
 const abreVendas = (V, quem) => abreLista(V, false, 'Vendas ' + quem, plural(V.length, 'venda', 'vendas') + ', ' + rs(soma(V, 3)));
 const abreReunioes = (V, tit, quem) => abreLista(V, true, tit, plural(V.length, 'reunião', 'reuniões') + ' ' + quem);
-$('so').onchange = () => { LP = LISTA.length > 0 && !MR && vPib(LISTA[0]); lista(); LP = false; }; $('dlf').onclick = () => $('dl').close(); $('dl').onclick = (e) => { if (e.target === $('dl')) $('dl').close(); };
+// quem está hoje em Quente ou Morna, sempre com a data da reunião realizada
+const SEMR = ['Data Reunião vazia no Clint', 'reagendada', 'cancelada', 'ainda sem registro', 'no-show'], NDIA = -1e6; let COLA = null;
+const nmA = (a) => (B.na || [])[B.a.indexOf(a)] || 'Nome não liberado', diaR = (a) => a[6] == null ? NDIA : a[6];
+const ORA = [['Reunião mais recente', (a, b) => diaR(b) - diaR(a) || a[5] - b[5]], ['Reunião mais antiga', (a, b) => (a[6] == null) - (b[6] == null) || diaR(a) - diaR(b)], ['Mais tempo na coluna', (a, b) => b[5] - a[5]], ['Closer', (a, b) => C2(clL(a), clL(b)) || diaR(b) - diaR(a)], ['Nome do cliente', (a, b) => C2(nmA(a), nmA(b))]];
+const listaA = () => $('lv').replaceChildren(...COLA.slice().sort(ORA[+$('so').value][1]).map((a) => { const l = el('li'), n = Math.floor(a[5]); l.append(el('b', nmA(a)), el('b', a[6] == null ? 'Sem reunião' : 'Reunião ' + br(a[6])), el('span', clL(a) + ' · ' + B.funis[a[1]] + ' · ' + (n ? 'há ' + plural(n, 'dia', 'dias') + ' na coluna' : 'há menos de 1 dia na coluna'))); if (a[6] == null) l.append(el('span', a[7] === 3 && a[8] >= HOJE ? 'Reunião marcada para ' + br(a[8]) : a[7] ? 'Reunião de ' + br(a[8]) + ': ' + SEMR[a[7]] : SEMR[0], 'avr')); return l; }));
+const abreColuna = (A, tit, quem) => {
+  COLA = A; LISTA = []; MR = null; $('so').replaceChildren(...ORA.map(([t], i) => new Option(t, i)).filter((_, i) => i !== 4 || TEMN)); const c = A.filter((a) => a[6] != null).length;
+  $('dlt').textContent = tit; $('dls').textContent = plural(A.length, 'cliente', 'clientes') + ' hoje na coluna, ' + quem + ' · ' + c + ' com reunião realizada, ' + (A.length - c) + ' sem';
+  $('sl').hidden = TEMN; $('lt').hidden = $('ltn').hidden = true; listaA(); $('dl').showModal(); $('lv').scrollTop = 0; $('dlf').focus();
+};
+$('so').onchange = () => { if (COLA) return listaA(); LP = LISTA.length > 0 && !MR && vPib(LISTA[0]); lista(); LP = false; }; $('dlf').onclick = () => $('dl').close(); $('dl').onclick = (e) => { if (e.target === $('dl')) $('dl').close(); };
 // clique no título ordena: números começam do maior, nomes de A a Z; a linha Time fica sempre no fim
 const ORD = {};
 const valor = (t) => {
@@ -644,7 +655,7 @@ const pinta = () => {
     vd ? ['Conversão de reunião', pc(g.conv), plural(g.s[0], 'venda', 'vendas') + ' em ' + plural(g.re, 'reunião', 'reuniões')] : ['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')],
     ...(EA && !E.p ? [['Comparecimento', pc(g.comp), plural(g.faltas, 'no-show', 'no-shows')], ['Leads que viraram venda', pl(g), plural(g.vendas, 'venda', 'vendas') + ' em ' + plural(g.leads, 'lead', 'leads')]] : []),
     ['Valor vendido', rsc(g.valor), plural(g.vendas, 'venda', 'vendas') + (g.col ? ', ' + g.col + ' sem o status Ganho' : '')],
-  ].map(([t, v, s, dk]) => { if (dk) { const c = el('div', null, 'k'), w = el('div', null, 'par2'), a = el('div'), n2 = g.ds[dk], z = el(n2 ? 'button' : 'div', null, 'dq'); a.append(el('b', v), el('span', s, 'm')); z.append(el('b', nf.format(n2)), el('span', (n2 === 1 ? 'veio das ' : 'vieram das ') + plural(g.re, 'reunião', 'reuniões'), 'm')); if (n2) { z.type = 'button'; z.onclick = () => abreReunioes(g.R.filter((r) => r[10] === dk), DNOME[dk], quem); } w.append(a, z); c.append(el('span', t, 'm'), w); return c; }
+  ].map(([t, v, s, dk]) => { if (dk) { const c = el('div', null, 'k'), w = el('div', null, 'par2'), n2 = g.ds[dk], QA = g.A.filter((x) => x[2] === (dk === 1 ? 1 : 0)), at = QA.length > 0 && QA.every((x) => x.length > 8), a = el(at ? 'button' : 'div', null, 'dq pq'), z = el(n2 ? 'button' : 'div', null, 'dq'); if (at) { a.type = 'button'; a.onclick = () => abreColuna(QA, DNOME[dk], quem); } a.append(el('b', v), el('span', s, 'm')); z.append(el('b', nf.format(n2)), el('span', (n2 === 1 ? 'veio das ' : 'vieram das ') + plural(g.re, 'reunião', 'reuniões'), 'm')); if (n2) { z.type = 'button'; z.onclick = () => abreReunioes(g.R.filter((r) => r[10] === dk), DNOME[dk], quem); } w.append(a, z); c.append(el('span', t, 'm'), w); return c; }
     if (t === 'Comparecimento' && g.comp != null) { const c = el('div', null, 'k'), w = el('div', null, 'par2'); [[pc(g.comp), plural(g.re, 'veio', 'vieram')], [pc(1 - g.comp), plural(g.faltas, 'faltou', 'faltaram')]].forEach(([p, r], i) => { const x = el('div', null, i ? 'dv' : null); x.append(el('b', p), el('span', r, 'm')); w.append(x); }); c.append(el('span', 'Presença e no-show', 'm'), w); return c; }
     const ok = t === 'Valor vendido' && g.vendas, k = el(ok ? 'button' : 'div', null, ok ? 'k ab' : 'k'); k.append(el('span', t, 'm'), el('b', v), el('span', s, 'm')); if (ok) { k.type = 'button'; k.append(el('u', 'Ver clientes')); k.onclick = () => abreVendas(g.V, quem); } return k; }));
   $('sd').hidden = !g.re; $('dh').textContent = 'Onde estão hoje as ' + nf.format(g.re) + ' reuniões realizadas';
@@ -821,8 +832,8 @@ const segue = async () => {
 };
 const monta = async (base, ids, tudo, comNomes, pag) => {
   const D = await Promise.all(ids.map(async (id) => [id, JSON.parse(((pag && pag.docs || {})[id] || await ler('dados/' + id)).j), comNomes ? JSON.parse((await ler('nomes/' + id)).j) : null]));
-  topo(base).catch(() => {}); const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = []; B.vi = []; B.k = []; B.regra = (n) => ler('base/regra' + n);
-  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; if (pag && c >= 0) pag.cid[c] = id; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => { N.push(n ? n[i] : null); if (pag) B.vi.push(pag.ids[id][i]); }); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); (o.k || []).forEach((x, i) => B.k.push([c, n && n[o.v.length + o.r.length + i] || 'Nome não liberado', ...x])); });
+  topo(base).catch(() => {}); const B = {...base, closers: [], r: [], f: [], g: [], v: [], l: [], p: [], w: [], a: []}, N = []; B.nr = []; B.na = []; B.vi = []; B.k = []; B.regra = (n) => ler('base/regra' + n);
+  D.forEach(([id, o, n]) => { const c = id === 'x' ? -1 : B.closers.push(o.nome) - 1; if (pag && c >= 0) pag.cid[c] = id; ['r', 'f', 'g', 'l', 'p', 'w', 'a', 'v'].forEach((t) => o[t].forEach((x) => B[t].push([c, ...x]))); o.v.forEach((_, i) => { N.push(n ? n[i] : null); if (pag) B.vi.push(pag.ids[id][i]); }); o.r.forEach((_, i) => B.nr.push(n && n[o.v.length + i] || null)); (o.k || []).forEach((x, i) => B.k.push([c, n && n[o.v.length + o.r.length + i] || 'Nome não liberado', ...x])); (o.a || []).forEach((_, i) => B.na.push(n && n[o.v.length + o.r.length + (o.k || []).length + i] || null)); });
   painel(B, N, tudo, pag); $('ent').hidden = true; $('pg').hidden = false;
 };
 const b64 = (x) => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
